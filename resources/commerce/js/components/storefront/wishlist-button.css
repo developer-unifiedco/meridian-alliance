@@ -1,0 +1,45 @@
+button.wishlist-toggle {
+    --wishlist-ink: var(--house-text, var(--topas-navy, #112b50));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    inline-size: 44px;
+    min-block-size: 44px;
+    padding: 0;
+    border: 1px solid #8796a8;
+    border-radius: 50%;
+    background: white;
+    color: var(--wishlist-ink);
+    cursor: pointer;
+    touch-action: manipulation;
+}
+button.wishlist-toggle-label {
+    inline-size: auto;
+    padding-inline: 14px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+}
+.wishlist-toggle svg {
+    flex: none;
+    inline-size: 18px;
+    block-size: 18px;
+}
+button.wishlist-toggle[aria-pressed='true'] {
+    border-color: var(--wishlist-ink);
+    background: #eff3f7;
+}
+.wishlist-toggle[aria-pressed='true'] svg {
+    fill: currentColor;
+}
+button.wishlist-toggle:focus-visible {
+    outline: 2px solid var(--wishlist-ink);
+    outline-offset: 2px;
+}
+@media (hover: hover) {
+    button.wishlist-toggle:hover {
+        border-color: var(--wishlist-ink);
+        background: #f7f4eb;
+    }
+}

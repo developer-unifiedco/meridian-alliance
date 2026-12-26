@@ -1,0 +1,997 @@
+@font-face {
+    font-family: 'Outfit';
+    src: url('./admin-assets/outfit.woff2') format('woff2');
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Plus Jakarta Sans';
+    src: url('./admin-assets/plus-jakarta-sans.woff2') format('woff2');
+    font-weight: 200 800;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('./admin-assets/inter.woff2') format('woff2');
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+:root:is(
+    [data-admin-theme='glass'],
+    [data-admin-theme='light'],
+    [data-admin-theme='dark']
+) {
+    --admin-reference-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --admin-reference-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+:root:is(
+        [data-admin-theme='glass'],
+        [data-admin-theme='light'],
+        [data-admin-theme='dark']
+    )
+    body {
+    font-family: var(--admin-font-body);
+    -webkit-font-smoothing: antialiased;
+}
+
+.admin:is(
+    [data-admin-theme='glass'],
+    [data-admin-theme='light'],
+    [data-admin-theme='dark']
+) {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--admin-font-body);
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.admin:is(
+        [data-admin-theme='glass'],
+        [data-admin-theme='light'],
+        [data-admin-theme='dark']
+    )
+    :is(h1, h2, h3),
+:root:is(
+        [data-admin-theme='glass'],
+        [data-admin-theme='light'],
+        [data-admin-theme='dark']
+    )
+    .admin-glass-dialog
+    :is(h1, h2, h3) {
+    font-family: var(--admin-font-display);
+}
+
+.admin[data-admin-theme='glass'] {
+    isolation: isolate;
+}
+
+.admin[data-admin-theme='glass']::before,
+.admin[data-admin-theme='glass']::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+.admin[data-admin-theme='glass']::before {
+    z-index: -2;
+    background: var(
+            --admin-glass-backdrop,
+            url('./admin-assets/glass-room.webp')
+        )
+        center / cover no-repeat;
+    animation: adminGlassRoomIn 1.8s var(--admin-reference-ease) both;
+}
+
+.admin[data-admin-theme='glass']::after {
+    z-index: -1;
+    background: linear-gradient(
+        180deg in oklab,
+        rgb(36 28 18 / 6%),
+        rgb(36 28 18 / 22%)
+    );
+}
+
+.admin[data-admin-theme='glass'] .admin-shell {
+    position: relative;
+    isolation: isolate;
+    border: 1.5px solid transparent;
+    border-radius: 42px;
+    background: none;
+    backdrop-filter: none;
+    box-shadow: none;
+    animation: adminGlassShellIn 0.95s var(--admin-reference-ease) backwards;
+}
+
+.admin[data-admin-theme='glass'] .admin-shell::before {
+    content: '';
+    position: absolute;
+    inset: -1.5px;
+    z-index: -1;
+    border: 1.5px solid var(--admin-glass-edge);
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+        var(--admin-glass-board), var(--admin-glass-board-base, transparent);
+    backdrop-filter: blur(10px) saturate(1.3);
+    box-shadow:
+        inset 0 1.5px 0 rgb(255 255 255 / 86%),
+        0 36px 85px -32px rgb(28 20 10 / 52%);
+    animation: adminGlassFade 0.9s var(--admin-reference-ease) backwards;
+}
+
+.admin[data-admin-theme='glass']
+    :is(.admin-glass-card, .cms-toolbar, .cms-panel, .cms-template) {
+    background: rgb(255 253 248 / var(--admin-glass-card-opacity, 16%));
+    border-color: var(--admin-glass-edge-soft);
+    border-radius: 28px;
+    backdrop-filter: blur(14px) saturate(1.3);
+    box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 82%),
+        0 18px 38px -26px rgb(42 30 16 / 26%);
+    transition:
+        transform 0.32s var(--admin-reference-ease),
+        background-color 0.28s,
+        box-shadow 0.32s;
+}
+
+.admin[data-admin-theme='glass'] .admin-glass-card:hover {
+    border-color: var(--admin-glass-edge-soft);
+}
+
+.admin[data-admin-theme='glass'] .admin-glass-subcard {
+    background: rgb(255 253 248 / 62%);
+    border-color: var(--admin-glass-edge-soft);
+    border-radius: 22px;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 75%);
+}
+
+.admin[data-admin-theme='glass']
+    :is(.admin-sidebar-pill, .admin-glass-pill, .admin-segment-group) {
+    background: var(--pill-bg);
+    border-color: var(--admin-glass-edge-soft);
+    backdrop-filter: blur(20px);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 75%);
+}
+
+.admin[data-admin-theme='glass'] .admin-sidebar-pill {
+    border-radius: 999px;
+}
+
+:root[data-admin-theme='glass'] .admin-glass-pill:hover {
+    background: var(--pill-hover-bg);
+    border-color: var(--admin-glass-edge-soft);
+}
+
+.admin[data-admin-theme='glass'] .admin-header-brand {
+    padding-inline: 14px;
+    border: 1px solid rgb(36 33 28 / 34%);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 36%);
+    backdrop-filter: blur(14px);
+    transition:
+        transform 0.25s var(--admin-reference-spring),
+        background-color 0.25s;
+    animation: adminGlassPop 0.7s var(--admin-reference-spring) 0.08s backwards;
+}
+
+.admin[data-admin-theme='glass'] .admin-header-brand:hover {
+    background: rgb(255 255 255 / 62%);
+    transform: translateY(-1px);
+}
+
+.admin[data-admin-theme='glass'] .admin-header-tools {
+    animation: adminGlassPop 0.65s var(--admin-reference-spring) 0.35s backwards;
+}
+
+.admin:is([data-admin-theme='light'], [data-admin-theme='dark']) .admin-shell {
+    border-color: transparent;
+    border-radius: 36px;
+    background: var(--admin-board);
+    backdrop-filter: none;
+    box-shadow: none;
+}
+
+.admin:is([data-admin-theme='light'], [data-admin-theme='dark'])
+    .admin-sidebar-pill {
+    background: var(--surface);
+    border-color: transparent;
+    border-radius: 999px;
+    backdrop-filter: none;
+    box-shadow: none;
+}
+
+.admin:is([data-admin-theme='light'], [data-admin-theme='dark'])
+    :is(.admin-glass-card, .cms-toolbar, .cms-panel, .cms-template) {
+    border-color: transparent;
+    border-radius: 22px;
+    background: var(--surface);
+    backdrop-filter: none;
+    box-shadow: 0 1px 0 rgb(0 0 0 / 1.5%);
+}
+
+.admin:is([data-admin-theme='light'], [data-admin-theme='dark'])
+    .admin-glass-subcard {
+    border-color: transparent;
+    border-radius: 16px;
+    background: var(--surface-elevated);
+    box-shadow: none;
+}
+
+.admin:is([data-admin-theme='light'], [data-admin-theme='dark'])
+    .admin-header-brand {
+    padding-inline: 14px;
+    border-radius: 999px;
+    background: var(--surface);
+    transition: background-color 0.25s;
+}
+
+.admin:is([data-admin-theme='light'], [data-admin-theme='dark'])
+    .admin-header-brand:hover {
+    background: var(--surface-elevated);
+}
+
+:root:is(
+        [data-admin-theme='glass'],
+        [data-admin-theme='light'],
+        [data-admin-theme='dark']
+    )
+    :is(.admin-glass-pill, .admin-btn-primary, .admin-segment-btn) {
+    font-weight: 500;
+    transition:
+        transform 0.25s var(--admin-reference-ease),
+        background-color 0.25s,
+        color 0.25s,
+        box-shadow 0.25s;
+}
+
+:root:is([data-admin-theme='light'], [data-admin-theme='dark'])
+    .admin-glass-pill {
+    box-shadow: none;
+}
+
+:root:is(
+        [data-admin-theme='glass'],
+        [data-admin-theme='light'],
+        [data-admin-theme='dark']
+    )
+    .admin-btn-primary {
+    border-radius: 999px;
+    color: var(--segment-active-text);
+    background: var(--segment-active-bg);
+    box-shadow: none;
+}
+
+:root:is(
+        [data-admin-theme='glass'],
+        [data-admin-theme='light'],
+        [data-admin-theme='dark']
+    )
+    .admin-btn-primary:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px -10px
+        color-mix(in srgb, var(--segment-active-bg) 70%, transparent);
+}
+
+:root:is(
+        [data-admin-theme='glass'],
+        [data-admin-theme='light'],
+        [data-admin-theme='dark']
+    )
+    .admin-btn-primary:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+:root:is(
+        [data-admin-theme='glass'],
+        [data-admin-theme='light'],
+        [data-admin-theme='dark']
+    )
+    .admin-glass-input:not(.rounded-full) {
+    border-radius: 12px;
+}
+
+:root:is(
+        [data-admin-theme='glass'],
+        [data-admin-theme='light'],
+        [data-admin-theme='dark']
+    )
+    :is(.admin-glass-dialog, .admin-glass-popover, .choice-popup) {
+    color: var(--text);
+    font-family: var(--admin-font-body);
+    box-shadow: var(--dialog-shadow);
+}
+
+:root[data-admin-theme='glass']
+    .admin-glass-dialog:not([data-slot='sheet-content']) {
+    border: 1.5px solid var(--admin-glass-edge);
+    backdrop-filter: blur(32px);
+    animation: adminGlassPop 0.38s var(--admin-reference-spring) both;
+}
+
+:root[data-admin-theme='glass'] .admin-modal-backdrop {
+    backdrop-filter: blur(8px);
+    animation: adminGlassFade 0.25s ease both;
+}
+
+:root:is([data-admin-theme='light'], [data-admin-theme='dark'])
+    .admin-glass-dialog:not([data-slot='sheet-content']) {
+    border-color: var(--border-subtle);
+    backdrop-filter: none;
+    animation: adminStandardDialogIn 0.5s var(--admin-reference-spring) both;
+}
+
+:root:is([data-admin-theme='light'], [data-admin-theme='dark'])
+    .admin-modal-backdrop {
+    backdrop-filter: blur(6px);
+    animation: adminGlassFade 0.3s ease both;
+}
+
+:root[data-admin-theme='glass'] [data-slot='sheet-content'].admin-glass-dialog {
+    border-color: var(--admin-glass-edge);
+    background: rgb(255 252 244 / 94%);
+    backdrop-filter: blur(30px) saturate(1.4);
+}
+
+:root[data-admin-theme='glass']
+    [data-slot='sheet-content'].admin-glass-dialog[data-state='open'] {
+    animation: adminGlassSheetIn 0.55s var(--admin-reference-ease) both;
+}
+
+:root[data-admin-theme='glass'] [data-slot='sheet-overlay'] {
+    background: rgb(22 18 12 / 26%);
+    animation-duration: 0.35s;
+}
+
+:root[data-admin-theme='glass'] [data-sonner-toast][data-styled='true'] {
+    --normal-bg: rgb(34 34 34 / 94%);
+    --normal-border: rgb(255 255 255 / 16%);
+    --normal-text: white;
+    border-radius: 18px;
+    backdrop-filter: blur(20px);
+    box-shadow: var(--dialog-shadow);
+}
+
+:root[data-admin-theme='glass'] [data-sonner-toast] [data-icon] {
+    color: var(--admin-glass-yellow);
+}
+
+:root[data-admin-theme='glass'] :is(.admin, .admin-glass-dialog) .animate-spin {
+    animation-duration: 0.7s;
+}
+
+.admin:is(
+        [data-admin-theme='glass'],
+        [data-admin-theme='light'],
+        [data-admin-theme='dark']
+    )
+    .admin-sidebar-pill
+    :is(a, button) {
+    border-radius: 50%;
+    transition:
+        color 0.35s,
+        transform 0.3s var(--admin-reference-spring),
+        background-color 0.3s;
+}
+
+.admin:is(
+        [data-admin-theme='glass'],
+        [data-admin-theme='light'],
+        [data-admin-theme='dark']
+    )
+    .admin-sidebar-pill
+    :is(a, button):hover {
+    scale: 1.08;
+}
+
+.admin-rail {
+    --admin-rail-surface: var(--surface);
+    --admin-rail-button: #112b50;
+    position: relative;
+    block-size: 100%;
+    inline-size: 100%;
+}
+
+.admin[data-admin-theme='glass'] .admin-rail {
+    --admin-rail-surface: var(--pill-bg);
+}
+
+.admin[data-admin-theme='midnight'] .admin-rail {
+    --admin-rail-surface: #050506;
+}
+
+.admin-rail-viewport {
+    block-size: 100%;
+    inline-size: 100%;
+    overflow: hidden auto;
+    overscroll-behavior-block: contain;
+    scrollbar-width: none;
+    scroll-padding-block: 44px;
+}
+
+.admin-rail-viewport::-webkit-scrollbar {
+    display: none;
+}
+
+.admin-rail-links {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 8px;
+}
+
+.admin-rail-links [data-admin-badge-hidden] {
+    visibility: hidden;
+}
+
+.admin-rail-edge {
+    position: absolute;
+    z-index: 1;
+    inset-inline: 0;
+    display: grid;
+    justify-items: center;
+    min-block-size: 64px;
+    padding-block: 8px;
+    pointer-events: none;
+}
+
+.admin-rail-edge[data-edge='top'] {
+    inset-block-start: 0;
+    align-items: start;
+    border-radius: 999px 999px 0 0;
+    background: linear-gradient(
+        to top,
+        transparent,
+        var(--admin-rail-surface) 72%
+    );
+}
+
+.admin-rail-edge[data-edge='bottom'] {
+    inset-block-end: 0;
+    align-items: end;
+    border-radius: 0 0 999px 999px;
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        var(--admin-rail-surface) 72%
+    );
+}
+
+.admin-sidebar-pill .admin-rail-scroll-button {
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: 32px;
+    block-size: 32px;
+    border-radius: 50%;
+    background: var(--admin-rail-button);
+    color: white;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 60%);
+    pointer-events: auto;
+    touch-action: manipulation;
+    cursor: pointer;
+}
+
+.admin-sidebar-pill .admin-rail-scroll-button:hover {
+    background: #214675;
+}
+
+.admin-rail :is(a, button):focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 2px;
+}
+
+.admin-rail-scroll-dot {
+    position: absolute;
+    inset-block-start: 1px;
+    inset-inline-end: 1px;
+    inline-size: 9px;
+    block-size: 9px;
+    border: 1px solid var(--admin-rail-button);
+    border-radius: 50%;
+    background: #ffd276;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .admin-rail-edge[data-edge='bottom'] .admin-rail-scroll-button {
+        animation: admin-rail-cue-bounce 1.2s ease-in-out infinite;
+    }
+
+    .admin-rail-edge[data-edge='bottom']
+        .admin-rail-scroll-button:is(:hover, :focus-visible) {
+        animation-play-state: paused;
+    }
+}
+
+@keyframes admin-rail-cue-bounce {
+    0%,
+    60%,
+    100% {
+        transform: translateY(0);
+    }
+    30% {
+        transform: translateY(4px);
+    }
+}
+
+.admin-rail-indicator {
+    position: absolute;
+    inset: 0 auto auto 0;
+    z-index: -1;
+    background: var(--segment-active-bg);
+    border-radius: 999px;
+    pointer-events: none;
+    transition:
+        transform 0.52s var(--admin-reference-ease),
+        width 0.52s var(--admin-reference-ease),
+        height 0.52s var(--admin-reference-ease);
+}
+
+.admin-rail-links[data-indicator] > :is(a, button)[data-admin-active='true'] {
+    background: transparent;
+}
+
+.admin[data-admin-theme='glass'] .admin-rail-indicator {
+    box-shadow: 0 6px 16px -6px rgb(0 0 0 / 45%);
+}
+
+.admin:is(
+        [data-admin-theme='glass'],
+        [data-admin-theme='light'],
+        [data-admin-theme='dark']
+    )
+    .admin-content
+    table:not(.brand-products-table, .delivery-areas) {
+    overflow: clip;
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.admin:is([data-admin-theme='light'], [data-admin-theme='dark'])
+    .admin-content
+    table:not(.brand-products-table, .delivery-areas)
+    thead {
+    background: var(--surface-elevated);
+    color: var(--text-subtle);
+}
+
+.admin[data-admin-theme='glass']
+    .admin-content
+    table:not(.brand-products-table, .delivery-areas)
+    thead {
+    background: rgb(255 253 248 / 62%);
+}
+
+.admin:is(
+        [data-admin-theme='glass'],
+        [data-admin-theme='light'],
+        [data-admin-theme='dark']
+    )
+    .admin-content
+    table:not(.brand-products-table, .delivery-areas)
+    :is(th, td) {
+    padding-block: 12px;
+    padding-inline: 10px;
+}
+
+.admin:is(
+        [data-admin-theme='glass'],
+        [data-admin-theme='light'],
+        [data-admin-theme='dark']
+    )
+    .admin-content
+    table:not(.brand-products-table, .delivery-areas)
+    tbody
+    tr
+    + tr
+    > td {
+    border-top: 1px solid var(--border-subtle);
+}
+
+.admin:is([data-admin-theme='light'], [data-admin-theme='dark'])
+    .admin-content
+    table:not(.brand-products-table, .delivery-areas)
+    tbody
+    tr:hover {
+    background: color-mix(in srgb, var(--surface-elevated) 60%, var(--surface));
+}
+
+.admin[data-admin-theme='glass']
+    .admin-content
+    table:not(.brand-products-table, .delivery-areas)
+    tbody
+    tr:hover {
+    background: rgb(255 253 248 / 36%);
+}
+
+.admin:is(
+        [data-admin-theme='glass'],
+        [data-admin-theme='light'],
+        [data-admin-theme='dark']
+    )
+    .admin-dashboard-summary {
+    border-color: transparent;
+    background: transparent;
+    backdrop-filter: none;
+    box-shadow: none;
+}
+
+.admin[data-admin-theme='glass'] .admin-dashboard-summary h1 {
+    font-size: clamp(26px, 3.1vw, 41px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.9px;
+}
+
+.admin:is([data-admin-theme='light'], [data-admin-theme='dark'])
+    .admin-dashboard-summary
+    h1 {
+    font-size: clamp(28px, 3.1vw, 44px);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+}
+
+.admin:is(
+        [data-admin-theme='glass'],
+        [data-admin-theme='light'],
+        [data-admin-theme='dark']
+    )
+    .admin-dashboard-metrics {
+    margin-top: 16px;
+    padding-top: 0;
+    border: 0;
+}
+
+.admin[data-admin-theme='glass'] .admin-dashboard-metrics dd {
+    font-family: var(--admin-font-display);
+    font-size: clamp(14px, min(2.35vw, 160cqi / var(--metric-length)), 38px);
+    font-weight: 400;
+}
+
+.admin-dashboard-metrics > div {
+    container-type: inline-size;
+}
+
+.admin-metric-icon {
+    display: none;
+}
+
+.admin:is(
+        [data-admin-theme='glass'],
+        [data-admin-theme='light'],
+        [data-admin-theme='dark']
+    )
+    .admin-metric-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: color-mix(
+        in srgb,
+        var(--metric-accent, var(--accent)) 16%,
+        var(--surface)
+    );
+    color: var(--text);
+    transition: transform 0.6s var(--admin-reference-spring);
+}
+
+.admin-dashboard-metrics > div:hover .admin-metric-icon {
+    transform: rotate(-12deg) scale(1.08);
+}
+
+.admin[data-admin-theme='glass'] .admin-metric-icon {
+    background: rgb(26 25 23 / 7%);
+}
+
+.admin[data-admin-theme='glass']
+    .admin-dashboard-metrics
+    > div:first-child
+    .admin-metric-icon {
+    background: var(--admin-glass-yellow);
+}
+
+.admin:is([data-admin-theme='light'], [data-admin-theme='dark'])
+    .admin-dashboard-metrics {
+    border-radius: 22px;
+    padding: 12px;
+    background: var(--surface);
+}
+
+.admin:is([data-admin-theme='light'], [data-admin-theme='dark'])
+    .admin-dashboard-metrics
+    > div {
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: var(--surface-elevated);
+}
+
+.admin:is([data-admin-theme='light'], [data-admin-theme='dark'])
+    .admin-dashboard-metrics
+    > div:nth-child(4n + 2) {
+    --metric-accent: var(--admin-chart-pink);
+}
+
+.admin:is([data-admin-theme='light'], [data-admin-theme='dark'])
+    .admin-dashboard-metrics
+    > div:nth-child(4n + 3) {
+    --metric-accent: var(--admin-chart-lime);
+}
+
+.admin:is([data-admin-theme='light'], [data-admin-theme='dark'])
+    .admin-dashboard-metrics
+    > div:nth-child(4n) {
+    --metric-accent: var(--admin-chart-amber);
+}
+
+.admin:is([data-admin-theme='light'], [data-admin-theme='dark'])
+    .admin-dashboard-metrics
+    > div:first-child {
+    color: white;
+    --tile-light: color-mix(in srgb, var(--accent) 62%, white);
+    background:
+        radial-gradient(
+            130% 120% at 0 0,
+            color-mix(in srgb, var(--tile-light) 70%, white),
+            transparent 46%
+        ),
+        linear-gradient(
+            150deg,
+            var(--tile-light),
+            var(--accent) 48%,
+            color-mix(in srgb, var(--accent) 80%, black)
+        );
+}
+
+.admin:is([data-admin-theme='light'], [data-admin-theme='dark'])
+    .admin-dashboard-metrics
+    > div:first-child
+    dt {
+    color: #fff;
+    text-shadow: 0 1px 2px #4831a7;
+}
+
+.admin:is([data-admin-theme='light'], [data-admin-theme='dark'])
+    .admin-dashboard-metrics
+    > div:first-child
+    .admin-metric-icon {
+    background: rgb(255 255 255 / 18%);
+    color: white;
+}
+
+.admin:is([data-admin-theme='light'], [data-admin-theme='dark'])
+    .admin-dashboard-metrics
+    dd {
+    font-size: clamp(14px, calc(158cqi / var(--metric-length)), 30px);
+    font-weight: 600;
+    line-height: 1.15;
+}
+
+.admin[data-admin-theme='glass'] .admin-inventory-overview {
+    --text: #fff;
+    --text-muted: rgb(255 255 255 / 76%);
+    --text-subtle: rgb(255 255 255 / 62%);
+    --border: rgb(255 255 255 / 16%);
+    --pill-bg: rgb(255 255 255 / 9%);
+    --pill-hover-bg: rgb(255 255 255 / 18%);
+    --admin-glass-edge-soft: rgb(255 255 255 / 16%);
+    --warning: var(--admin-glass-yellow);
+    background: #232220;
+    color: var(--text);
+    box-shadow: var(--dialog-shadow);
+}
+
+.admin[data-admin-theme='glass'] {
+    --admin-chart-stroke: #232220;
+    --admin-chart-fill: #f8d353;
+}
+
+.admin:is([data-admin-theme='light'], [data-admin-theme='dark']) {
+    --admin-chart-stroke: var(--accent);
+    --admin-chart-fill: var(--accent);
+}
+
+.admin-sales-bars {
+    display: none;
+}
+
+.admin:is([data-admin-theme='light'], [data-admin-theme='dark'])
+    .admin-sales-plot {
+    padding: 12px 14px;
+    border-radius: 18px;
+    background: var(--surface-elevated);
+}
+
+.admin:is([data-admin-theme='light'], [data-admin-theme='dark'])
+    .admin-sales-line {
+    display: none;
+}
+
+.admin:is([data-admin-theme='light'], [data-admin-theme='dark'])
+    .admin-sales-bars {
+    position: absolute;
+    display: block;
+    inset: 0;
+}
+
+.admin-sales-bar {
+    position: absolute;
+    inset-block: 0;
+    display: flex;
+    max-width: 30px;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 3px;
+    translate: -50% 0;
+}
+
+.admin-sales-bar:first-child {
+    translate: 0;
+}
+
+.admin-sales-bar:last-child {
+    translate: -100% 0;
+}
+
+.admin-sales-bar > span {
+    border-radius: min(7px, 0.65vw);
+    background:
+        repeating-linear-gradient(
+            135deg,
+            transparent 0 3.2px,
+            rgb(255 255 255 / 36%) 3.2px 5px
+        ),
+        var(--accent);
+    transform-origin: bottom;
+    animation: adminSalesBarIn 1.1s var(--admin-reference-ease)
+        calc(640ms + var(--bar-delay)) backwards;
+    transition:
+        height 0.6s var(--admin-reference-ease),
+        transform 0.3s var(--admin-reference-ease);
+}
+
+.admin-sales-bar > span[data-unpaid] {
+    background: var(--segment-active-bg);
+    animation-delay: calc(420ms + var(--bar-delay));
+}
+
+.admin-sales-bar[data-current='true'] > span {
+    transform: scaleX(1.08);
+}
+
+.admin[data-admin-theme='glass'] .admin-sales-line {
+    animation: none;
+}
+
+.admin[data-admin-theme='glass'] .admin-sales-line polyline {
+    animation: adminSalesLineIn 1.35s var(--admin-reference-ease) 550ms
+        backwards;
+}
+
+.admin:is(
+        [data-admin-theme='glass'],
+        [data-admin-theme='light'],
+        [data-admin-theme='dark']
+    )
+    .admin-data-row {
+    border-color: var(--border-subtle);
+    background: var(--surface);
+}
+
+.admin:is(
+        [data-admin-theme='glass'],
+        [data-admin-theme='light'],
+        [data-admin-theme='dark']
+    )
+    .admin-data-row:hover {
+    border-color: var(--border);
+    background: var(--surface-elevated);
+}
+
+:root[data-admin-theme='glass'] [data-slot='admin-count-badge'] {
+    background: var(--admin-glass-yellow);
+    color: #1a1917;
+}
+
+@keyframes adminGlassRoomIn {
+    from {
+        opacity: 0;
+        transform: scale(1.08);
+        filter: blur(14px);
+    }
+}
+
+@keyframes adminGlassShellIn {
+    from {
+        transform: translateY(18px) scale(0.985);
+    }
+}
+
+@keyframes adminGlassFade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes adminGlassPop {
+    from {
+        opacity: 0;
+        transform: scale(0.6);
+    }
+}
+
+@keyframes adminStandardDialogIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.94);
+    }
+}
+
+@keyframes adminGlassSheetIn {
+    from {
+        transform: translateX(-105%);
+    }
+}
+
+@keyframes adminSalesBarIn {
+    from {
+        transform: scaleY(0);
+    }
+}
+
+@keyframes adminSalesLineIn {
+    from {
+        clip-path: inset(-6px 100% -6px -6px);
+    }
+    to {
+        clip-path: inset(-6px);
+    }
+}
+
+html.admin-theme-transition::view-transition-old(root),
+html.admin-theme-transition::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+html.admin-theme-transition::view-transition-old(root) {
+    z-index: 1;
+}
+
+html.admin-theme-transition::view-transition-new(root) {
+    z-index: 2;
+}
+
+html.admin-theme-transition :is(.admin, .admin *) {
+    transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root:is(
+            [data-admin-theme='glass'],
+            [data-admin-theme='light'],
+            [data-admin-theme='dark']
+        )
+        :is(
+            .admin-modal-backdrop,
+            .admin-glass-dialog,
+            .admin-glass-popover,
+            .choice-popup,
+            [data-slot='sheet-overlay'],
+            .admin-glass-dialog .animate-spin
+        ) {
+        animation: none !important;
+    }
+}

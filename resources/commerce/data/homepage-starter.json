@@ -1,0 +1,29 @@
+{
+  "title": "Storefront",
+  "description": "",
+  "sections": [
+    {
+      "id": "hero",
+      "layout": "hero",
+      "name": "Hero",
+      "background": "original",
+      "source": "editorial",
+      "fields": {
+        "eyebrow": "",
+        "title": "Storefront",
+        "description": "",
+        "button": "Browse products",
+        "buttonLink": "/products",
+        "secondaryButton": "",
+        "secondaryLink": "",
+        "asideEyebrow": "",
+        "asideTitle": "",
+        "asideText": "",
+        "seal": "",
+        "sealLink": ""
+      },
+      "items": [],
+      "groups": []
+    }
+  ]
+}

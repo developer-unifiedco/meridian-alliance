@@ -1,0 +1,339 @@
+{
+    "brands": {
+        "azov": {
+            "name": "Azov",
+            "name_ar": "آزوف"
+        },
+        "nevsky-konditer": {
+            "name": "Nevsky Konditer",
+            "name_ar": "نيفسكي كونديتر"
+        }
+    },
+    "categories": {
+        "chocolates": {
+            "name": "Chocolates",
+            "name_ar": "الشوكولاتة",
+            "description": "Explore pralines, snack bars, mini desserts and assorted sweets.",
+            "description_ar": "استكشف حلوى البرالين وألواح الوجبات الخفيفة والحلويات الصغيرة والتشكيلات المتنوعة.",
+            "image": "meridian-assets/assets/catalogue/chocolate.webp"
+        },
+        "pralines": {
+            "name": "Pralines",
+            "name_ar": "حلوى البرالين",
+            "description": "Browse praline sweets from Nevsky Konditer.",
+            "description_ar": "تصفّح حلوى البرالين من نيفسكي كونديتر.",
+            "image": "meridian-assets/assets/catalogue/P512.webp"
+        },
+        "snack-bars": {
+            "name": "Snack bars",
+            "name_ar": "ألواح وجبات خفيفة",
+            "description": "Discover the Parkur Mini snack bar range from Nevsky Konditer.",
+            "description_ar": "اكتشف تشكيلة ألواح باركور ميني من نيفسكي كونديتر.",
+            "image": "meridian-assets/assets/catalogue/A521.webp"
+        },
+        "mini-desserts": {
+            "name": "Mini desserts",
+            "name_ar": "حلويات صغيرة",
+            "description": "Browse bite-sized desserts from Nevsky Konditer.",
+            "description_ar": "تصفّح الحلويات الصغيرة من نيفسكي كونديتر.",
+            "image": "meridian-assets/assets/catalogue/T501.webp"
+        },
+        "assorted": {
+            "name": "Assorted",
+            "name_ar": "تشكيلات متنوعة",
+            "description": "Browse selections of assorted sweets, including Dokanto.",
+            "description_ar": "تصفّح تشكيلات الحلويات المتنوعة، ومنها دوكانتو.",
+            "image": "meridian-assets/assets/catalogue/S551.webp"
+        },
+        "candies": {
+            "name": "Candies",
+            "name_ar": "الحلوى",
+            "description": "Explore milk candies, filled toffee and hard candy from Azov.",
+            "description_ar": "استكشف حلوى الحليب والتوفي المحشو والحلوى الصلبة من آزوف.",
+            "image": "meridian-assets/assets/catalogue/M048.webp"
+        },
+        "milk-candies": {
+            "name": "Milk candies",
+            "name_ar": "حلوى الحليب",
+            "description": "Discover Azov’s creamy, original and assorted milk candies.",
+            "description_ar": "اكتشف حلوى الحليب من آزوف بأصنافها الكريمية والأصلية والمشكلة.",
+            "image": "meridian-assets/assets/catalogue/M049.webp"
+        },
+        "toffee": {
+            "name": "Toffee",
+            "name_ar": "توفي",
+            "description": "Browse toffee with milk filling from Azov.",
+            "description_ar": "تصفّح حلوى التوفي بحشوة الحليب من آزوف.",
+            "image": "meridian-assets/assets/catalogue/53580.webp"
+        },
+        "hard-candy": {
+            "name": "Hard candy",
+            "name_ar": "حلوى صلبة",
+            "description": "Browse Azov’s Nanobons hard candy assortment.",
+            "description_ar": "تصفّح تشكيلة حلوى نانوبونز الصلبة من آزوف.",
+            "image": "meridian-assets/assets/catalogue/56543.webp"
+        },
+        "jellies": {
+            "name": "Jellies",
+            "name_ar": "الحلوى الهلامية",
+            "description": "Explore fruit and berry jellies, jelly marmalade and citrus slices.",
+            "description_ar": "استكشف حلوى الفواكه والتوت الهلامية والمارمالاد الهلامي وشرائح الحمضيات.",
+            "image": "meridian-assets/assets/catalogue/M082.webp"
+        },
+        "jelly-candies": {
+            "name": "Jelly candies",
+            "name_ar": "حلوى هلامية",
+            "description": "Browse flower-shaped jellies and assorted fruit and berry jelly candies.",
+            "description_ar": "تصفّح الحلوى الهلامية على شكل زهور وتشكيلة الحلوى الهلامية بالفواكه والتوت.",
+            "image": "meridian-assets/assets/catalogue/M063.webp"
+        },
+        "marmalade": {
+            "name": "Marmalade",
+            "name_ar": "مارمالاد هلامي",
+            "description": "Discover Azov’s assorted jelly marmalade pieces.",
+            "description_ar": "اكتشف تشكيلة قطع المارمالاد الهلامي من آزوف.",
+            "image": "meridian-assets/assets/catalogue/M081.webp"
+        },
+        "citrus-slices": {
+            "name": "Citrus slices",
+            "name_ar": "شرائح الحمضيات",
+            "description": "Browse Dolce Villa citrus jelly slices from Azov.",
+            "description_ar": "تصفّح حلوى دولتشي فيلا الهلامية على شكل شرائح حمضيات من آزوف.",
+            "image": "meridian-assets/assets/catalogue/M247.webp"
+        }
+    },
+    "collections": {
+        "best-sellers": {
+            "name": "Best Sellers",
+            "name_ar": "الأكثر مبيعاً",
+            "description": "Explore hard candies, jelly marmalade, pralines and Parkur Mini bars.",
+            "description_ar": "استكشف الحلوى الصلبة والمارمالاد الهلامي وحلوى البرالين وألواح باركور ميني.",
+            "image": "meridian-assets/assets/catalogue/story.webp"
+        },
+        "featured": {
+            "name": "Featured",
+            "name_ar": "منتجات مختارة",
+            "description": "Browse citrus jelly slices, milk candies, mini desserts and nutty snack bars.",
+            "description_ar": "تصفّح شرائح الحمضيات الهلامية، وحلوى الحليب، والحلويات الصغيرة، وألواح الوجبات الخفيفة بالمكسرات.",
+            "image": "meridian-assets/assets/catalogue/M247.webp"
+        },
+        "parkur-mini": {
+            "name": "Parkur Mini",
+            "name_ar": "باركور ميني",
+            "description": "Explore all four Parkur Mini snack bars from Nevsky Konditer.",
+            "description_ar": "استكشف النكهات الأربع لألواح باركور ميني من نيفسكي كونديتر.",
+            "image": "meridian-assets/assets/catalogue/A517.webp"
+        }
+    },
+    "products": {
+        "MA-M048": {
+            "name": "Creamy Milk Candies",
+            "name_ar": "حلوى الحليب الكريمية",
+            "description": "Creamy milk candies from Azov, sold in a 1 kg pack.",
+            "description_ar": "حلوى الحليب الكريمية من آزوف، في عبوة وزنها 1 كغ.",
+            "flavour": "Creamy milk",
+            "flavour_ar": "حليب كريمي",
+            "use_cases": "Serve in a candy bowl or share at gatherings.",
+            "use_cases_ar": "قدّمها في طبق للحلوى أو شاركها في التجمعات.",
+            "search_aliases": "Azov creamy milk candy, milk sweets",
+            "search_aliases_ar": "آزوف، حلوى حليب كريمية، حلاوة الحليب"
+        },
+        "MA-570823": {
+            "name": "Original Milk Candy",
+            "name_ar": "حلوى الحليب الأصلية",
+            "description": "Azov’s original milk candy in a 1 kg pack.",
+            "description_ar": "حلوى الحليب الأصلية من آزوف، في عبوة وزنها 1 كغ.",
+            "flavour": "Milk",
+            "flavour_ar": "حليب",
+            "use_cases": "Serve with coffee or add to a mixed candy bowl.",
+            "use_cases_ar": "قدّمها مع القهوة أو أضفها إلى طبق حلوى مشكّل.",
+            "search_aliases": "Azov original milk candy, milk sweets",
+            "search_aliases_ar": "آزوف، حلوى الحليب الأصلية، حلاوة الحليب"
+        },
+        "MA-M049": {
+            "name": "Azov Milk Candies",
+            "name_ar": "حلوى الحليب من آزوف",
+            "description": "Azov milk candies in a 1 kg pack for sharing.",
+            "description_ar": "حلوى الحليب من آزوف، في عبوة وزنها 1 كغ للمشاركة.",
+            "flavour": "Milk",
+            "flavour_ar": "حليب",
+            "use_cases": "Share at gatherings or serve with tea.",
+            "use_cases_ar": "شاركها في التجمعات أو قدّمها مع الشاي.",
+            "search_aliases": "Azov milk candy, milk sweets",
+            "search_aliases_ar": "حلوى آزوف، حلوى الحليب، حلاوة الحليب"
+        },
+        "MA-M117": {
+            "name": "Assorted Milk Candies",
+            "name_ar": "تشكيلة حلوى الحليب",
+            "description": "An assortment of Azov milk candies in a single 1 kg pack.",
+            "description_ar": "تشكيلة من حلوى الحليب من آزوف، في عبوة واحدة وزنها 1 كغ.",
+            "flavour": "Assorted milk candy",
+            "flavour_ar": "حلوى حليب مشكلة",
+            "use_cases": "Serve in a candy bowl for guests to choose from.",
+            "use_cases_ar": "قدّمها في طبق حلوى ليختار الضيوف ما يفضّلون.",
+            "search_aliases": "Azov milk candy assortment, mixed milk sweets",
+            "search_aliases_ar": "آزوف، تشكيلة حلوى الحليب، حلوى حليب مشكلة"
+        },
+        "MA-53580": {
+            "name": "Toffee with Milk Filling",
+            "name_ar": "توفي بحشوة الحليب",
+            "description": "Toffee with a milk filling from Azov, sold in a 1 kg pack.",
+            "description_ar": "توفي بحشوة الحليب من آزوف، في عبوة وزنها 1 كغ.",
+            "flavour": "Toffee and milk",
+            "flavour_ar": "توفي وحليب",
+            "use_cases": "Serve with coffee or add to a confectionery assortment.",
+            "use_cases_ar": "قدّمه مع القهوة أو أضفه إلى تشكيلة الحلويات.",
+            "search_aliases": "Azov toffee, milk-filled toffee",
+            "search_aliases_ar": "آزوف، توفي بالحليب، حلوى توفي محشوة"
+        },
+        "MA-56543": {
+            "name": "Nanobons Assorted Candy",
+            "name_ar": "تشكيلة حلوى نانوبونز",
+            "description": "Azov’s Nanobons hard candy assortment in a 1 kg pack.",
+            "description_ar": "تشكيلة حلوى نانوبونز الصلبة من آزوف، في عبوة وزنها 1 كغ.",
+            "flavour": "Assorted",
+            "flavour_ar": "تشكيلة متنوعة",
+            "use_cases": "Set out in a candy bowl or add to a party sweets table.",
+            "use_cases_ar": "قدّمها في طبق للحلوى أو أضفها إلى طاولة حلويات الحفلات.",
+            "search_aliases": "Nanobons, Azov hard candy, mixed hard sweets",
+            "search_aliases_ar": "نانوبونز، آزوف، حلوى صلبة مشكلة"
+        },
+        "MA-M063": {
+            "name": "Flower Jelly Candies",
+            "name_ar": "حلوى هلامية على شكل زهور",
+            "description": "Flower-shaped jelly candies from Azov in a 1 kg pack.",
+            "description_ar": "حلوى هلامية على شكل زهور من آزوف، في عبوة وزنها 1 كغ.",
+            "use_cases": "Serve on a sweets platter or use to decorate a dessert table.",
+            "use_cases_ar": "قدّمها في طبق حلويات أو زيّن بها طاولة التحلية.",
+            "search_aliases": "Azov jelly flowers, flower-shaped gummies",
+            "search_aliases_ar": "آزوف، حلوى هلامية، جيلي على شكل زهور"
+        },
+        "MA-M081": {
+            "name": "Assorted Jelly Marmalade",
+            "name_ar": "تشكيلة مارمالاد هلامي",
+            "description": "An assortment of Azov jelly marmalade pieces in a 2 kg box.",
+            "description_ar": "تشكيلة قطع مارمالاد هلامي من آزوف، في علبة وزنها 2 كغ.",
+            "flavour": "Assorted",
+            "flavour_ar": "تشكيلة متنوعة",
+            "use_cases": "Serve on a shared sweets platter or add to a mixed jelly assortment.",
+            "use_cases_ar": "قدّمها في طبق حلويات للمشاركة أو أضفها إلى تشكيلة الحلوى الهلامية.",
+            "search_aliases": "Azov jelly marmalade, assorted fruit jellies",
+            "search_aliases_ar": "آزوف، مارمالاد هلامي، جيلي مشكل"
+        },
+        "MA-M082": {
+            "name": "Fruit & Berry Mix Jelly",
+            "name_ar": "حلوى هلامية مشكلة بالفواكه والتوت",
+            "description": "A fruit and berry jelly mix from Azov, sold in a 2 kg box.",
+            "description_ar": "تشكيلة حلوى هلامية بالفواكه والتوت من آزوف، في علبة وزنها 2 كغ.",
+            "flavour": "Fruit and berry",
+            "flavour_ar": "فواكه وتوت",
+            "use_cases": "Serve in a candy bowl or on a fruit-jelly platter.",
+            "use_cases_ar": "قدّمها في طبق للحلوى أو ضمن تشكيلة من حلوى الفواكه الهلامية.",
+            "search_aliases": "Azov fruit and berry jellies, mixed fruit jelly candy",
+            "search_aliases_ar": "آزوف، حلوى فواكه وتوت، جيلي فواكه مشكل"
+        },
+        "MA-M247": {
+            "name": "Dolce Villa Citrus Slices",
+            "name_ar": "شرائح الحمضيات دولتشي فيلا",
+            "description": "Dolce Villa citrus-shaped jelly slices from Azov in a 1 kg box.",
+            "description_ar": "حلوى هلامية على شكل شرائح حمضيات من دولتشي فيلا، من إنتاج آزوف، في علبة وزنها 1 كغ.",
+            "flavour": "Citrus",
+            "flavour_ar": "حمضيات",
+            "use_cases": "Add to a jelly-candy platter or serve as an afternoon treat.",
+            "use_cases_ar": "أضفها إلى طبق حلوى هلامية أو قدّمها كتحلية بعد الظهر.",
+            "search_aliases": "Dolce Villa, Azov citrus jelly slices",
+            "search_aliases_ar": "دولتشي فيلا، آزوف، شرائح حمضيات هلامية، جيلي حمضيات"
+        },
+        "MA-P512": {
+            "name": "Kartoshka Praline Sweets",
+            "name_ar": "حلوى البرالين كارتوشكا",
+            "description": "Kartoshka praline sweets from Nevsky Konditer, packed in a 500 g box.",
+            "description_ar": "حلوى البرالين كارتوشكا من نيفسكي كونديتر، في علبة وزنها 500 غ.",
+            "flavour": "Praline",
+            "flavour_ar": "برالين",
+            "use_cases": "Serve with coffee or add to a dessert selection.",
+            "use_cases_ar": "قدّمها مع القهوة أو أضفها إلى تشكيلة الحلويات.",
+            "search_aliases": "Kartoshka, Nevsky Konditer pralines",
+            "search_aliases_ar": "كارتوشكا، نيفسكي كونديتر، حلوى البرالين"
+        },
+        "MA-T501": {
+            "name": "Trepet Mini Dessert",
+            "name_ar": "حلوى تريبت الصغيرة",
+            "description": "Trepet mini desserts from Nevsky Konditer in a 500 g pack.",
+            "description_ar": "حلوى تريبت الصغيرة من نيفسكي كونديتر، في عبوة وزنها 500 غ.",
+            "use_cases": "Serve with tea or coffee, or add to a dessert tray.",
+            "use_cases_ar": "قدّمها مع الشاي أو القهوة، أو أضفها إلى صينية الحلويات.",
+            "search_aliases": "Trepet, Nevsky Konditer mini desserts",
+            "search_aliases_ar": "تريبت، نيفسكي كونديتر، حلويات صغيرة",
+            "flavour": "Chocolate",
+            "flavour_ar": "شوكولاتة"
+        },
+        "MA-S551": {
+            "name": "Dokanto Assorted",
+            "name_ar": "تشكيلة دوكانتو",
+            "description": "A 500 g box of assorted Dokanto sweets from Nevsky Konditer.",
+            "description_ar": "علبة وزنها 500 غ من حلويات دوكانتو المشكلة من نيفسكي كونديتر.",
+            "flavour": "Assorted",
+            "flavour_ar": "تشكيلة متنوعة",
+            "use_cases": "Serve as a sharing assortment for guests.",
+            "use_cases_ar": "قدّمها للضيوف كتشكيلة للمشاركة.",
+            "search_aliases": "Dokanto assortment, Nevsky Konditer assorted sweets",
+            "search_aliases_ar": "دوكانتو، نيفسكي كونديتر، حلويات مشكلة"
+        },
+        "MA-A521": {
+            "name": "Parkur Mini – Peanut",
+            "name_ar": "باركور ميني – فول سوداني",
+            "description": "Parkur Mini snack bars with peanut from Nevsky Konditer, sold in a 500 g pack.",
+            "description_ar": "ألواح باركور ميني بالفول السوداني من نيفسكي كونديتر، في عبوة وزنها 500 غ.",
+            "flavour": "Peanut",
+            "flavour_ar": "فول سوداني",
+            "use_cases": "Serve as a snack or include in a Parkur Mini tasting selection.",
+            "use_cases_ar": "قدّمها كوجبة خفيفة أو ضمن تشكيلة لتذوّق أصناف باركور ميني.",
+            "search_aliases": "Parkur Mini peanut, Nevsky peanut snack bar",
+            "search_aliases_ar": "باركور ميني بالفول السوداني، نيفسكي كونديتر، ألواح فول سوداني"
+        },
+        "MA-A517": {
+            "name": "Parkur Mini – Peanut & Hazelnut",
+            "name_ar": "باركور ميني – فول سوداني وبندق",
+            "description": "Parkur Mini snack bars with peanut and hazelnut in a 500 g pack.",
+            "description_ar": "ألواح باركور ميني بالفول السوداني والبندق، في عبوة وزنها 500 غ.",
+            "flavour": "Peanut and hazelnut",
+            "flavour_ar": "فول سوداني وبندق",
+            "use_cases": "Serve with coffee or include in a mixed snack-bar selection.",
+            "use_cases_ar": "قدّمها مع القهوة أو أضفها إلى تشكيلة من ألواح الوجبات الخفيفة.",
+            "search_aliases": "Parkur Mini hazelnut, peanut and hazelnut snack bar",
+            "search_aliases_ar": "باركور ميني بالبندق، ألواح فول سوداني وبندق"
+        },
+        "MA-A522": {
+            "name": "Parkur Mini – Peanut & Puffed Rice",
+            "name_ar": "باركور ميني – فول سوداني وأرز منفوش",
+            "description": "Parkur Mini snack bars with peanut and puffed rice in a 500 g pack.",
+            "description_ar": "ألواح باركور ميني بالفول السوداني والأرز المنفوش، في عبوة وزنها 500 غ.",
+            "flavour": "Peanut and puffed rice",
+            "flavour_ar": "فول سوداني وأرز منفوش",
+            "use_cases": "Enjoy as an afternoon snack or serve in a mixed snack selection.",
+            "use_cases_ar": "تناولها كوجبة خفيفة بعد الظهر أو قدّمها ضمن تشكيلة من الوجبات الخفيفة.",
+            "search_aliases": "Parkur Mini puffed rice, peanut rice snack bar",
+            "search_aliases_ar": "باركور ميني بالأرز المنفوش، ألواح فول سوداني وأرز منفوش"
+        },
+        "MA-PARKUR-SUNFLOWER": {
+            "name": "Parkur Mini – Peanut & Sunflower Seeds",
+            "name_ar": "باركور ميني – فول سوداني وبذور دوّار الشمس",
+            "description": "Parkur Mini snack bars with peanut and sunflower seeds in a 500 g pack.",
+            "description_ar": "ألواح باركور ميني بالفول السوداني وبذور دوّار الشمس، في عبوة وزنها 500 غ.",
+            "flavour": "Peanut and sunflower seeds",
+            "flavour_ar": "فول سوداني وبذور دوّار الشمس",
+            "use_cases": "Serve as a snack or share alongside the other Parkur Mini varieties.",
+            "use_cases_ar": "قدّمها كوجبة خفيفة أو شاركها مع أصناف باركور ميني الأخرى.",
+            "search_aliases": "Parkur Mini sunflower, peanut and sunflower seed snack bar",
+            "search_aliases_ar": "باركور ميني ببذور دوّار الشمس، ألواح فول سوداني وبذور دوار الشمس"
+        }
+    },
+    "variants": {
+        "1 kg pack": "عبوة 1 كغ",
+        "2 kg pack": "عبوة 2 كغ",
+        "500 g pack": "عبوة 500 غ",
+        "250 g pack": "عبوة 250 غ",
+        "3 × 50 g": "3 × 50 غ"
+    }
+}

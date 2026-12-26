@@ -1,0 +1,4670 @@
+[
+  {
+    "source": ", step 2 of 2",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "· Qty",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "(required)",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "A new verification link has been sent to the email address you provided during registration.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "A support ticket needs an order from your account.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Add {1} more for free delivery",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Add another address before deleting this one.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Add new address",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Add your delivery details",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Add your mobile number and address so they’re ready when you check out.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "All",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "All notifications",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Already have an account?",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "and",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "applied",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Apply",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Arrives in {1}",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Arrives today",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "At least",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Authentication code",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Back",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Back to customer support",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Benefits of signing in",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Building {1}",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "By continuing you agree to the",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Cancel order",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Cancellation",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Cancellations and returns",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Cancels the order before dispatch",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Carrier",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Change address",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Change address (",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "characters",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Check payment status",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Checking stock…",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Checkout",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Checkout is currently unavailable for this shopping country.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Checkout progress",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Choose a municipality in Qatar.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Choose an address in the shopping country for this checkout.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Choose an available payment method for this order.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Choose an available shopping country.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Choose an order",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Choose an order from your account.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Choose an order.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Choose the items and quantities. We’ll review your request and share the next steps here.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Complete the delivery address before continuing.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Complete this address before shipping.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Complete your delivery details",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "completed",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Completed",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Confirm cancellation",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Confirm password",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Confirm sign-in",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Confirm with passkey",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Confirming address…",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Contact and delivery",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Contact and delivery details",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Continue",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Continue to Meridian Alliance as",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Continue to online payment",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Continue to payment",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Continue to verification",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Continue with Google",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Couldn’t place your order.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Couldn’t save your details. Try again.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Couldn’t save your email preference. Try again.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Couldn’t submit your ticket. Try again.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Create account",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Create an account",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Create your account",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Creating account…",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Deliver to",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Delivery",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Delivery address",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Delivery details",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Delivery fee excluded",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Delivery is currently unavailable in this country.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Delivery is unavailable in this zone. Choose another address.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Demo verification code",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Discount code",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Discount code applied",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Download invoice",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Edit address",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Edit this address to choose a supported delivery area.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Email",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Email address",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Email me a sign-in link",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Email me a sign-in link instead",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Email password reset link",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Email preferences",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Email verification",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "email@example.com",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Enter a mobile number with its country code and 7 to 15 digits.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Enter a subject.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Enter a UAE mobile number such as 050 123 4567 or +971 50 123 4567.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Enter recovery code",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Enter the authentication code provided by your authenticator application.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Enter the demo code",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Enter the demo code 123456.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Enter your email address and we’ll send you a one-time link.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Enter your email to receive a password reset link",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Estimated delivery",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Expiry date",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Faster checkout",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Finish sign-up",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Finish signing up with Google",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "for this demo. No code will be sent to your phone.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Forgot password",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Forgot password?",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Full name",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Get help",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Good to see you",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Google account",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Google sign-in is currently unavailable.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Google sign-up progress",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Have a discount code?",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Help with any order",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Invalid ticket transition.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Invoice",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Items to return",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Keep me signed in on this device",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Keep order",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Leave checkout before changing your shopping country.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Leave without saving your profile changes?",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "log in",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Log out",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Mark all as read",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Marking as read…",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Messages can only be sent while the ticket is open.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "more",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "more products",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "My orders",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Name",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "New here?",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "New reply from support",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "New support ticket",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Newer",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Next page",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "No payment is due for this order.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "No payment required",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "No refund is due for this order.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Not reached",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Notification filters",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Notification pages",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Notifications",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Older",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Online payment pending",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Open shopping bag",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "or use email",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "or you can",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Or, return to",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Order",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Order {1}",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Order and delivery summary",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Order and support updates will appear here.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Order cancelled.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Order number",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Order number (required)",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Order summary",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Order total",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Order tracking",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Order updates",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Order updates will appear here.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Orders",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Orders pages",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Other area (standard rate)",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Our team will review your order before confirming it.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Out for delivery",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Password",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Pay in cash when your order arrives.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Pay securely through MyFatoorah.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Payment",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Payment could not be completed",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Payment details",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Payment is currently unavailable in this country.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Payment method",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Payment pending",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Payment reference",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Payment status",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Payment status unavailable",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Personal details",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Place order",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Placed",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Placing order…",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Please confirm access to your account by entering one of your emergency recovery codes.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Please enter your new password below",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Please verify your email address by clicking on the link we just emailed to you.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Previous page",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Privacy Policy",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Products saved in your bag",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Qty",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Quantity to return",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Reason for cancellation",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Reason for the return",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Reconnect and try checkout again.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Recovery code",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Refund",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Refund reference",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Remove code",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Reported",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Request a return",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Requirement met.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Resend verification email",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Reset password",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Restart Google sign-up",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Return request submitted.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Return to payment",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Review and confirm your delivery address before paying.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Review checkout",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Save and continue",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Save details",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Save your mobile number and address so they’re ready at checkout.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "saved",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Saved",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Saved addresses",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Saving…",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Security code",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Send me offers and product updates by email. I can unsubscribe at any time.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Sending link…",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Shop products",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Show password",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Sign in",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Sign in by email",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Sign in to check out and track your orders.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Signing in…",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Simulate a card payment.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Some items are no longer available. Update your bag and try again.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Some items are unavailable",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Some items are unavailable in this country. Review your bag and try again.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Start a new checkout",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Start a new checkout from your bag or a product page.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Start a new checkout to check whether your items are still available.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Stock held for",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Stock hold ended",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Street {1}",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Subject",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Submit return request",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Submit ticket",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Submits a return request for the selected items",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Submitting…",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Support",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Support ticket accepted",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Support ticket resolved",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Support ticket updates will appear here.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Tell us what happened.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Terms",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Test card filled",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Test card number",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "The payment session is unavailable. Review checkout to try again.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "The payment status is still being checked. Try again shortly.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "The support team replied to your ticket.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "This checkout is not using the test card.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "This discount code is unavailable for your country or subtotal.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "This is a secure area of the application. Please confirm your password before continuing.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "This mobile number is already registered to another account. Enter a different number.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "This order has no invoice.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "This ticket has already changed status.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Ticket #{1}",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "To be confirmed",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Track every order",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Track orders and check out faster.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Track shipment",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Tracking ID",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Two-factor authentication",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Unit {1}",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Unread",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Unsuccessful delivery",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Up to",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Upcoming",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Update your bag before continuing.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Updating…",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Use",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Use a different account",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Use my password instead",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Use test card",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Use the test card to confirm your order. This checkout does not charge a real card.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Use this address",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "verified",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "View my orders",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "View order",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "We couldn’t prepare the invoice for this order.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "We save these details to manage your account and contact you about orders.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "We’ll confirm your order when the test payment finishes.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "We’ll stop preparing your order. If you paid already, you can follow the refund here.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "We’re preparing your invoice.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Welcome back",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "What can we help with?",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "You can cancel until your order ships.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "You have no unread notifications.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "You haven’t placed an order yet.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "You’re all caught up",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Your account",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Your bag is waiting",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Your conversation is closed and available to read.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Your invoice is ready to download.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Your invoice will be prepared once this order is confirmed.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Your order exceeds the order limit. Reduce the quantities in your bag and try again.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Your order is ready for dispatch. This checkout used a test payment.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Your order will be confirmed as soon as the payment is verified.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Your shopping country changed. Return to your bag to start a new checkout.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Your shopping country changed. Review the updated bag before checkout.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Your shopping country changed. Start a new checkout from your bag.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Your stock hold ended. Start a new checkout to continue.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Your ticket is open. You can now reply to the support team.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Your total has changed. Review the updated amount before continuing.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Zone {1}",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "{1} — View {2}",
+    "group": "Home & wholesale",
+    "sections": {
+      "range": {
+        "order": 6,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "{1} product navigation",
+    "group": "Home & wholesale",
+    "sections": {
+      "range": {
+        "order": 5,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "© Meridian Alliance FZ-LLC",
+    "group": "Home & wholesale",
+    "sections": {
+      "footer": {
+        "order": 24,
+        "field": "Text"
+      }
+    }
+  },
+  {
+    "source": "A ripe cacao pod on the tree",
+    "group": "Home & wholesale",
+    "sections": {
+      "about": {
+        "order": 4,
+        "field": "Accessibility label"
+      }
+    }
+  },
+  {
+    "source": "A taste of Russia",
+    "group": "Home & wholesale",
+    "sections": {
+      "about": {
+        "order": 0,
+        "field": "Heading"
+      }
+    }
+  },
+  {
+    "source": "About",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "About us",
+    "group": "Home & wholesale",
+    "sections": {
+      "footer": {
+        "order": 20,
+        "field": "Heading"
+      },
+      "navigation": {
+        "order": 18,
+        "field": "Link text"
+      }
+    }
+  },
+  {
+    "source": "Account",
+    "group": "Home & wholesale",
+    "sections": {
+      "navigation": {
+        "order": 20,
+        "field": "Link text"
+      }
+    }
+  },
+  {
+    "source": "Add one carton of {1}",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Add to quote",
+    "group": "Home & wholesale",
+    "sections": {
+      "navigation": {
+        "order": 12,
+        "field": "Text"
+      }
+    }
+  },
+  {
+    "source": "Added to quote",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "All brands",
+    "group": "Home & wholesale",
+    "sections": {
+      "shop": {
+        "order": 3,
+        "field": "Label"
+      }
+    }
+  },
+  {
+    "source": "All categories",
+    "group": "Home & wholesale",
+    "sections": {
+      "shop": {
+        "order": 1,
+        "field": "Label"
+      }
+    }
+  },
+  {
+    "source": "All products",
+    "group": "Home & wholesale",
+    "sections": {
+      "shop": {
+        "order": 5,
+        "field": "Label"
+      }
+    }
+  },
+  {
+    "source": "Allergens",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "and send your company, destination and email address. We’ll email your quotation.",
+    "group": "Home & wholesale",
+    "sections": {
+      "faq": {
+        "order": 5,
+        "field": "Paragraph"
+      }
+    }
+  },
+  {
+    "source": "Ask about availability and the latest range.",
+    "group": "Home & wholesale",
+    "sections": {
+      "footer": {
+        "order": 1,
+        "field": "Paragraph"
+      }
+    }
+  },
+  {
+    "source": "Ask our team",
+    "group": "Home & wholesale",
+    "sections": {
+      "faq": {
+        "order": 1,
+        "field": "Link text"
+      }
+    }
+  },
+  {
+    "source": "Assorted",
+    "group": "Home & wholesale",
+    "sections": {
+      "range": {
+        "order": 14,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "Assorted Jelly Marmalade",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Assorted Milk Candies",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "assortment",
+    "group": "Home & wholesale",
+    "sections": {
+      "wholesale-story": {
+        "order": 11,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "Assortment stages",
+    "group": "Home & wholesale",
+    "sections": {
+      "wholesale-story": {
+        "order": 9,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "Azov",
+    "group": "Home & wholesale",
+    "sections": {
+      "range": {
+        "order": 23,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "Azov Milk Candies",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Back to Meridian",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Back to top",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Best Sellers",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Boxed chocolates with chocolate pieces alongside",
+    "group": "Home & wholesale",
+    "sections": {
+      "wholesale-story": {
+        "order": 0,
+        "field": "Accessibility label"
+      }
+    }
+  },
+  {
+    "source": "Brand",
+    "group": "Home & wholesale",
+    "sections": {
+      "shop": {
+        "order": 2,
+        "field": "Label"
+      }
+    }
+  },
+  {
+    "source": "Brands",
+    "group": "Home & wholesale",
+    "sections": {
+      "footer": {
+        "order": 10,
+        "field": "Link text"
+      }
+    }
+  },
+  {
+    "source": "Brands and collections",
+    "group": "Home & wholesale",
+    "sections": {
+      "about": {
+        "order": 9,
+        "field": "Accessibility label"
+      }
+    }
+  },
+  {
+    "source": "Breadcrumb",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Browse Meridian Alliance’s wholesale sweets, jellies, pralines and snack bars for UAE and export enquiries.",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Browse retail products",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Browse the Russian confectionery catalogue",
+    "group": "Home & wholesale",
+    "sections": {
+      "announcement": {
+        "order": 3,
+        "field": "Announcement"
+      }
+    }
+  },
+  {
+    "source": "Browse Wholesale",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Browse wholesale catalogue",
+    "group": "Home & wholesale",
+    "sections": {
+      "wholesale-story": {
+        "order": 3,
+        "field": "Link text"
+      }
+    }
+  },
+  {
+    "source": "Build an assortment of milk candies, jellies, pralines and snack bars. Ask our team about carton sizes, availability and a quote for your business.",
+    "group": "Home & wholesale",
+    "sections": {
+      "wholesale-story": {
+        "order": 2,
+        "field": "Paragraph"
+      }
+    }
+  },
+  {
+    "source": "Build your",
+    "group": "Home & wholesale",
+    "sections": {
+      "wholesale-story": {
+        "order": 10,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "Build Your Wholesale Quote",
+    "group": "Home & wholesale",
+    "sections": {
+      "wholesale-preview": {
+        "order": 8,
+        "field": "Link text"
+      }
+    }
+  },
+  {
+    "source": "By Meridian",
+    "group": "Home & wholesale",
+    "sections": {
+      "hero": {
+        "order": 1,
+        "field": "Text"
+      }
+    }
+  },
+  {
+    "source": "Can I enquire about a mixed assortment?",
+    "group": "Home & wholesale",
+    "sections": {
+      "faq": {
+        "order": 6,
+        "field": "Question"
+      }
+    }
+  },
+  {
+    "source": "Carton quantity for {1}",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Carton size",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Cartons",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Cartons of {1}",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Catalogue unavailable",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Categories",
+    "group": "Home & wholesale",
+    "sections": {
+      "footer": {
+        "order": 8,
+        "field": "Link text"
+      }
+    }
+  },
+  {
+    "source": "Category",
+    "group": "Home & wholesale",
+    "sections": {
+      "shop": {
+        "order": 0,
+        "field": "Label"
+      }
+    }
+  },
+  {
+    "source": "Check the expiry date printed on your pack.",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Check the pack format and net weight on each product card, or download the wholesale catalogue.",
+    "group": "Home & wholesale",
+    "sections": {
+      "faq": {
+        "order": 9,
+        "field": "Paragraph"
+      }
+    }
+  },
+  {
+    "source": "Check the request details and try again.",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Checking your carton selection…",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Chocolate & snacks",
+    "group": "Home & wholesale",
+    "sections": {
+      "products": {
+        "order": 1,
+        "field": "Label"
+      }
+    }
+  },
+  {
+    "source": "Chocolate-coated wafers and hazelnuts",
+    "group": "Home & wholesale",
+    "sections": {
+      "about": {
+        "order": 7,
+        "field": "Accessibility label"
+      }
+    }
+  },
+  {
+    "source": "Choose a delivery country.",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Choose carton quantities in the",
+    "group": "Home & wholesale",
+    "sections": {
+      "faq": {
+        "order": 3,
+        "field": "Paragraph"
+      }
+    }
+  },
+  {
+    "source": "Choose carton quantities in the wholesale catalogue to request a quotation.",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Choose cartons",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Choose your carton quantities. Our team will email your quotation.",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Citrus",
+    "group": "Home & wholesale",
+    "sections": {
+      "range": {
+        "order": 18,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "Clear filters",
+    "group": "Home & wholesale",
+    "sections": {
+      "shop": {
+        "order": 7,
+        "field": "Button"
+      }
+    }
+  },
+  {
+    "source": "Close menu",
+    "group": "Home & wholesale",
+    "sections": {
+      "navigation": {
+        "order": 14,
+        "field": "Accessibility label"
+      }
+    }
+  },
+  {
+    "source": "Close product details",
+    "group": "Home & wholesale",
+    "sections": {
+      "navigation": {
+        "order": 10,
+        "field": "Accessibility label"
+      }
+    }
+  },
+  {
+    "source": "Close quote list",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Close search",
+    "group": "Home & wholesale",
+    "sections": {
+      "navigation": {
+        "order": 6,
+        "field": "Accessibility label"
+      }
+    }
+  },
+  {
+    "source": "Collections",
+    "group": "Home & wholesale",
+    "sections": {
+      "shop": {
+        "order": 4,
+        "field": "Accessibility label"
+      },
+      "footer": {
+        "order": 9,
+        "field": "Link text"
+      }
+    }
+  },
+  {
+    "source": "Colour for the candy aisle.",
+    "group": "Home & wholesale",
+    "sections": {
+      "wholesale-preview": {
+        "order": 3,
+        "field": "Paragraph"
+      }
+    }
+  },
+  {
+    "source": "Company",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Confectionery",
+    "group": "Home & wholesale",
+    "sections": {
+      "hero": {
+        "order": 0,
+        "field": "Text"
+      }
+    }
+  },
+  {
+    "source": "Confectionery by the case",
+    "group": "Home & wholesale",
+    "sections": {
+      "ribbons": {
+        "order": 5,
+        "field": "Text"
+      }
+    }
+  },
+  {
+    "source": "Contact",
+    "group": "Home & wholesale",
+    "sections": {
+      "navigation": {
+        "order": 22,
+        "field": "Link text"
+      }
+    }
+  },
+  {
+    "source": "Content-Type",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Continue browsing",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Cookie preferences",
+    "group": "Home & wholesale",
+    "sections": {
+      "footer": {
+        "order": 22,
+        "field": "Button"
+      }
+    }
+  },
+  {
+    "source": "Could not load products.",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Could not load storefront session",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Could not load the storefront preview",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Couldn’t load shopping countries. Refresh the page to try again.",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Couldn’t save your shopping country. Try again.",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Country",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Country of origin",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Creamy",
+    "group": "Home & wholesale",
+    "sections": {
+      "range": {
+        "order": 20,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "Creamy Milk Candies",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Crunch",
+    "group": "Home & wholesale",
+    "sections": {
+      "wholesale-preview": {
+        "order": 4,
+        "field": "Text"
+      }
+    }
+  },
+  {
+    "source": "Customer account",
+    "group": "Home & wholesale",
+    "sections": {
+      "navigation": {
+        "order": 4,
+        "field": "Accessibility label"
+      }
+    }
+  },
+  {
+    "source": "Delivery city or area (optional)",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Delivery country",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Do you handle export enquiries?",
+    "group": "Home & wholesale",
+    "sections": {
+      "faq": {
+        "order": 10,
+        "field": "Question"
+      }
+    }
+  },
+  {
+    "source": "Dokanto",
+    "group": "Home & wholesale",
+    "sections": {
+      "range": {
+        "order": 32,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "Dokanto Assorted",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Dolce Villa",
+    "group": "Home & wholesale",
+    "sections": {
+      "range": {
+        "order": 19,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "Dolce Villa Citrus Slices",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Download catalogue PDF",
+    "group": "Home & wholesale",
+    "sections": {
+      "footer": {
+        "order": 18,
+        "field": "Link text"
+      }
+    }
+  },
+  {
+    "source": "Download PDF",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Dubai skyline across the water at sunrise",
+    "group": "Home & wholesale",
+    "sections": {
+      "about": {
+        "order": 3,
+        "field": "Accessibility label"
+      }
+    }
+  },
+  {
+    "source": "Earliest expiry in stock",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Email address…",
+    "group": "Home & wholesale",
+    "sections": {
+      "footer": {
+        "order": 3,
+        "field": "Placeholder"
+      }
+    }
+  },
+  {
+    "source": "Email for your quotation",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Email us",
+    "group": "Home & wholesale",
+    "sections": {
+      "footer": {
+        "order": 4,
+        "field": "Button"
+      }
+    }
+  },
+  {
+    "source": "Enquiries",
+    "group": "Home & wholesale",
+    "sections": {
+      "hero": {
+        "order": 7,
+        "field": "Text"
+      }
+    }
+  },
+  {
+    "source": "Escape",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Expiry & storage",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Explore the confectionery range and request a wholesale quote.",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "FAQ",
+    "group": "Home & wholesale",
+    "sections": {
+      "faq": {
+        "order": 0,
+        "field": "Heading"
+      },
+      "footer": {
+        "order": 19,
+        "field": "Link text"
+      },
+      "navigation": {
+        "order": 23,
+        "field": "Link text"
+      }
+    }
+  },
+  {
+    "source": "Five favourites in one assortment.",
+    "group": "Home & wholesale",
+    "sections": {
+      "wholesale-story": {
+        "order": 14,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "Flavour",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Flower",
+    "group": "Home & wholesale",
+    "sections": {
+      "range": {
+        "order": 12,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "Flower Jelly Candies",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "For retailers and distributors",
+    "group": "Home & wholesale",
+    "sections": {
+      "ribbons": {
+        "order": 6,
+        "field": "Text"
+      }
+    }
+  },
+  {
+    "source": "for the checkout.",
+    "group": "Home & wholesale",
+    "sections": {
+      "wholesale-preview": {
+        "order": 5,
+        "field": "Text"
+      }
+    }
+  },
+  {
+    "source": "Four flavours",
+    "group": "Home & wholesale",
+    "sections": {
+      "wholesale-story": {
+        "order": 15,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "From the wholesale catalogue",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Fruit & Berry",
+    "group": "Home & wholesale",
+    "sections": {
+      "range": {
+        "order": 16,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "Fruit & Berry Mix Jelly",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Fruit jellies",
+    "group": "Home & wholesale",
+    "sections": {
+      "products": {
+        "order": 2,
+        "field": "Label"
+      },
+      "ribbons": {
+        "order": 2,
+        "field": "Text"
+      },
+      "footer": {
+        "order": 13,
+        "field": "Link text"
+      },
+      "wholesale-story": {
+        "order": 6,
+        "field": "Link text"
+      }
+    }
+  },
+  {
+    "source": "Fruit Jellies",
+    "group": "Home & wholesale",
+    "sections": {
+      "range": {
+        "order": 7,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "Get trade updates",
+    "group": "Home & wholesale",
+    "sections": {
+      "footer": {
+        "order": 0,
+        "field": "Heading"
+      }
+    }
+  },
+  {
+    "source": "Hard Candy",
+    "group": "Home & wholesale",
+    "sections": {
+      "range": {
+        "order": 27,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "Hazelnut",
+    "group": "Home & wholesale",
+    "sections": {
+      "range": {
+        "order": 34,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "Hello Meridian Alliance, Please send me information about your wholesale range. Email: {1}",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Home",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "How do I confirm stock and expiry?",
+    "group": "Home & wholesale",
+    "sections": {
+      "faq": {
+        "order": 12,
+        "field": "Question"
+      }
+    }
+  },
+  {
+    "source": "How do I request a wholesale quote?",
+    "group": "Home & wholesale",
+    "sections": {
+      "faq": {
+        "order": 2,
+        "field": "Question"
+      }
+    }
+  },
+  {
+    "source": "In the catalogue",
+    "group": "Home & wholesale",
+    "sections": {
+      "wholesale-story": {
+        "order": 4,
+        "field": "Accessibility label"
+      }
+    }
+  },
+  {
+    "source": "in the UAE",
+    "group": "Home & wholesale",
+    "sections": {
+      "about": {
+        "order": 1,
+        "field": "Heading"
+      }
+    }
+  },
+  {
+    "source": "Info",
+    "group": "Home & wholesale",
+    "sections": {
+      "navigation": {
+        "order": 17,
+        "field": "Heading"
+      }
+    }
+  },
+  {
+    "source": "Ingredients",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Ingredients & nutrition",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Jelly & fruit confectionery",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Jelly Candies",
+    "group": "Home & wholesale",
+    "sections": {
+      "range": {
+        "order": 13,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "Jelly Mix",
+    "group": "Home & wholesale",
+    "sections": {
+      "range": {
+        "order": 17,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "Kartoshka",
+    "group": "Home & wholesale",
+    "sections": {
+      "range": {
+        "order": 28,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "Kartoshka Praline Sweets",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Loading catalogue…",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Loading products…",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Loading shopping countries",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Looking for wholesale?",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Main navigation",
+    "group": "Home & wholesale",
+    "sections": {
+      "navigation": {
+        "order": 2,
+        "field": "Accessibility label"
+      }
+    }
+  },
+  {
+    "source": "Marmalade",
+    "group": "Home & wholesale",
+    "sections": {
+      "range": {
+        "order": 15,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "Matching products",
+    "group": "Home & wholesale",
+    "sections": {
+      "shop": {
+        "order": 11,
+        "field": "Accessibility label"
+      }
+    }
+  },
+  {
+    "source": "Melted chocolate being poured into a mould",
+    "group": "Home & wholesale",
+    "sections": {
+      "about": {
+        "order": 6,
+        "field": "Accessibility label"
+      }
+    }
+  },
+  {
+    "source": "Menu",
+    "group": "Home & wholesale",
+    "sections": {
+      "footer": {
+        "order": 7,
+        "field": "Heading"
+      },
+      "navigation": {
+        "order": 5,
+        "field": "Accessibility label"
+      }
+    }
+  },
+  {
+    "source": "Meridian Alliance",
+    "group": "Home & wholesale",
+    "sections": {
+      "footer": {
+        "order": 21,
+        "field": "Link text"
+      },
+      "navigation": {
+        "order": 1,
+        "field": "Accessibility label"
+      }
+    }
+  },
+  {
+    "source": "Meridian Alliance | Wholesale sweets & snacks",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Meridian Alliance FZ-LLC",
+    "group": "Home & wholesale",
+    "sections": {
+      "footer": {
+        "order": 5,
+        "field": "Text"
+      }
+    }
+  },
+  {
+    "source": "Meridian Alliance home",
+    "group": "Home & wholesale",
+    "sections": {
+      "navigation": {
+        "order": 0,
+        "field": "Accessibility label"
+      }
+    }
+  },
+  {
+    "source": "Meridian Alliance supplies Russian sweets and snacks to retailers and distributors in the UAE and abroad. Our range includes creamy Azov milk candies, sugar-dusted fruit jellies, Nevsky Konditer pralines and Parkur Mini bars. Tell us what you’d like to stock and we’ll help you compare case sizes, check availability and plan your order.",
+    "group": "Home & wholesale",
+    "sections": {
+      "about": {
+        "order": 2,
+        "field": "Paragraph"
+      }
+    }
+  },
+  {
+    "source": "Meridian Alliance wholesale confectionery",
+    "group": "Home & wholesale",
+    "sections": {
+      "hero": {
+        "order": 3,
+        "field": "Text"
+      }
+    }
+  },
+  {
+    "source": "Meridian homepage root is missing.",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Milk candies",
+    "group": "Home & wholesale",
+    "sections": {
+      "products": {
+        "order": 0,
+        "field": "Label"
+      },
+      "ribbons": {
+        "order": 1,
+        "field": "Text"
+      },
+      "footer": {
+        "order": 12,
+        "field": "Link text"
+      },
+      "wholesale-story": {
+        "order": 5,
+        "field": "Link text"
+      }
+    }
+  },
+  {
+    "source": "Milk Candies",
+    "group": "Home & wholesale",
+    "sections": {
+      "range": {
+        "order": 8,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "Milk candies & hard candy",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Milk candies, fruit jellies and pralines",
+    "group": "Home & wholesale",
+    "sections": {
+      "ribbons": {
+        "order": 0,
+        "field": "Accessibility label"
+      }
+    }
+  },
+  {
+    "source": "Milk Candy",
+    "group": "Home & wholesale",
+    "sections": {
+      "range": {
+        "order": 21,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "Milk Filling",
+    "group": "Home & wholesale",
+    "sections": {
+      "range": {
+        "order": 25,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "Mini Dessert",
+    "group": "Home & wholesale",
+    "sections": {
+      "range": {
+        "order": 31,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "Mix cartons across the range and request a quotation for your delivery country.",
+    "group": "Home & wholesale",
+    "sections": {
+      "wholesale-preview": {
+        "order": 7,
+        "field": "Paragraph"
+      }
+    }
+  },
+  {
+    "source": "Mix milk candies, fruit jellies, pralines and wafers with four flavours of Parkur Mini.",
+    "group": "Home & wholesale",
+    "sections": {
+      "wholesale-story": {
+        "order": 18,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "Mixed assortment enquiries welcome",
+    "group": "Home & wholesale",
+    "sections": {
+      "announcement": {
+        "order": 4,
+        "field": "Announcement"
+      }
+    }
+  },
+  {
+    "source": "Mixed selection",
+    "group": "Home & wholesale",
+    "sections": {
+      "wholesale-story": {
+        "order": 13,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "Mobile navigation",
+    "group": "Home & wholesale",
+    "sections": {
+      "navigation": {
+        "order": 15,
+        "field": "Accessibility label"
+      }
+    }
+  },
+  {
+    "source": "Name, brand or SKU…",
+    "group": "Home & wholesale",
+    "sections": {
+      "shop": {
+        "order": 13,
+        "field": "Filter label"
+      }
+    }
+  },
+  {
+    "source": "Nanobons",
+    "group": "Home & wholesale",
+    "sections": {
+      "range": {
+        "order": 26,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "Nanobons Assorted Candy",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Net weight",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Net weight per carton",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Nevsky Konditer",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Next",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Next {1} products",
+    "group": "Home & wholesale",
+    "sections": {
+      "products": {
+        "order": 6,
+        "field": "Accessibility label"
+      }
+    }
+  },
+  {
+    "source": "Next announcement",
+    "group": "Home & wholesale",
+    "sections": {
+      "announcement": {
+        "order": 2,
+        "field": "Accessibility label"
+      }
+    }
+  },
+  {
+    "source": "Next product in {1}",
+    "group": "Home & wholesale",
+    "sections": {
+      "range": {
+        "order": 4,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "No matching countries.",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "No products are currently available for wholesale.",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "No products found. Try a different name, brand, or item code.",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "No products match",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "No products match your search.",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "No saved products match",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Nutrition facts",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Open the wholesale catalogue to check availability.",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Opening a draft in your email app.",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Original",
+    "group": "Home & wholesale",
+    "sections": {
+      "range": {
+        "order": 22,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "Original Milk Candy",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Other products",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Our wholesale team will email your quotation to",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Pack",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Page {1}",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Page {1} of {2}",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Pair Azov fruit jellies and creamy milk candies with chocolate pralines and Parkur Mini bars.",
+    "group": "Home & wholesale",
+    "sections": {
+      "wholesale-preview": {
+        "order": 6,
+        "field": "Paragraph"
+      }
+    }
+  },
+  {
+    "source": "Parkur Mini",
+    "group": "Home & wholesale",
+    "sections": {
+      "ribbons": {
+        "order": 4,
+        "field": "Text"
+      },
+      "footer": {
+        "order": 15,
+        "field": "Link text"
+      },
+      "wholesale-story": {
+        "order": 8,
+        "field": "Link text"
+      },
+      "range": {
+        "order": 11,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "Parkur Mini – Peanut",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Parkur Mini – Peanut & Hazelnut",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Parkur Mini – Peanut & Puffed Rice",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Parkur Mini – Peanut & Sunflower Seeds",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Parkur Mini collection",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Pause hero and ribbon motion",
+    "group": "Home & wholesale",
+    "sections": {
+      "hero": {
+        "order": 8,
+        "field": "Accessibility label"
+      }
+    }
+  },
+  {
+    "source": "Pause motion",
+    "group": "Home & wholesale",
+    "sections": {
+      "range": {
+        "order": 1,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "Peanut",
+    "group": "Home & wholesale",
+    "sections": {
+      "range": {
+        "order": 33,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "Peanut & hazelnut",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Peanut & puffed rice",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Peanut & sunflower seeds",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "per carton",
+    "group": "Home & wholesale",
+    "sections": {
+      "wholesale-preview": {
+        "order": 1,
+        "field": "Paragraph"
+      }
+    }
+  },
+  {
+    "source": "Piece",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Pieces per pack",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Praline",
+    "group": "Home & wholesale",
+    "sections": {
+      "range": {
+        "order": 29,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "Pralines",
+    "group": "Home & wholesale",
+    "sections": {
+      "ribbons": {
+        "order": 3,
+        "field": "Text"
+      },
+      "footer": {
+        "order": 14,
+        "field": "Link text"
+      },
+      "wholesale-story": {
+        "order": 7,
+        "field": "Link text"
+      },
+      "range": {
+        "order": 9,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "Pralines & mini desserts",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Previous",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Previous {1} products",
+    "group": "Home & wholesale",
+    "sections": {
+      "products": {
+        "order": 5,
+        "field": "Accessibility label"
+      }
+    }
+  },
+  {
+    "source": "Previous announcement",
+    "group": "Home & wholesale",
+    "sections": {
+      "announcement": {
+        "order": 0,
+        "field": "Accessibility label"
+      }
+    }
+  },
+  {
+    "source": "Previous product in {1}",
+    "group": "Home & wholesale",
+    "sections": {
+      "range": {
+        "order": 3,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "Product category",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Product details",
+    "group": "Home & wholesale",
+    "sections": {
+      "navigation": {
+        "order": 9,
+        "field": "Heading"
+      }
+    }
+  },
+  {
+    "source": "Product filters",
+    "group": "Home & wholesale",
+    "sections": {
+      "shop": {
+        "order": 8,
+        "field": "Accessibility label"
+      }
+    }
+  },
+  {
+    "source": "Product pages",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Products couldn’t load",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Products couldn’t load. Reopen search to try again.",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Puffed Rice",
+    "group": "Home & wholesale",
+    "sections": {
+      "range": {
+        "order": 36,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "Purchase options",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Quote list",
+    "group": "Home & wholesale",
+    "sections": {
+      "navigation": {
+        "order": 16,
+        "field": "Button"
+      }
+    }
+  },
+  {
+    "source": "Range chapters",
+    "group": "Home & wholesale",
+    "sections": {
+      "range": {
+        "order": 0,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "Range showcase",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Reference",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Remove one carton of {1}",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Remove unavailable SKUs",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Request a quote",
+    "group": "Home & wholesale",
+    "sections": {
+      "wholesale-story": {
+        "order": 16,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "Request received",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Request unavailable",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Resume motion",
+    "group": "Home & wholesale",
+    "sections": {
+      "range": {
+        "order": 2,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "Saved products",
+    "group": "Home & wholesale",
+    "sections": {
+      "shop": {
+        "order": 6,
+        "field": "Text"
+      },
+      "footer": {
+        "order": 11,
+        "field": "Link text"
+      },
+      "navigation": {
+        "order": 21,
+        "field": "Button"
+      }
+    }
+  },
+  {
+    "source": "Saving shopping country…",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Scroll",
+    "group": "Home & wholesale",
+    "sections": {
+      "hero": {
+        "order": 10,
+        "field": "Text"
+      }
+    }
+  },
+  {
+    "source": "Scroll to the range",
+    "group": "Home & wholesale",
+    "sections": {
+      "hero": {
+        "order": 9,
+        "field": "Accessibility label"
+      }
+    }
+  },
+  {
+    "source": "Search by product, brand or item code",
+    "group": "Home & wholesale",
+    "sections": {
+      "navigation": {
+        "order": 7,
+        "field": "Text"
+      }
+    }
+  },
+  {
+    "source": "Search by product, brand or item code…",
+    "group": "Home & wholesale",
+    "sections": {
+      "navigation": {
+        "order": 8,
+        "field": "Placeholder"
+      }
+    }
+  },
+  {
+    "source": "Search by product, brand or SKU…",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Search countries…",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Search products",
+    "group": "Home & wholesale",
+    "sections": {
+      "shop": {
+        "order": 9,
+        "field": "Accessibility label"
+      },
+      "navigation": {
+        "order": 3,
+        "field": "Accessibility label"
+      }
+    }
+  },
+  {
+    "source": "Search products…",
+    "group": "Home & wholesale",
+    "sections": {
+      "shop": {
+        "order": 10,
+        "field": "Placeholder"
+      }
+    }
+  },
+  {
+    "source": "Search wholesale products by name, brand or SKU",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "See package label",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "selected",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Send quote request",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Sending…",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Share the item code and quantity you need. Our team will confirm stock, current pack artwork and expiry.",
+    "group": "Home & wholesale",
+    "sections": {
+      "faq": {
+        "order": 13,
+        "field": "Paragraph"
+      }
+    }
+  },
+  {
+    "source": "Shelf life",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Shop all",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Shop All Sweets & Snacks{1} | Meridian Alliance",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Shop more from",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Shopping bag",
+    "group": "Home & wholesale",
+    "sections": {
+      "navigation": {
+        "order": 19,
+        "field": "Link text"
+      }
+    }
+  },
+  {
+    "source": "Shopping bag, {1} {2}",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Shopping countries unavailable",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Shopping in",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Shopping in {1} ({2})",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Shopping in {1} ({2}), locked during checkout",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Show delivery countries",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Show photo",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Similar products",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Skip to content",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Skip to wholesale details",
+    "group": "Home & wholesale",
+    "sections": {
+      "wholesale-story": {
+        "order": 17,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "SKU",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Sold by",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Some selected SKUs are no longer available for wholesale.",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Sort by",
+    "group": "Home & wholesale",
+    "sections": {
+      "shop": {
+        "order": 12,
+        "field": "Filter label"
+      }
+    }
+  },
+  {
+    "source": "Start a new request for changes to the quote list.",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Storage instructions",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Sugar-dusted fruit jellies and citrus slices",
+    "group": "Home & wholesale",
+    "sections": {
+      "about": {
+        "order": 5,
+        "field": "Accessibility label"
+      }
+    }
+  },
+  {
+    "source": "Sunflower",
+    "group": "Home & wholesale",
+    "sections": {
+      "range": {
+        "order": 37,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "Sweets & snacks for retailers and distributors.",
+    "group": "Home & wholesale",
+    "sections": {
+      "hero": {
+        "order": 4,
+        "field": "Paragraph"
+      }
+    }
+  },
+  {
+    "source": "Sweets for your shelves",
+    "group": "Home & wholesale",
+    "sections": {
+      "wholesale-story": {
+        "order": 1,
+        "field": "Heading"
+      }
+    }
+  },
+  {
+    "source": "Tap the heart on a product to save it here.",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "The wholesale catalogue could not be loaded.",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "This product is currently unavailable online.",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Toffee",
+    "group": "Home & wholesale",
+    "sections": {
+      "range": {
+        "order": 24,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "Toffee with Milk Filling",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Too many requests. Wait a moment and try again.",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Trepet",
+    "group": "Home & wholesale",
+    "sections": {
+      "range": {
+        "order": 30,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "Trepet Mini Dessert",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Try again",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Try another search or clear the filters to see the full range.",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "UAE · Export",
+    "group": "Home & wholesale",
+    "sections": {
+      "hero": {
+        "order": 2,
+        "field": "Text"
+      }
+    }
+  },
+  {
+    "source": "UAE & export",
+    "group": "Home & wholesale",
+    "sections": {
+      "hero": {
+        "order": 5,
+        "field": "Text"
+      }
+    }
+  },
+  {
+    "source": "Unexpected shopping country redirect",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "United Arab Emirates",
+    "group": "Home & wholesale",
+    "sections": {
+      "footer": {
+        "order": 25,
+        "field": "Text"
+      }
+    }
+  },
+  {
+    "source": "Use cases",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "View {1}",
+    "group": "Home & wholesale",
+    "sections": {
+      "wholesale-preview": {
+        "order": 0,
+        "field": "Accessibility label"
+      }
+    }
+  },
+  {
+    "source": "View all",
+    "group": "Home & wholesale",
+    "sections": {
+      "products": {
+        "order": 4,
+        "field": "Link text"
+      }
+    }
+  },
+  {
+    "source": "View all {1}",
+    "group": "Home & wholesale",
+    "sections": {
+      "products": {
+        "order": 3,
+        "field": "Accessibility label"
+      }
+    }
+  },
+  {
+    "source": "View Full Product Details",
+    "group": "Home & wholesale",
+    "sections": {
+      "navigation": {
+        "order": 11,
+        "field": "Link text"
+      }
+    }
+  },
+  {
+    "source": "View quote list",
+    "group": "Home & wholesale",
+    "sections": {
+      "navigation": {
+        "order": 13,
+        "field": "Button"
+      }
+    }
+  },
+  {
+    "source": "View the catalogue",
+    "group": "Home & wholesale",
+    "sections": {
+      "about": {
+        "order": 8,
+        "field": "Link text"
+      }
+    }
+  },
+  {
+    "source": "Wafers",
+    "group": "Home & wholesale",
+    "sections": {
+      "range": {
+        "order": 10,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "We couldn’t confirm your request. Your cartons are still selected. Try again.",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "We couldn’t load the wholesale catalogue.",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Weight per piece",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "WhatsApp us",
+    "group": "Home & wholesale",
+    "sections": {
+      "footer": {
+        "order": 23,
+        "field": "Link text"
+      }
+    }
+  },
+  {
+    "source": "Where can I find carton sizes?",
+    "group": "Home & wholesale",
+    "sections": {
+      "faq": {
+        "order": 8,
+        "field": "Question"
+      }
+    }
+  },
+  {
+    "source": "Wholesale",
+    "group": "Home & wholesale",
+    "sections": {
+      "hero": {
+        "order": 6,
+        "field": "Text"
+      },
+      "footer": {
+        "order": 16,
+        "field": "Heading"
+      },
+      "wholesale-preview": {
+        "order": 2,
+        "field": "Heading"
+      }
+    }
+  },
+  {
+    "source": "Wholesale · UAE & export",
+    "group": "Home & wholesale",
+    "sections": {
+      "footer": {
+        "order": 6,
+        "field": "Text"
+      },
+      "wholesale-story": {
+        "order": 12,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "wholesale catalogue",
+    "group": "Home & wholesale",
+    "sections": {
+      "faq": {
+        "order": 4,
+        "field": "Link text"
+      }
+    }
+  },
+  {
+    "source": "Wholesale catalogue",
+    "group": "Home & wholesale",
+    "sections": {
+      "footer": {
+        "order": 17,
+        "field": "Link text"
+      }
+    }
+  },
+  {
+    "source": "Wholesale catalogue | Meridian Alliance",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Wholesale selection",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Wholesale sweets & snacks for the UAE and export",
+    "group": "Home & wholesale",
+    "sections": {
+      "announcement": {
+        "order": 1,
+        "field": "Link text"
+      }
+    }
+  },
+  {
+    "source": "Wholesale UAE & export",
+    "group": "Home & wholesale",
+    "sections": {
+      "ribbons": {
+        "order": 7,
+        "field": "Text"
+      }
+    }
+  },
+  {
+    "source": "With Peanut",
+    "group": "Home & wholesale",
+    "sections": {
+      "range": {
+        "order": 35,
+        "field": "Showcase text"
+      }
+    }
+  },
+  {
+    "source": "Yes. Add the items you are interested in to one quote request and our team can confirm the available packs.",
+    "group": "Home & wholesale",
+    "sections": {
+      "faq": {
+        "order": 7,
+        "field": "Paragraph"
+      }
+    }
+  },
+  {
+    "source": "Yes. Share the destination with your enquiry so our team can confirm shipment options.",
+    "group": "Home & wholesale",
+    "sections": {
+      "faq": {
+        "order": 11,
+        "field": "Paragraph"
+      }
+    }
+  },
+  {
+    "source": "Your email address",
+    "group": "Home & wholesale",
+    "sections": {
+      "footer": {
+        "order": 2,
+        "field": "Text"
+      }
+    }
+  },
+  {
+    "source": "Your quote list",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "Your session expired. Refresh the page and try again.",
+    "group": "Home & wholesale"
+  },
+  {
+    "source": "{1} selected",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Add",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Add a delivery address",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Add a full delivery address so it’s ready at checkout.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Add address",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Add to cart: {1}",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Add to cart: {1}, {2}",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Add to wishlist",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Added",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Added to your bag.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Address deleted.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Address info",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Address line 2 (optional)",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Address saved",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Address type",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Allow analytics",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Also in stock",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Apartment or unit (optional)",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Area or community",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Arrow",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Ask about sweets, snacks or your order…",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Available items subtotal",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Back to delivery",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Bag items",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Bag summary",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Bag updated for",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Brand pages",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Browse product images",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Building",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Building number",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Cancel",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Cart limit reached",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Catalogue order",
+    "group": "Navigation & shared controls",
+    "sections": {
+      "shop": {
+        "order": 14,
+        "field": "Filter label"
+      }
+    }
+  },
+  {
+    "source": "Catalogue request failed",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Chat messages",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Chats may be stored.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Check your connection and try sending the message again.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Checking prices and stock…",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Checkout is currently unavailable in",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Checkout shows the delivery fee and estimate for your confirmed address. Open My Orders to track shipments, cancel before dispatch or request a return after delivery.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Choose {1}",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Choose a pack size for {1}",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "City or locality",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Close address editor",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Close bag",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Close chat",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Close details",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Close image viewer",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Close pack sizes",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Close sign-in",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Close wishlist",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Contact info",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Contact support",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Contact support about your data",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Continue shopping",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Conversation",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Could not load options.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Couldn’t check the bag. Try again to continue.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Couldn’t delete this address. Try again.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Couldn’t load options.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Couldn’t load suggestions.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Couldn’t load your bag.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Couldn’t log out. Try again.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Couldn’t save this address. Try again.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Couldn’t share. Copy the link from your address bar.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Customer account, {1}",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Customer support",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Decrease",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Decrease quantity: {1}",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Delete",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Delete {1}",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Delete address?",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Delivery and discounts are calculated at checkout.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Delivery and returns",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Delivery area",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Discard",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Discard changes?",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Edit",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Edit {1}",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Edit delivery address",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Edit your review",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Email me offers and product updates. I can unsubscribe at any time.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Emirate",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Enter",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Essential cookies keep sign-in and checkout working. With your permission, anonymous analytics help us understand browsing and shopping activity.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Essential only",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Explore all products",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Featured",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Filter category",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Find sweets and snacks",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Find your signature scent.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "For example, 050 123 4567.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Google Sign-In is currently unavailable.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Image",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Image unavailable",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Image viewer thumbnails",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Image zoom. Use plus or minus to zoom and arrow keys to move.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Include the country calling code, such as +974.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Increase",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Increase quantity: {1}",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Invalid chat response",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Keep at least one saved address.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Keep editing",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Keep your message to 500 characters or fewer.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Landmark (optional)",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Landmark:",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Load more",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Loading price…",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Loading sizes…",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Loading wishlist…",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Loading your bag…",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Loading…",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Looking through the catalogue…",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Maximum price",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Meridian",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Minimise shopping assistant",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Minimum price",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Mobile number",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "More from",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Municipality",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Municipality or city",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "My account",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "My profile",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Name A–Z",
+    "group": "Navigation & shared controls",
+    "sections": {
+      "shop": {
+        "order": 15,
+        "field": "Filter label"
+      }
+    }
+  },
+  {
+    "source": "Name or scent note…",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Name Z–A",
+    "group": "Navigation & shared controls",
+    "sections": {
+      "shop": {
+        "order": 16,
+        "field": "Filter label"
+      }
+    }
+  },
+  {
+    "source": "Nearest landmark (optional)",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Next image",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "No brands are available in this collection.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "No delivery countries are available right now. Try again later.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "No matches",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "No products are available for this selection.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "No ratings yet",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "No reviews yet.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "No saved products match these filters.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "No shopping country is currently available.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "No suggestions",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "off",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Only",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Opening checkout…",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "or",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Out of stock in this country.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Pack size for {1}",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Pack sizes",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "per item",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Postal code (if applicable)",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Postal code (optional)",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Previous image",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Price high to low",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Price low to high",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Price range",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Price unavailable",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Prices in",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Privacy",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Product images",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Product link copied",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Product thumbnails",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Products",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Publish review",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Publishing…",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Recipient name",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Refresh this page to continue chatting.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Refresh this page to start a chat.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Regular price",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Remove",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Remove from wishlist",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Retry",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Review pages",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Reviews & ratings",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Save address",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Save my contact and delivery details to my Meridian account.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Saved items",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Saved product",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Saved to wishlist",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Saving address…",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Saving details…",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Search {1}",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Search products and brands",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Search products, brands, or categories…",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Search…",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Searching…",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Send message",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Share product",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Shop sweets and snacks",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Shopping assistant",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Shopping country",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Shopping country, {1} ({2})",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Shopping help",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Sign in to check out",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Sign in to your account",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Sign in with Google",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Sign-out failed",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Size unavailable",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Sold out",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Sort",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Sort products",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Start a consultation",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "State or province (optional)",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Store help",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Street",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Street address",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Street and building or villa",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Street number",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Subcategories",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Subtotal",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Suggested products",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Tap a heart on any product to save it here.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Tell us what you’re looking for.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "The chat is unavailable right now. Try again shortly.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "The chat limit has been reached. Try again later.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "The reply couldn’t be loaded. Try sending your message again.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "This address will be removed from your saved addresses.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "This checkout is for {1}. To use this address, start checkout in the address’s country.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Unable to load wishlist products.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Unavailable in this country.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Unit (optional)",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Unit or flat (optional)",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Update or remove unavailable quantities to continue.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Use your Google account to continue.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Verified purchase",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "View image {1}",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "View larger image {1} of {2}",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "View product",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "View product {1}, {2}",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "View product: {1}",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Ways to start",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Wishlist for {1}",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Write a review",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "You",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "You’ve reached the quantity limit for this item.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Your bag",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Your bag has reached 100 different items.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Your bag is empty.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Your browser couldn’t save the preference. Analytics stays off unless you allow it.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Your browser stores your bag and saved products. Checkout uses your contact and delivery details to fulfil your order.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Your changes to this address will be lost.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Your items",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Your message",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Your rating",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Your review (optional)",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Your review was published.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Your selected items will be ready after you sign in.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Zone",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Zone number",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Zoom controls",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Zoom in",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Zoom out",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "· Free from",
+    "group": "Retail catalogue"
+  },
+  {
+    "source": "Add to cart",
+    "group": "Retail catalogue"
+  },
+  {
+    "source": "Browse all products",
+    "group": "Retail catalogue"
+  },
+  {
+    "source": "Cart quantity",
+    "group": "Retail catalogue"
+  },
+  {
+    "source": "Choose a pack size",
+    "group": "Retail catalogue"
+  },
+  {
+    "source": "Currently unavailable",
+    "group": "Retail catalogue"
+  },
+  {
+    "source": "Decrease cart quantity",
+    "group": "Retail catalogue"
+  },
+  {
+    "source": "Delivery & returns",
+    "group": "Retail catalogue"
+  },
+  {
+    "source": "Delivery fee depends on your area",
+    "group": "Retail catalogue"
+  },
+  {
+    "source": "Free delivery",
+    "group": "Retail catalogue"
+  },
+  {
+    "source": "In",
+    "group": "Retail catalogue"
+  },
+  {
+    "source": "In bag: {1}",
+    "group": "Retail catalogue"
+  },
+  {
+    "source": "in cart",
+    "group": "Retail catalogue"
+  },
+  {
+    "source": "In stock",
+    "group": "Retail catalogue"
+  },
+  {
+    "source": "Increase cart quantity",
+    "group": "Retail catalogue"
+  },
+  {
+    "source": "net weight",
+    "group": "Retail catalogue"
+  },
+  {
+    "source": "No {1} available yet.",
+    "group": "Retail catalogue"
+  },
+  {
+    "source": "of",
+    "group": "Retail catalogue"
+  },
+  {
+    "source": "Only {1} left",
+    "group": "Retail catalogue"
+  },
+  {
+    "source": "Original price",
+    "group": "Retail catalogue"
+  },
+  {
+    "source": "Out of stock",
+    "group": "Retail catalogue"
+  },
+  {
+    "source": "over the last 90 days",
+    "group": "Retail catalogue"
+  },
+  {
+    "source": "Pack size",
+    "group": "Retail catalogue"
+  },
+  {
+    "source": "Quick buy",
+    "group": "Retail catalogue"
+  },
+  {
+    "source": "Remove from cart",
+    "group": "Retail catalogue"
+  },
+  {
+    "source": "Reviews",
+    "group": "Retail catalogue"
+  },
+  {
+    "source": "Save",
+    "group": "Retail catalogue"
+  },
+  {
+    "source": "Saved by",
+    "group": "Retail catalogue"
+  },
+  {
+    "source": "Shop category",
+    "group": "Retail catalogue"
+  },
+  {
+    "source": "There are no results on this page.",
+    "group": "Retail catalogue"
+  },
+  {
+    "source": "View the first page",
+    "group": "Retail catalogue"
+  }
+]

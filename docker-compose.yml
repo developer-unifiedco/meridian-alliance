@@ -1,0 +1,171 @@
+x-laravel: &laravel
+  image: "${COMPOSE_PROJECT_NAME}-app"
+  init: true
+  env_file: .env
+  environment: &laravel-environment
+    APP_URL: "${DOCKER_APP_URL:-http://localhost:${APP_PORT:-8000}}"
+    DB_CONNECTION: pgsql
+    DB_HOST: "${DB_HOST:-postgres}"
+    DB_PORT: "${DB_PORT:-5432}"
+    DB_DATABASE: "${DB_DATABASE:-meridian_alliance}"
+    DB_USERNAME: "${DB_USERNAME:-postgres}"
+    DB_PASSWORD: "${DB_PASSWORD:-secret}"
+  volumes:
+    - &app-source ./app:/var/www/html/app:ro
+    - &bootstrap-app ./bootstrap/app.php:/var/www/html/bootstrap/app.php:ro
+    - &bootstrap-providers ./bootstrap/providers.php:/var/www/html/bootstrap/providers.php:ro
+    - &config-source ./config:/var/www/html/config:ro
+    - &database-source ./database:/var/www/html/database:ro
+    - &routes-source ./routes:/var/www/html/routes:ro
+    - ./resources:/var/www/html/resources:ro
+    - ./storage/framework/cache:/var/www/html/storage/framework/vite:ro
+    - ./public/assets:/var/www/html/public/assets:ro
+    - ./public/meridian-assets:/var/www/html/public/meridian-assets:ro
+    - commerce_assets:/var/www/html/public/commerce-assets
+    - storage:/var/www/html/storage/app
+  networks:
+    - devnet
+
+services:
+  app:
+    <<: *laravel
+    environment:
+      <<: *laravel-environment
+      MERIDIAN_HOMEPAGE_DEV_URL: http://meridian-homepage:5175/
+      VITE_HOT_DIRECTORY: /var/www/html/storage/framework/vite
+      INERTIA_SSR_HOT_URL: http://node:5173
+    build:
+      context: .
+      target: app
+    ports:
+      - "127.0.0.1:${APP_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:8000/up"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  queue:
+    <<: *laravel
+    pull_policy: never
+    command: ["php", "artisan", "queue:work", "--tries=3", "--max-time=3600"]
+    restart: unless-stopped
+    stop_grace_period: 90s
+    depends_on: &worker-dependencies
+      app:
+        condition: service_healthy
+
+  scheduler:
+    <<: *laravel
+    pull_policy: never
+    command: ["php", "artisan", "schedule:work"]
+    restart: unless-stopped
+    stop_grace_period: 90s
+    depends_on: *worker-dependencies
+
+  node:
+    image: "${COMPOSE_PROJECT_NAME}-node"
+    build:
+      context: .
+      target: vite
+      args:
+        LOCAL_UID: "${LOCAL_UID:-1000}"
+        LOCAL_GID: "${LOCAL_GID:-1000}"
+    init: true
+    env_file: .env
+    environment:
+      <<: *laravel-environment
+      DOCKER_VITE_PORT: "${VITE_PORT:-5173}"
+      VITE_HOT_DIRECTORY: &vite-hot-directory /workspace/storage/framework/cache
+    ports:
+      - "127.0.0.1:${VITE_PORT:-5173}:5173"
+    volumes:
+      - *app-source
+      - *bootstrap-app
+      - *bootstrap-providers
+      - *config-source
+      - *database-source
+      - *routes-source
+      - ./resources:/var/www/html/resources
+      - .:/workspace
+      - node_modules:/workspace/node_modules
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:5173/@vite/client"]
+      start_period: 5m
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    networks:
+      - devnet
+
+  meridian-homepage:
+    image: "${COMPOSE_PROJECT_NAME}-node"
+    pull_policy: never
+    init: true
+    depends_on:
+      - node
+    environment:
+      MERIDIAN_HOMEPAGE_ORIGIN: http://localhost:5175
+    ports:
+      - "127.0.0.1:5175:5175"
+    volumes: &storefront-vite-volumes
+      - .:/workspace
+      - node_modules:/workspace/node_modules
+    command:
+      - sh
+      - -ec
+      - |
+        test -f resources/commerce/node_modules/vite/package.json || npm ci --prefix resources/commerce --no-audit --no-fund
+        exec ./node_modules/.bin/vp dev --config resources/commerce/frontend/vite.config.ts --host 0.0.0.0 --port 5175 --strictPort
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:5175/@vite/client"]
+      interval: 5s
+      timeout: 3s
+      start_period: 5m
+      retries: 12
+    networks:
+      - devnet
+
+  commerce-vite:
+    image: "${COMPOSE_PROJECT_NAME}-node"
+    pull_policy: never
+    init: true
+    depends_on:
+      meridian-homepage:
+        condition: service_healthy
+    environment:
+      <<: *laravel-environment
+      DOCKER_COMMERCE_VITE_PORT: "${COMMERCE_VITE_PORT:-5174}"
+      VITE_HOT_DIRECTORY: *vite-hot-directory
+    ports:
+      - "127.0.0.1:${COMMERCE_VITE_PORT:-5174}:5174"
+    volumes: *storefront-vite-volumes
+    command: ["./node_modules/.bin/vp", "dev", "--config", "resources/commerce/vite.config.ts", "--host", "0.0.0.0"]
+    networks:
+      - devnet
+
+  composer:
+    profiles: [tools]
+    build:
+      context: .
+      target: composer-cli
+    init: true
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    environment:
+      HOME: /tmp
+      COMPOSER_HOME: /tmp/composer
+      LARAVEL_INSTALLER_DEFER_HOOKS: "true"
+    volumes:
+      - .:/var/www/html
+    entrypoint: ["composer"]
+    command: ["--version"]
+
+volumes:
+  storage:
+  node_modules:
+  commerce_assets:
+
+networks:
+  devnet:
+    external: true
+    name: devnet

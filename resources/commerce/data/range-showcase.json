@@ -1,0 +1,355 @@
+{
+  "chapters": [
+    {
+      "id": "fruit-jellies",
+      "title": "Fruit Jellies",
+      "color": "#f162a4",
+      "slides": [
+        "M063",
+        "M081",
+        "M082",
+        "M247"
+      ],
+      "brush": "/meridian-assets/assets/motion/range/brush.png"
+    },
+    {
+      "id": "milk-candies",
+      "title": "Milk Candies",
+      "color": "#e7b806",
+      "slides": [
+        "M048",
+        "570823",
+        "M049",
+        "M117",
+        "53580",
+        "56543"
+      ],
+      "brush": "/meridian-assets/assets/motion/range/brush.png"
+    },
+    {
+      "id": "pralines",
+      "title": "Pralines",
+      "color": "#955fad",
+      "slides": [
+        "P512",
+        "T501",
+        "S551"
+      ],
+      "brush": "/meridian-assets/assets/motion/range/brush.png"
+    },
+    {
+      "id": "parkur-mini",
+      "title": "Parkur Mini",
+      "color": "#b3cd32",
+      "slides": [
+        "A521",
+        "A517",
+        "A522",
+        "4640075008974"
+      ],
+      "brush": "/meridian-assets/assets/motion/range/brush.png"
+    }
+  ],
+  "slides": {
+    "M063": {
+      "title": "Flower",
+      "subtitle": "Jelly Candies",
+      "tile": "flower",
+      "pieces": [
+        "jellies",
+        "apple",
+        "flower",
+        "dome",
+        "orange",
+        "raspberry",
+        "flower"
+      ],
+      "pack": "/meridian-assets/assets/motion/M063.webp"
+    },
+    "M081": {
+      "title": "Assorted",
+      "subtitle": "Marmalade",
+      "tile": "jellies",
+      "pieces": [
+        "jellies",
+        "dome",
+        "dome",
+        "jellies",
+        "raspberry",
+        "orange",
+        "apple"
+      ],
+      "pack": "/meridian-assets/assets/motion/M081.webp"
+    },
+    "M082": {
+      "title": "Fruit & Berry",
+      "subtitle": "Jelly Mix",
+      "tile": "berries",
+      "pieces": [
+        "berries",
+        "raspberry",
+        "dome",
+        "berries",
+        "raspberry",
+        "jellies",
+        "dome"
+      ],
+      "pack": "/meridian-assets/assets/motion/M082.webp"
+    },
+    "M247": {
+      "title": "Citrus",
+      "subtitle": "Dolce Villa",
+      "tile": "slice",
+      "pieces": [
+        "hero-jelly",
+        "orange",
+        "slice",
+        "slice",
+        "orange",
+        "loose-jelly",
+        "orange"
+      ],
+      "pack": "/meridian-assets/assets/motion/M247.webp"
+    },
+    "M048": {
+      "title": "Creamy",
+      "subtitle": "Milk Candy",
+      "tile": "milk",
+      "pieces": [
+        "hero-candy",
+        "stack",
+        "split",
+        "milk",
+        "cream",
+        "fudge",
+        "caramel"
+      ],
+      "pack": "/meridian-assets/assets/motion/M048.webp"
+    },
+    "570823": {
+      "title": "Original",
+      "subtitle": "Milk Candy",
+      "tile": "split",
+      "pieces": [
+        "split",
+        "milk",
+        "hero-candy",
+        "fudge",
+        "caramel",
+        "cream",
+        "stack"
+      ],
+      "pack": "/meridian-assets/assets/motion/570823.webp"
+    },
+    "M049": {
+      "title": "Azov",
+      "subtitle": "Milk Candy",
+      "tile": "fudge",
+      "pieces": [
+        "fudge",
+        "cream",
+        "milk",
+        "split",
+        "hero-candy",
+        "stack",
+        "caramel"
+      ],
+      "pack": "/meridian-assets/assets/motion/M049.webp"
+    },
+    "M117": {
+      "title": "Assorted",
+      "subtitle": "Milk Candies",
+      "tile": "hero-candy",
+      "pieces": [
+        "stack",
+        "milk",
+        "hero-candy",
+        "split",
+        "fudge",
+        "cream",
+        "caramel"
+      ],
+      "pack": "/meridian-assets/assets/motion/M117.webp"
+    },
+    "53580": {
+      "title": "Toffee",
+      "subtitle": "Milk Filling",
+      "tile": "toffee",
+      "pieces": [
+        "toffee",
+        "caramel",
+        "cream",
+        "milk",
+        "stack",
+        "fudge",
+        "toffee"
+      ],
+      "pack": "/meridian-assets/assets/motion/53580.webp"
+    },
+    "56543": {
+      "title": "Nanobons",
+      "subtitle": "Hard Candy",
+      "tile": "drops",
+      "pieces": [
+        "drops",
+        "orange",
+        "apple",
+        "drops",
+        "raspberry",
+        "orange",
+        "drops"
+      ],
+      "pack": "/meridian-assets/assets/motion/56543.webp"
+    },
+    "P512": {
+      "title": "Kartoshka",
+      "subtitle": "Praline",
+      "tile": "loose-praline",
+      "pieces": [
+        "pair",
+        "truffle",
+        "loose-praline",
+        "chocolate",
+        "cocoa",
+        "truffle",
+        "chocolate"
+      ],
+      "pack": "/meridian-assets/assets/motion/P512.webp"
+    },
+    "T501": {
+      "title": "Trepet",
+      "subtitle": "Mini Dessert",
+      "tile": "hero-wafer",
+      "pieces": [
+        "hero-wafer",
+        "chocolate",
+        "nuts",
+        "wafer",
+        "chocolate",
+        "peanut",
+        "cocoa"
+      ],
+      "pack": "/meridian-assets/assets/motion/T501.webp"
+    },
+    "S551": {
+      "title": "Dokanto",
+      "subtitle": "Assorted",
+      "tile": "chocolate",
+      "pieces": [
+        "truffle",
+        "raspberry",
+        "chocolate",
+        "fruit-centre",
+        "raspberry",
+        "cocoa",
+        "chocolate"
+      ],
+      "pack": "/meridian-assets/assets/motion/S551.webp"
+    },
+    "A521": {
+      "title": "Peanut",
+      "subtitle": "Parkur Mini",
+      "tile": "bar",
+      "pieces": [
+        "broken",
+        "peanut",
+        "bar",
+        "nuts",
+        "peanut",
+        "chocolate",
+        "caramel"
+      ],
+      "pack": "/meridian-assets/assets/motion/A521.webp"
+    },
+    "A517": {
+      "title": "Hazelnut",
+      "subtitle": "With Peanut",
+      "tile": "hazel-bar",
+      "pieces": [
+        "hazel-bar",
+        "chocolate",
+        "hazelnut",
+        "nuts",
+        "peanut",
+        "chocolate",
+        "hazelnut"
+      ],
+      "pack": "/meridian-assets/assets/motion/A517.webp"
+    },
+    "A522": {
+      "title": "Puffed Rice",
+      "subtitle": "With Peanut",
+      "tile": "rice-bar",
+      "pieces": [
+        "rice-bar",
+        "caramel",
+        "rice",
+        "nuts",
+        "peanut",
+        "chocolate",
+        "rice"
+      ],
+      "pack": "/meridian-assets/assets/motion/A522.webp"
+    },
+    "4640075008974": {
+      "title": "Sunflower",
+      "subtitle": "With Peanut",
+      "tile": "seed-bar",
+      "pieces": [
+        "seed-bar",
+        "chocolate",
+        "nuts",
+        "peanut",
+        "seeds",
+        "chocolate",
+        "caramel"
+      ],
+      "pack": "/meridian-assets/assets/motion/4640075008974.webp"
+    }
+  },
+  "sprites": [
+    "dome",
+    "flower",
+    "jellies",
+    "berries",
+    "apple",
+    "raspberry",
+    "orange",
+    "slice",
+    "milk",
+    "toffee",
+    "drops",
+    "fudge",
+    "bar",
+    "peanut",
+    "hazelnut",
+    "chocolate",
+    "pair",
+    "truffle",
+    "cocoa",
+    "fruit-centre",
+    "caramel",
+    "cream",
+    "split",
+    "stack",
+    "seeds",
+    "rice",
+    "nuts",
+    "wafer",
+    "broken",
+    "hazel-bar",
+    "rice-bar",
+    "seed-bar"
+  ],
+  "labels": {
+    "browse": "Browse all products",
+    "navigation": "Range chapters",
+    "pause": "Pause motion",
+    "resume": "Resume motion",
+    "previous": "Previous product in {1}",
+    "next": "Next product in {1}",
+    "products": "{1} product navigation",
+    "action": "{1} — View {2}"
+  },
+  "browseHref": "#product-rows"
+}

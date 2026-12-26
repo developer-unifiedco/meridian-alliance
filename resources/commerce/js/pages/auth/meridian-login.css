@@ -1,0 +1,299 @@
+.meridian-login-page {
+    --login-navy: #1b2f52;
+    --login-cream: #f7f4ea;
+    --login-gold: #f0c45a;
+    --login-muted: #56657f;
+    --login-edge: var(--form-border);
+    --login-rule: #dbe0e8;
+    --login-error: #922638;
+    --storefront-field-ink: var(--login-navy);
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    min-block-size: min(730px, calc(100svh - 72px));
+    padding: clamp(20px, 5vw, 64px) clamp(14px, 4vw, 40px);
+    background: var(--login-cream);
+    color: var(--login-navy);
+    font: 400 15px/1.45 var(--house-sans);
+}
+.meridian-login-card {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    inline-size: min(100%, 1040px);
+    overflow: hidden;
+}
+.meridian-login-content {
+    min-inline-size: 0;
+    padding: clamp(28px, 5vw, 56px);
+}
+.meridian-login-header {
+    margin-block-end: 24px;
+}
+.meridian-login-page :is(h1, h2) {
+    font: 800 36px/1.1 var(--house-serif);
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+}
+.meridian-login-page h1 {
+    font-size: 32px;
+}
+.meridian-login-header p {
+    margin-block-start: 8px;
+    color: var(--login-muted);
+    overflow-wrap: anywhere;
+}
+.meridian-login-google-section {
+    display: grid;
+    gap: 13px;
+    margin-block-end: 17px;
+}
+.meridian-login-page :is(.meridian-login-google, .meridian-login-submit) {
+    inline-size: 100%;
+}
+.meridian-login-page .meridian-login-google {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-block-size: 44px;
+    padding-inline: 24px;
+    border-radius: 10px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    touch-action: manipulation;
+    border: 1px solid var(--login-edge);
+    background: #fff;
+    color: var(--login-navy);
+}
+.meridian-login-google img {
+    display: block;
+    inline-size: 18px;
+    block-size: 18px;
+    object-fit: contain;
+}
+.meridian-login-page .meridian-login-google:hover:not(:disabled) {
+    background: #f5f7fb;
+}
+.meridian-login-google-status {
+    font-size: 13px;
+    text-align: center;
+    color: var(--login-muted);
+}
+.meridian-login-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--login-muted);
+    font-size: 13px;
+}
+.meridian-login-divider::before,
+.meridian-login-divider::after {
+    content: '';
+    flex: 1;
+    border-block-start: 1px solid var(--login-rule);
+}
+.meridian-login-form {
+    display: grid;
+    gap: 20px;
+    min-inline-size: 0;
+}
+.meridian-login-label-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 12px;
+}
+.meridian-login-page .meridian-login-input[aria-controls],
+.meridian-login-page .meridian-login-input#password {
+    padding-inline-end: 48px;
+}
+.meridian-login-field button[aria-controls='password'] {
+    inset-inline: auto 3px;
+    justify-content: center;
+    inline-size: 44px;
+    color: var(--login-muted);
+}
+.meridian-login-remember {
+    min-block-size: 38px;
+    font-size: 14px;
+    color: var(--login-muted);
+    cursor: pointer;
+}
+.meridian-login-remember [data-state='checked'] {
+    background: var(--login-navy);
+    border-color: var(--login-navy);
+    color: white;
+}
+.meridian-login-alternatives {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    margin-block-start: 9px;
+    text-align: center;
+    color: var(--login-muted);
+    font-size: 14px;
+}
+.meridian-login-alternatives > :is(button, a) {
+    min-block-size: 44px;
+}
+.meridian-login-alternatives > a {
+    display: inline-flex;
+    align-items: center;
+}
+.meridian-login-page .meridian-login-link {
+    color: var(--login-navy);
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: underline;
+    text-decoration-color: #8a96aa;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+.meridian-login-page .meridian-login-link:hover {
+    text-decoration-color: currentColor;
+}
+.meridian-login-page :is(a, input, button):focus-visible:not(.meridian-login-input) {
+    outline: 2px solid var(--login-navy);
+    outline-offset: 3px;
+}
+.meridian-login-field button[aria-controls='password']:focus-visible {
+    outline-offset: -4px;
+}
+.meridian-login-message {
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #f0f4fa;
+    font-size: 14px;
+}
+.meridian-login-error {
+    background: #fff0f2;
+    color: var(--login-error);
+}
+.meridian-login-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    min-inline-size: 0;
+    padding: clamp(28px, 5vw, 56px);
+    background: var(--login-navy);
+    color: #fff9ea;
+}
+.meridian-login-panel h2 {
+    color: var(--login-gold);
+    font-size: clamp(27px, 3vw, 34px);
+}
+.meridian-login-panel p {
+    margin-block-start: 8px;
+    color: #e4e8f0;
+}
+.meridian-login-artwork {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-items: center;
+    min-block-size: 210px;
+    isolation: isolate;
+}
+.meridian-login-artwork::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inline-size: 87%;
+    aspect-ratio: 2.15;
+    border-radius: 50%;
+    border: 1px solid rgb(240 196 90 / 41%);
+    transform: rotate(-24deg);
+}
+.meridian-login-artwork::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inline-size: 76%;
+    aspect-ratio: 2.1;
+    border: 1px solid rgb(238 123 77 / 31%);
+    border-radius: 50%;
+    transform: rotate(18deg);
+}
+.meridian-login-artwork img {
+    inline-size: min(100%, 335px);
+    block-size: auto;
+    filter: drop-shadow(0 15px 15px rgb(10 21 44 / 34%));
+}
+.meridian-login-thumbnails {
+    display: flex;
+    align-items: center;
+    gap: clamp(8px, 1vw, 14px);
+    min-block-size: 180px;
+}
+.meridian-login-thumbnail {
+    display: grid;
+    flex: 0 1 128px;
+    min-inline-size: 0;
+    aspect-ratio: 1;
+    place-items: center;
+    overflow: hidden;
+    padding: 8px;
+    border-radius: 13px;
+    background: var(--login-cream);
+    color: var(--login-navy);
+}
+.meridian-login-thumbnail img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+}
+.meridian-login-more {
+    flex-basis: 68px;
+    font-weight: 700;
+}
+.meridian-login-benefits {
+    display: grid;
+    gap: 10px;
+    border-block-start: 1px solid rgb(247 244 234 / 24%);
+    padding-block-start: 18px;
+}
+.meridian-login-benefits li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+}
+.meridian-login-benefits svg {
+    flex: none;
+    inline-size: 19px;
+    block-size: 19px;
+    color: #e4e8f0;
+}
+.meridian-login-card.meridian-login-confirm {
+    grid-template-columns: minmax(0, 1fr);
+    inline-size: min(100%, 520px);
+}
+.meridian-login-confirm .meridian-login-alternatives {
+    margin-block-start: 12px;
+}
+@media (max-width: 759px) {
+    .meridian-login-card {
+        grid-template-columns: minmax(0, 1fr);
+        max-inline-size: 520px;
+    }
+    .meridian-login-content,
+    .meridian-login-panel {
+        padding: clamp(22px, 5vw, 36px);
+    }
+    .meridian-login-page h1 {
+        font-size: clamp(30px, 8.5vw, 36px);
+    }
+    .meridian-login-thumbnails {
+        min-block-size: 124px;
+    }
+    .meridian-login-artwork {
+        min-block-size: 0;
+    }
+    .meridian-login-artwork img {
+        inline-size: min(100%, 260px);
+    }
+}

@@ -1,0 +1,5 @@
+[
+    {"id": "best-sellers", "title": "Best Sellers", "codes": ["A521", "56543", "M081", "P512"]},
+    {"id": "featured", "title": "Featured", "codes": ["M247", "T501", "M048", "A517"]},
+    {"id": "parkur-mini", "title": "Parkur Mini", "codes": ["A521", "A517", "A522", "4640075008974"]}
+]

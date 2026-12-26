@@ -1,0 +1,18 @@
+{
+    "banner": {
+        "title": "Shop all",
+        "accent": "fragrances.",
+        "description": "Explore the house collection by scent family or occasion.",
+        "buttonLabel": "Browse fragrances",
+        "image": "/commerce-assets/fragrances/nocturne-campaign.webp",
+        "imageAlt": ""
+    },
+    "filters": [
+        { "key": "search", "visible": true },
+        { "key": "family", "visible": true },
+        { "key": "category", "visible": true },
+        { "key": "collection", "visible": true },
+        { "key": "concern", "visible": true },
+        { "key": "price", "visible": true }
+    ]
+}

@@ -1,0 +1,33 @@
+{
+  "sections": [
+    {"id":"hero","type":"hero","label":"Hero","hint":"The opening headline, tagline and wholesale call to action."},
+    {"id":"ribbons","type":"ribbons","label":"Scrolling ribbons","hint":"The two moving strips below the hero."},
+    {"id":"range","type":"range","label":"Range showcase","hint":"By default this uses the animated range. Selecting products uses the product row template.","title":"Range showcase","titleAr":"تشكيلة المنتجات"},
+    {"id":"wholesale-preview","type":"wholesale-preview","label":"Wholesale and best sellers","hint":"The trade introduction and its best-selling products.","title":"From the wholesale catalogue","titleAr":"من كتالوج الجملة"},
+    {"id":"milk-candies","type":"products","label":"Milk candies","hint":"A product row in the catalogue.","category":"milk-candies","title":"Milk candies","titleAr":"حلوى الحليب"},
+    {"id":"pralines","type":"products","label":"Chocolate and snacks","hint":"A product row in the catalogue.","category":"chocolate-and-snacks","title":"Chocolate & snacks","titleAr":"الشوكولاتة والوجبات الخفيفة"},
+    {"id":"fruit-jellies","type":"products","label":"Fruit jellies","hint":"A product row in the catalogue.","category":"fruit-jellies","title":"Fruit jellies","titleAr":"حلوى الفواكه الهلامية"},
+    {"id":"wholesale-story","type":"wholesale-story","label":"Wholesale story","hint":"The trade assortment, feature image and link to the wholesale catalogue."},
+    {"id":"about","type":"about","label":"About Meridian","hint":"The brand story, catalogue link and row of brand links."},
+    {"id":"faq","type":"faq","label":"FAQ","hint":"Questions and answers about wholesale orders."}
+  ],
+  "fixedSections": [
+    {"id":"announcement","type":"announcement","label":"Announcement bar","hint":"Rotating messages above the shared navbar."},
+    {"id":"footer","type":"footer","label":"Footer","hint":"Trade enquiries, links and contact details at the bottom of the homepage."}
+  ],
+  "shop": {
+    "title": "From fruity jellies to chocolate crunch.",
+    "titleAr": "من حلوى الفواكه الهلامية إلى الشوكولاتة المقرمشة.",
+    "collections": null,
+    "filters": ["q", "category", "brand", "sort"],
+    "copy": {}
+  },
+  "navigation": {
+    "links": null,
+    "copy": {}
+  },
+  "defaultLinks": [
+    {"id":"catalogue","label":"Catalogue","labelAr":"الكتالوج","href":"/products"},
+    {"id":"wholesale","label":"Wholesale","labelAr":"الجملة","href":"/wholesale"}
+  ]
+}

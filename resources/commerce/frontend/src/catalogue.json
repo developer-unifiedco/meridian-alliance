@@ -1,0 +1,149 @@
+[
+    {
+        "id": "milk-candies",
+        "title": "Milk candies & hard candy",
+        "brand": "Azov",
+        "products": [
+            {
+                "code": "M048",
+                "sku": "MA-M048",
+                "name": "Creamy Milk Candies",
+                "pack": "4 × 1 kg",
+                "weight": "4 kg"
+            },
+            {
+                "code": "570823",
+                "sku": "MA-570823",
+                "name": "Original Milk Candy",
+                "pack": "4 × 1 kg",
+                "weight": "4 kg"
+            },
+            {
+                "code": "M049",
+                "sku": "MA-M049",
+                "name": "Azov Milk Candies",
+                "pack": "4 × 1 kg",
+                "weight": "4 kg"
+            },
+            {
+                "code": "M117",
+                "sku": "MA-M117",
+                "name": "Assorted Milk Candies",
+                "pack": "4 × 1 kg",
+                "weight": "4 kg"
+            },
+            {
+                "code": "53580",
+                "sku": "MA-53580",
+                "name": "Toffee with Milk Filling",
+                "pack": "4 × 1 kg",
+                "weight": "4 kg"
+            },
+            {
+                "code": "56543",
+                "sku": "MA-56543",
+                "name": "Nanobons Assorted Candy",
+                "pack": "4 × 1 kg",
+                "weight": "4 kg"
+            }
+        ]
+    },
+    {
+        "id": "fruit-jellies",
+        "title": "Jelly & fruit confectionery",
+        "brand": "Azov",
+        "products": [
+            {
+                "code": "M063",
+                "sku": "MA-M063",
+                "name": "Flower Jelly Candies",
+                "pack": "4 × 1 kg",
+                "weight": "4 kg"
+            },
+            {
+                "code": "M081",
+                "sku": "MA-M081",
+                "name": "Assorted Jelly Marmalade",
+                "pack": "2 kg box",
+                "weight": "2 kg"
+            },
+            {
+                "code": "M082",
+                "sku": "MA-M082",
+                "name": "Fruit & Berry Mix Jelly",
+                "pack": "2 kg box",
+                "weight": "2 kg"
+            },
+            {
+                "code": "M247",
+                "sku": "MA-M247",
+                "name": "Dolce Villa Citrus Slices",
+                "pack": "1 kg box",
+                "weight": "1 kg"
+            }
+        ]
+    },
+    {
+        "id": "pralines",
+        "title": "Pralines & mini desserts",
+        "brand": "Nevsky Konditer",
+        "products": [
+            {
+                "code": "P512",
+                "sku": "MA-P512",
+                "name": "Kartoshka Praline Sweets",
+                "pack": "9 × 500 g",
+                "weight": "4.5 kg"
+            },
+            {
+                "code": "T501",
+                "sku": "MA-T501",
+                "name": "Trepet Mini Dessert",
+                "pack": "5 × 500 g",
+                "weight": "2.5 kg"
+            },
+            {
+                "code": "S551",
+                "sku": "MA-S551",
+                "name": "Dokanto Assorted",
+                "pack": "8 × 500 g",
+                "weight": "4 kg"
+            }
+        ]
+    },
+    {
+        "id": "parkur-mini",
+        "title": "Parkur Mini collection",
+        "brand": "Nevsky Konditer",
+        "products": [
+            {
+                "code": "A521",
+                "sku": "MA-A521",
+                "name": "Parkur Mini – Peanut",
+                "pack": "8 × 500 g",
+                "weight": "4 kg"
+            },
+            {
+                "code": "A517",
+                "sku": "MA-A517",
+                "name": "Parkur Mini – Peanut & Hazelnut",
+                "pack": "8 × 500 g",
+                "weight": "4 kg"
+            },
+            {
+                "code": "A522",
+                "sku": "MA-A522",
+                "name": "Parkur Mini – Peanut & Puffed Rice",
+                "pack": "8 × 500 g",
+                "weight": "4 kg"
+            },
+            {
+                "code": "4640075008974",
+                "sku": "MA-PARKUR-SUNFLOWER",
+                "name": "Parkur Mini – Peanut & Sunflower Seeds",
+                "pack": "8 × 500 g",
+                "weight": "4 kg"
+            }
+        ]
+    }
+]

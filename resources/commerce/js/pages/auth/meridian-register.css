@@ -1,0 +1,165 @@
+.meridian-register-page #register-heading {
+    font-size: clamp(30px, 8.5vw, 34px);
+}
+
+.meridian-register-page .meridian-register-panel {
+    justify-content: center;
+}
+
+.meridian-signup-password {
+    position: relative;
+}
+
+.meridian-signup-password .meridian-login-input {
+    padding-inline-end: 52px;
+}
+
+.meridian-signup-password-toggle {
+    position: absolute;
+    inset-block: 2px;
+    inset-inline-end: 2px;
+    display: grid;
+    place-items: center;
+    inline-size: 44px;
+    border-radius: 8px;
+    color: var(--login-muted);
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.meridian-signup-password-toggle:hover {
+    color: var(--login-navy);
+    background: #f5f7fb;
+}
+
+.meridian-register-page .meridian-signup-password-toggle:focus-visible {
+    outline-offset: -3px;
+}
+
+.meridian-signup-password-toggle svg {
+    inline-size: 17px;
+    block-size: 17px;
+}
+
+.meridian-signup-password-hint {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-block-size: 20px;
+    color: var(--login-muted);
+    font-size: 13px;
+}
+
+.meridian-signup-password-hint[data-met='true'] {
+    color: #216143;
+}
+
+.meridian-signup-password-hint svg {
+    inline-size: 15px;
+    block-size: 15px;
+}
+
+.meridian-signup-error {
+    color: var(--login-error);
+    font-size: 14px;
+}
+
+.meridian-signup-terms,
+.meridian-signup-switch {
+    margin-block-start: 16px;
+    color: var(--login-muted);
+    font-size: 13px;
+    text-align: center;
+    text-wrap: pretty;
+}
+
+.meridian-register-page :is(.meridian-signup-terms, .meridian-signup-switch) .meridian-login-link {
+    font-size: inherit;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .meridian-register-page :is(.meridian-login-google, .meridian-login-submit) {
+        transition: transform 140ms ease-out;
+    }
+
+    .meridian-register-page
+        :is(.meridian-login-google, .meridian-login-submit):active:not(:disabled) {
+        transform: scale(0.99);
+    }
+}
+
+@media (max-width: 759px) {
+    .meridian-register-page #register-heading {
+        font-size: clamp(28px, 8.2vw, 32px);
+    }
+}
+
+.meridian-google-sign-up .meridian-google-sign-up-card {
+    grid-template-columns: minmax(0, 1fr);
+    inline-size: min(100%, 680px);
+    max-inline-size: 680px;
+}
+
+.meridian-google-sign-up .meridian-login-content {
+    padding: clamp(22px, 5vw, 46px);
+}
+
+.meridian-google-sign-up-progress {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding-block-end: 16px;
+    margin-block-end: 22px;
+    border-block-end: 1px solid var(--login-rule);
+    list-style: none;
+}
+
+.meridian-google-sign-up-progress li {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--login-muted);
+    font-size: clamp(12px, 2.8vw, 14px);
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.meridian-google-sign-up-progress [aria-current='step'] {
+    color: var(--login-navy);
+    font-weight: 700;
+}
+
+.meridian-google-sign-up-marker {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 25px;
+    block-size: 25px;
+    border-radius: 50%;
+    background: #eff3f7;
+    color: var(--login-navy);
+}
+
+.meridian-google-sign-up-progress [aria-current='step'] .meridian-google-sign-up-marker {
+    background: var(--login-navy);
+    color: #fff;
+}
+
+.meridian-google-sign-up-marker svg {
+    inline-size: 15px;
+    block-size: 15px;
+}
+
+.meridian-google-sign-up .meridian-onboarding-account {
+    margin-block-end: 20px;
+}
+
+.meridian-google-sign-up-restart {
+    display: flex;
+    inline-size: fit-content;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 44px;
+    margin: 8px auto 0;
+    text-align: center;
+}

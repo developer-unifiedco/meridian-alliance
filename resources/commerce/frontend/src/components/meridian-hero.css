@@ -1,0 +1,63 @@
+/* The motif, packet lineup and wordmark share the stage's isolated stacking context. */
+.hero-stage .hero-art {
+    z-index: -1;
+    /* Fade only the packs where they pass behind the kicker and footer controls. */
+    mask-image: linear-gradient(
+        to bottom,
+        transparent,
+        #0003 8%,
+        #000 19%,
+        #000 71%,
+        #0002 87%,
+        transparent
+    );
+}
+
+.hero-art .pack-display {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    transform: translate(-50%, -54%);
+    width: clamp(123%, var(--stage-height) * 2.42, 150%);
+    max-width: none;
+    height: auto;
+    overflow: visible;
+    opacity: 0.86;
+}
+
+.pack-shadow {
+    filter: drop-shadow(2px 5px 4px #04112666) drop-shadow(3px 16px 14px #03173580);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .page-navigation-layer ~ main .topas-title [data-hero-letter] {
+        transform-box: fill-box;
+        transform-origin: center bottom;
+        animation: meridian-hero-letter-enter 560ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    }
+
+    .page-navigation-layer[open] ~ main .topas-title [data-hero-letter],
+    :root[data-topas-paused] .topas-title [data-hero-letter] {
+        animation-play-state: paused;
+    }
+}
+
+@keyframes meridian-hero-letter-enter {
+    from {
+        opacity: 0.15;
+        transform: translateY(19%) scaleY(0.88);
+    }
+}
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+    .hero-art .pack-display {
+        top: 50%;
+        transform: translate(-50%, -51%);
+        width: clamp(125%, var(--stage-height) * 0.89, 150%);
+        opacity: 0.96;
+    }
+
+    .pack-shadow {
+        filter: drop-shadow(1px 2px 2px #04112666) drop-shadow(2px 7px 7px #03173580);
+    }
+}

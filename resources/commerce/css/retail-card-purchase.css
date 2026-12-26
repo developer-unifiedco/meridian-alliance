@@ -1,0 +1,194 @@
+.retail-card-purchase {
+    --card-ink: var(--house-text, #142d50);
+    --card-edge: var(--house-edge, #8796a8);
+    --card-muted: var(--house-muted, #455b70);
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    min-inline-size: 0;
+    color: var(--card-ink);
+    container-type: inline-size;
+}
+
+.retail-card-price-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 3px 8px;
+    min-block-size: 24px;
+}
+
+.retail-card-price-row .retail-offer-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 3px 7px;
+    font-size: 16px;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+}
+
+.retail-card-price-row .retail-offer-price strong {
+    font-weight: 800;
+}
+
+.retail-card-price-row .retail-offer-price :is(del, .retail-offer-saving),
+.retail-card-availability,
+.retail-card-quantity,
+.retail-card-net-weight,
+.retail-card-variant-name {
+    color: var(--card-muted);
+    font-size: 13px;
+}
+
+.retail-card-net-weight {
+    margin: 0;
+}
+
+.retail-card-variant-name {
+    display: flex;
+    align-items: center;
+    min-block-size: 36px;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.retail-card-purchase .retail-card-variant {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    min-block-size: 44px;
+    inline-size: 100%;
+    padding: 6px 8px;
+    border: 1px solid var(--card-edge);
+    border-radius: 8px;
+    background: #fff;
+    text-align: start;
+    font-size: 13px;
+}
+
+.retail-card-variant span {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+}
+
+.retail-card-variant svg,
+.retail-card-add svg {
+    flex: none;
+    inline-size: 15px;
+    block-size: 15px;
+}
+
+.retail-card-variant-menu {
+    z-index: 90;
+    inline-size: min(max(var(--anchor-width, 10rem), 11rem), calc(100vw - 16px));
+    max-block-size: min(16rem, var(--available-height, 16rem));
+    overflow: auto;
+    padding: 4px;
+    border: 1px solid var(--retail-catalogue-border, #e4dfd0);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--house-text, #142d50);
+    font: 400 14px/1.35 var(--retail-catalogue-font, system-ui, sans-serif);
+    box-shadow: 0 8px 22px rgb(20 45 80 / 16%);
+}
+
+.retail-card-variant-menu [role='option'] {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-block-size: 44px;
+    padding: 6px 8px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.retail-card-variant-menu [role='option'][data-highlighted]:not([aria-disabled='true']) {
+    background: #edf2f7;
+}
+
+.retail-card-variant-menu [role='option'][aria-disabled='true'] {
+    background: transparent;
+    color: #626c79;
+    cursor: not-allowed;
+}
+
+.retail-card-variant-menu input {
+    inline-size: 100%;
+    min-block-size: 42px;
+    padding-inline: 8px;
+}
+
+.retail-card-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+}
+
+@container (min-width: 222px) {
+    .retail-card-purchase:not([data-single-action]) .retail-card-actions {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.14fr);
+    }
+}
+
+.retail-card-actions .retail-card-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-inline-size: 0;
+    min-block-size: 44px;
+    padding: 6px 8px;
+    border: 1px solid var(--card-ink);
+    border-radius: 8px;
+    color: var(--card-ink);
+    background: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    cursor: pointer;
+}
+
+.retail-card-actions .retail-card-add {
+    background: var(--card-ink);
+    color: #fff;
+}
+
+.retail-card-actions .retail-card-add:disabled {
+    border-color: #d1dae5;
+    background: #eff2f6;
+    color: #4d5e73;
+    cursor: default;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .retail-card-actions .retail-card-view:hover {
+        background: #edf2f7;
+    }
+    .retail-card-actions .retail-card-add:hover:enabled {
+        background: #244976;
+    }
+}
+
+.retail-card-purchase :is(button, a):focus-visible {
+    outline: 2px solid var(--card-ink);
+    outline-offset: 2px;
+}
+
+.retail-card-toast {
+    position: fixed;
+    z-index: 45;
+    inset-block-end: 18px;
+    inset-inline-end: 18px;
+    max-inline-size: min(23rem, calc(100vw - 36px));
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: #142d50;
+    color: #fff;
+    box-shadow: 0 4px 18px rgb(20 45 80 / 20%);
+    font-size: 14px;
+    pointer-events: none;
+}

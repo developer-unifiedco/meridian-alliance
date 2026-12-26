@@ -1,0 +1,6 @@
+@media (max-width: 749px) {
+    .site-footer .footer-main {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        overflow-wrap: anywhere;
+    }
+}

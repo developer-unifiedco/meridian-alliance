@@ -1,0 +1,23 @@
+@font-face {
+    font-family: 'DM Sans';
+    src: url('/meridian-assets/assets/fonts/dm-sans.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 100 1000;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Meridian Archivo';
+    src: url('/meridian-assets/assets/topas-hero/archivo.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 400 900;
+    font-display: swap;
+}
+
+:root {
+    --retail-catalogue-cream: #f7f4ea;
+    --retail-catalogue-border: #e4dfd0;
+    --retail-catalogue-navy: #112b50;
+    --retail-catalogue-muted: #626462;
+    --retail-catalogue-font: 'DM Sans', system-ui, sans-serif;
+}

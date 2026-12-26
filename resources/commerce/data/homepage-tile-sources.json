@@ -1,0 +1,10 @@
+{
+    "tiles": "categories",
+    "concerns": "collections",
+    "chooser": "categories",
+    "campaign": "brands",
+    "logos": "brands",
+    "shelf": "products",
+    "tabs": "products",
+    "spotlight": "products"
+}

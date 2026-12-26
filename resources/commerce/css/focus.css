@@ -1,0 +1,116 @@
+:root {
+    --focus-outline-color: light-dark(#665b50, #b1a89b);
+    --field-focus-border: var(--focus-outline-color);
+}
+
+:root.dark:not([data-admin-theme]) {
+    --focus-outline-color: #b1a89b;
+}
+
+html:has(.house-storefront:not(.house-admin-preview)) {
+    --focus-outline-color: #b09a71;
+    --field-focus-border: #f4d58e;
+}
+
+:root[data-admin-theme] {
+    --field-focus-border: var(--accent);
+}
+
+:root:is([data-admin-theme='dark'], [data-admin-theme='midnight']) {
+    --field-focus-border: color-mix(in srgb, var(--accent-soft) 78%, white);
+}
+
+:root[data-admin-theme='glass'] {
+    --focus-outline-color: var(--accent-soft);
+    --field-focus-border: var(--accent-soft);
+}
+
+.admin-order-dialog,
+.admin-delivery-settings {
+    --focus-outline-color: var(--text-subtle);
+    --field-focus-border: var(--text-subtle);
+    --field-focus-width: 1px;
+    --field-focus-offset: -1px;
+}
+
+.checkout-page {
+    --field-focus-width: 1px;
+    --field-focus-offset: -1px;
+}
+
+:where(
+    a[href],
+    button,
+    input,
+    select,
+    textarea,
+    summary,
+    [contenteditable='true'],
+    [tabindex]:not([tabindex='-1']),
+    [role='option'],
+    [role='menuitem'],
+    [role='menuitemcheckbox'],
+    [role='menuitemradio'],
+    main[tabindex],
+    #catalogue-result-count
+):focus-visible,
+:where(.focus-field):has(
+    :where(input[type='file'], [role='slider']):focus-visible
+) {
+    outline: 1px solid var(--focus-outline-color);
+    outline-offset: var(--focus-outline-offset, 1px);
+}
+
+:where(
+    input:not([type='checkbox'], [type='radio'], [type='range']),
+    select,
+    textarea,
+    .choice-trigger,
+    [role='option'],
+    [role='menuitem'],
+    [role='menuitemcheckbox'],
+    [role='menuitemradio'],
+    main[tabindex]
+):focus-visible,
+:where(.focus-field):has(
+    :where(input[type='file'], [role='slider']):focus-visible
+) {
+    outline-offset: -1px;
+}
+
+:root
+    :where(
+        input:not(
+            [type='button'],
+            [type='checkbox'],
+            [type='color'],
+            [type='file'],
+            [type='image'],
+            [type='radio'],
+            [type='range'],
+            [type='reset'],
+            [type='submit']
+        ),
+        textarea
+    ):focus:not(.focus-field *, [aria-invalid='true'], [data-input-otp]),
+:root
+    :is(.choice-trigger, [data-slot='select-trigger']):focus-visible:not(
+        [aria-invalid='true']
+    ),
+:root .focus-field:has(input:not([type='file']):focus),
+[data-slot='input-otp-slot'][data-active] {
+    border-color: var(--field-focus-border);
+    /* The inset edge adds weight without changing the field's size. */
+    outline: var(--field-focus-width, 2px) solid var(--field-focus-border);
+    outline-offset: var(--field-focus-offset, -2px);
+}
+
+:root .newsletter .focus-field:has(input:focus) {
+    outline-color: transparent;
+    box-shadow: inset 0 -1px 0 var(--field-focus-border);
+}
+
+.focus-field input:focus,
+.focus-field [role='slider']:focus-visible {
+    outline: none;
+}

@@ -1,0 +1,110 @@
+[
+    {
+        "skus": ["MA-M048", "MA-570823", "MA-M049", "MA-M117"],
+        "ingredients": "Sugar, glucose syrup, sweetened condensed milk, butter, skim milk powder, salt and vanilla flavouring.",
+        "ingredients_ar": "سكر، شراب الغلوكوز، حليب مكثف محلى، زبدة، مسحوق حليب منزوع الدسم، ملح ونكهة الفانيليا.",
+        "allergens": "Contains milk. May contain soy.",
+        "allergens_ar": "يحتوي على الحليب. قد يحتوي على الصويا.",
+        "nutrition": {"fat": 7, "saturates": 4.5, "carbohydrate": 79, "sugars": 61, "fibre": 0, "protein": 4.5, "salt": 0.35},
+        "shelf_life_months": 9
+    },
+    {
+        "skus": ["MA-53580"],
+        "ingredients": "Glucose syrup, sugar, sweetened condensed milk, palm fat, butter, whey powder, salt and caramel flavouring.",
+        "ingredients_ar": "شراب الغلوكوز، سكر، حليب مكثف محلى، دهن النخيل، زبدة، مسحوق مصل الحليب، ملح ونكهة الكراميل.",
+        "allergens": "Contains milk. May contain soy.",
+        "allergens_ar": "يحتوي على الحليب. قد يحتوي على الصويا.",
+        "nutrition": {"fat": 12, "saturates": 8, "carbohydrate": 77, "sugars": 59, "fibre": 0, "protein": 3.5, "salt": 0.4},
+        "shelf_life_months": 9
+    },
+    {
+        "skus": ["MA-56543"],
+        "ingredients": "Sugar, glucose syrup, citric acid, fruit flavourings and fruit and vegetable colour concentrates.",
+        "ingredients_ar": "سكر، شراب الغلوكوز، حمض الستريك، منكهات الفواكه ومركزات تلوين من الفواكه والخضراوات.",
+        "allergens": "May contain milk and soy.",
+        "allergens_ar": "قد يحتوي على الحليب والصويا.",
+        "nutrition": {"fat": 0, "saturates": 0, "carbohydrate": 98, "sugars": 74, "fibre": 0, "protein": 0, "salt": 0.02},
+        "shelf_life_months": 12
+    },
+    {
+        "skus": ["MA-M063"],
+        "ingredients": "Sugar, glucose syrup, water, apple juice concentrate, pectin, citric acid and fruit flavourings.",
+        "ingredients_ar": "سكر، شراب الغلوكوز، ماء، مركز عصير التفاح، بكتين، حمض الستريك ومنكهات الفواكه.",
+        "allergens": "May contain milk and soy.",
+        "allergens_ar": "قد يحتوي على الحليب والصويا.",
+        "nutrition": {"fat": 0.2, "saturates": 0, "carbohydrate": 78, "sugars": 56, "fibre": 1.2, "protein": 0.3, "salt": 0.06},
+        "shelf_life_months": 6
+    },
+    {
+        "skus": ["MA-M081"],
+        "ingredients": "Sugar, glucose syrup, apple purée, pectin, citric acid and assorted fruit flavourings.",
+        "ingredients_ar": "سكر، شراب الغلوكوز، هريس التفاح، بكتين، حمض الستريك ومنكهات فواكه متنوعة.",
+        "allergens": "May contain milk and soy.",
+        "allergens_ar": "قد يحتوي على الحليب والصويا.",
+        "nutrition": {"fat": 0.2, "saturates": 0, "carbohydrate": 75, "sugars": 55, "fibre": 1.5, "protein": 0.4, "salt": 0.08},
+        "shelf_life_months": 6
+    },
+    {
+        "skus": ["MA-M082"],
+        "ingredients": "Sugar, glucose syrup, water, apple juice concentrate, raspberry and blackcurrant juice concentrates, pectin and citric acid.",
+        "ingredients_ar": "سكر، شراب الغلوكوز، ماء، مركز عصير التفاح، مركزا عصير توت العليق والكشمش الأسود، بكتين وحمض الستريك.",
+        "allergens": "May contain milk and soy.",
+        "allergens_ar": "قد يحتوي على الحليب والصويا.",
+        "nutrition": {"fat": 0.2, "saturates": 0, "carbohydrate": 76, "sugars": 57, "fibre": 1.4, "protein": 0.4, "salt": 0.07},
+        "shelf_life_months": 6
+    },
+    {
+        "skus": ["MA-M247"],
+        "ingredients": "Sugar, glucose syrup, water, orange and lemon juice concentrates, pectin, citric acid and citrus oils.",
+        "ingredients_ar": "سكر، شراب الغلوكوز، ماء، مركزا عصير البرتقال والليمون، بكتين، حمض الستريك وزيوت الحمضيات.",
+        "allergens": "May contain milk and soy.",
+        "allergens_ar": "قد يحتوي على الحليب والصويا.",
+        "nutrition": {"fat": 0.1, "saturates": 0, "carbohydrate": 77, "sugars": 60, "fibre": 1.1, "protein": 0.2, "salt": 0.05},
+        "shelf_life_months": 6
+    },
+    {
+        "skus": ["MA-P512"],
+        "ingredients": "Sugar, wheat biscuit crumbs, vegetable fat, cocoa powder, milk powder, roasted hazelnuts, soy lecithin and vanilla flavouring.",
+        "ingredients_ar": "سكر، فتات بسكويت القمح، دهون نباتية، مسحوق الكاكاو، مسحوق الحليب، بندق محمص، ليسيثين الصويا ونكهة الفانيليا.",
+        "allergens": "Contains wheat, milk, hazelnuts and soy. May contain peanuts.",
+        "allergens_ar": "يحتوي على القمح والحليب والبندق والصويا. قد يحتوي على الفول السوداني.",
+        "nutrition": {"fat": 26, "saturates": 14, "carbohydrate": 58, "sugars": 46, "fibre": 3.5, "protein": 6, "salt": 0.25},
+        "shelf_life_months": 9
+    },
+    {
+        "skus": ["MA-T501"],
+        "ingredients": "Sugar, cocoa butter, cocoa powder, glucose syrup, milk powder, wheat wafer pieces, soy lecithin and vanilla flavouring.",
+        "ingredients_ar": "سكر، زبدة الكاكاو، مسحوق الكاكاو، شراب الغلوكوز، مسحوق الحليب، قطع ويفر القمح، ليسيثين الصويا ونكهة الفانيليا.",
+        "allergens": "Contains milk, wheat and soy. May contain peanuts and tree nuts.",
+        "allergens_ar": "يحتوي على الحليب والقمح والصويا. قد يحتوي على الفول السوداني والمكسرات الشجرية.",
+        "nutrition": {"fat": 27, "saturates": 16, "carbohydrate": 57, "sugars": 48, "fibre": 2.5, "protein": 6, "salt": 0.2},
+        "shelf_life_months": 12
+    },
+    {
+        "skus": ["MA-S551"],
+        "ingredients": "Sugar, vegetable fat, cocoa powder, milk powder, wheat wafer pieces, roasted hazelnuts and soy lecithin.",
+        "ingredients_ar": "سكر، دهون نباتية، مسحوق الكاكاو، مسحوق الحليب، قطع ويفر القمح، بندق محمص وليسيثين الصويا.",
+        "allergens": "Contains milk, wheat, hazelnuts and soy. May contain peanuts.",
+        "allergens_ar": "يحتوي على الحليب والقمح والبندق والصويا. قد يحتوي على الفول السوداني.",
+        "nutrition": {"fat": 30, "saturates": 17, "carbohydrate": 54, "sugars": 45, "fibre": 3, "protein": 7, "salt": 0.24},
+        "shelf_life_months": 9
+    },
+    {
+        "skus": ["MA-A521"],
+        "ingredients": "Glucose syrup, roasted peanuts, sugar, palm kernel oil, whey powder, cocoa powder, skim milk powder, soy lecithin and salt.",
+        "ingredients_ar": "شراب الغلوكوز، فول سوداني محمص، سكر، زيت نوى النخيل، مسحوق مصل الحليب، مسحوق الكاكاو، مسحوق حليب منزوع الدسم، ليسيثين الصويا وملح.",
+        "allergens": "Contains peanuts, milk and soy. May contain wheat and tree nuts.",
+        "allergens_ar": "يحتوي على الفول السوداني والحليب والصويا. قد يحتوي على القمح والمكسرات الشجرية.",
+        "nutrition": {"fat": 28, "saturates": 12, "carbohydrate": 51, "sugars": 38, "fibre": 3.5, "protein": 10, "salt": 0.35},
+        "shelf_life_months": 12
+    },
+    {
+        "skus": ["MA-A517"],
+        "ingredients": "Glucose syrup, roasted peanuts, sugar, palm kernel oil, roasted hazelnuts, whey powder, cocoa powder, skim milk powder, soy lecithin and salt.",
+        "ingredients_ar": "شراب الغلوكوز، فول سوداني محمص، سكر، زيت نوى النخيل، بندق محمص، مسحوق مصل الحليب، مسحوق الكاكاو، مسحوق حليب منزوع الدسم، ليسيثين الصويا وملح.",
+        "allergens": "Contains peanuts, hazelnuts, milk and soy. May contain wheat.",
+        "allergens_ar": "يحتوي على الفول السوداني والبندق والحليب والصويا. قد يحتوي على القمح.",
+        "nutrition": {"fat": 31, "saturates": 13, "carbohydrate": 48, "sugars": 36, "fibre": 4, "protein": 9, "salt": 0.32},
+        "shelf_life_months": 12
+    }
+]

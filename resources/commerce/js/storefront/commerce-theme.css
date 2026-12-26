@@ -1,0 +1,246 @@
+html:has(.meridian-commerce) {
+    --color-nm-rose: var(--house-gold);
+    --color-nm-rose-dark: var(--house-gold);
+    --color-nm-berry: var(--house-gold);
+    --color-nm-coral: var(--house-gold);
+    --color-nm-paper: var(--house-surface);
+    --color-nm-ink: var(--house-text);
+    --color-nm-muted: var(--house-muted);
+    --color-nm-cream: var(--house-ink);
+    --color-nm-blush: var(--house-hover);
+    --color-nm-line: var(--house-line);
+    --color-nm-gold: var(--house-gold);
+    background: var(--house-ink);
+}
+
+.nm-storefront {
+    --rose: var(--house-gold);
+    --rose-dark: var(--house-gold);
+    --berry: var(--house-gold);
+    --coral: var(--house-gold);
+    --paper: var(--house-surface);
+    --ink: var(--house-text);
+    --muted: var(--house-muted);
+    --cream: var(--house-ink);
+    --blush: var(--house-hover);
+    --line: var(--house-line);
+    --gold: var(--house-gold);
+    --serif: var(--house-serif);
+    --sans: var(--house-sans);
+    color: var(--ink);
+    font: 400 14px/1.5 var(--sans);
+    background: var(--cream);
+}
+
+.nm-storefront .wrap {
+    width: min(1344px, calc(100% - 96px));
+}
+
+.nm-storefront :is(.hero, .hero--reference, .newsletter, .campaign, .homepage-block.cms-pastel) {
+    --cms-background: var(--paper);
+    background: var(--paper) !important;
+    color: var(--ink);
+}
+
+.nm-storefront .hero--reference .hero-copy :is(h1, h1 em) {
+    color: var(--ink);
+}
+
+.nm-storefront .hero--reference .hero-copy h1 em {
+    color: var(--gold);
+}
+
+.nm-storefront :is(.product-image, .collection-cover, .collection-brand-art, .directory-art) img {
+    mix-blend-mode: normal;
+}
+
+.nm-storefront :is(.collection-brand-art, .directory-art, .product-detail-stage) {
+    border-radius: 4px;
+}
+
+.nm-storefront .product-detail-purchase h1,
+.nm-storefront .directory-heading h1 {
+    color: var(--ink);
+}
+
+.nm-storefront .product-detail-purchase h1 {
+    font-family: var(--serif);
+    font-size: clamp(30px, 3vw, 44px);
+}
+
+.nm-storefront .button {
+    background: var(--gold);
+    color: #fff;
+    border: 1px solid var(--house-edge);
+}
+
+.nm-storefront .button:hover {
+    background: var(--blush);
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.nm-storefront :is(input, textarea)::placeholder {
+    color: var(--muted);
+    opacity: 1;
+}
+
+body:has(.meridian-commerce) .choice-popup {
+    --option-bg: var(--house-surface);
+    --input-border: var(--house-edge);
+    --pill-hover-bg: var(--house-hover);
+    --accent: var(--house-gold);
+    --text: var(--house-text);
+    color-scheme: light;
+    font-family: var(--house-sans);
+}
+
+@media (max-width: 1023px) {
+    .nm-storefront .wrap {
+        width: calc(100% - 32px);
+    }
+}
+
+@media (max-width: 570px) {
+    .masthead .tools:has(.customer-menu-trigger) .saved-shortcut {
+        display: none;
+    }
+
+    .house-storefront:has(.masthead .customer-menu-trigger) .sheet .menu-saved {
+        display: flex;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nm-storefront *,
+    .nm-storefront *::before,
+    .nm-storefront *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+.house-auth {
+    --color-background: var(--house-ink);
+    --color-foreground: var(--house-text);
+    --color-card: var(--house-surface);
+    --color-card-foreground: var(--house-text);
+    --color-primary: var(--house-gold);
+    --color-primary-foreground: var(--house-ink);
+    --color-secondary: var(--house-hover);
+    --color-secondary-foreground: var(--house-text);
+    --color-accent: var(--house-hover);
+    --color-accent-foreground: var(--house-gold);
+    --color-muted: var(--house-hover);
+    --color-muted-foreground: var(--house-muted);
+    --color-destructive: #a32b27;
+    --color-border: var(--house-edge);
+    --color-input: var(--house-edge);
+    --color-ring: var(--house-gold);
+    display: grid;
+    min-height: 60svh;
+    place-items: center;
+    padding-block: clamp(32px, 6vw, 80px);
+}
+
+.house-auth-panel {
+    display: grid;
+    gap: 20px;
+    width: min(100%, 440px);
+    padding: clamp(20px, 4vw, 36px);
+    border: 1px solid var(--house-line);
+    background: var(--house-surface);
+}
+
+.house-auth-panel h1 {
+    font-size: clamp(28px, 3vw, 40px);
+    line-height: 1.14;
+    text-wrap: balance;
+}
+
+.house-auth-panel header p {
+    margin-top: 8px;
+    color: var(--house-muted);
+}
+
+.house-auth-panel a:not([data-slot='button']) {
+    color: var(--house-gold);
+}
+
+.nm-storefront .store-variant-choice {
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid var(--house-edge);
+    border-radius: 4px;
+    background: var(--paper);
+    color: var(--ink);
+    padding: 8px 10px;
+}
+
+.nm-storefront .store-variant-choice svg {
+    width: 16px;
+    height: 16px;
+    color: var(--gold);
+}
+
+.meridian-retail { padding-block: clamp(28px, 5vw, 60px) 56px; }
+.meridian-retail-heading, .meridian-retail-results {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+}
+.nm-storefront .meridian-retail-heading h1 {
+    font: 800 clamp(32px, 5vw, 56px)/1.08 var(--house-serif);
+    text-wrap: balance;
+}
+.meridian-retail-filters {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 1fr)) auto;
+    align-items: end;
+    gap: 12px;
+    margin-block: 22px 15px;
+}
+.meridian-retail-filters:has(.meridian-retail-collection) {
+    grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)) auto;
+}
+.meridian-retail-filters label { display: block; font-weight: 700; margin-bottom: 4px; }
+.meridian-retail-filters :is(input, [role='combobox']) {
+    width: 100%;
+    min-height: 46px;
+    padding-inline: 12px;
+    background: #fff;
+    border: 1px solid var(--house-edge);
+    border-radius: 8px;
+}
+.meridian-shop-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    padding-inline: 18px;
+    background: #112b50;
+    color: #fff;
+    border-radius: 8px;
+    font-weight: 700;
+}
+.meridian-retail-results { margin-bottom: 14px; }
+.nm-storefront .meridian-retail-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.meridian-retail-grid .product-card { padding: 12px; background: white; border: 1px solid var(--house-line); border-radius: 12px; }
+.meridian-retail-empty { padding: 24px 0; border-top: 1px solid var(--house-line); }
+.meridian-retail-empty h2 { font: 750 1.3rem/1.25 var(--house-serif); }
+.meridian-retail-empty p { margin-block: 8px; }
+
+@media (max-width: 830px) {
+    .nm-storefront .meridian-retail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 570px) {
+    .meridian-retail-filters, .meridian-retail-filters:has(.meridian-retail-collection) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .meridian-retail-filters [data-slot='field'],
+    .meridian-retail-collection,
+    .meridian-shop-button { grid-column: 1 / -1; }
+    .nm-storefront .meridian-retail-grid { gap: 10px; }
+    .meridian-retail-grid .product-card { padding: 8px; }
+}

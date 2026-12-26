@@ -1,0 +1,139 @@
+.meridian-onboarding-panel {
+    color: #112b50;
+}
+.meridian-onboarding-panel h1 {
+    font: 800 clamp(27px, 4vw, 40px)/1.09 var(--house-serif);
+    letter-spacing: -0.033em;
+    text-wrap: balance;
+}
+.meridian-auth-form {
+    display: grid;
+    gap: 18px;
+    min-width: 0;
+}
+.meridian-auth-address legend {
+    font: 750 18px/1.2 var(--house-serif);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+.meridian-auth-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 20px 16px;
+}
+.meridian-auth-field-wide {
+    grid-column: 1 / -1;
+}
+.meridian-auth-field .meridian-auth-input[aria-expanded='true'] {
+    background: #eff3f7;
+}
+.meridian-auth-address {
+    display: grid;
+    min-width: 0;
+    padding-top: 12px;
+    border-top: 1px solid #d4dbe2;
+}
+.meridian-auth-address legend {
+    padding-inline-end: 10px;
+}
+.meridian-auth-consent {
+    display: grid;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 9px;
+    background: #f7f4eb;
+}
+.meridian-auth-consent label {
+    display: flex;
+    align-items: start;
+    gap: 10px;
+    min-height: 44px;
+    padding: 8px 2px;
+    font-size: 13px;
+    line-height: 1.4;
+    cursor: pointer;
+}
+.meridian-auth-consent label + label {
+    border-top: 1px solid #dfd9ca;
+}
+.meridian-auth-consent input {
+    appearance: auto;
+}
+.meridian-auth-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+}
+.meridian-auth-restart {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 4px;
+    color: inherit;
+    font-size: 14px;
+    font-weight: 650;
+    text-underline-offset: 3px;
+    text-decoration: underline;
+}
+.meridian-auth-country-note {
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #eff3f7;
+    color: #324b69;
+    font-size: 14px;
+}
+.meridian-auth-primary {
+    flex: 1 1 210px;
+}
+.meridian-auth-primary svg {
+    width: 17px;
+    height: 17px;
+}
+.meridian-onboarding {
+    width: min(640px, calc(100% - 2 * var(--meridian-gutter, 16px)));
+    margin-inline: auto;
+    padding-block: clamp(24px, 5vw, 60px);
+}
+.meridian-onboarding-panel {
+    display: grid;
+    gap: 20px;
+    padding: clamp(16px, 4vw, 34px);
+}
+.meridian-onboarding-panel header p {
+    margin-top: 8px;
+    color: #425873;
+    font-size: 14px;
+}
+.meridian-onboarding-account {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #eff3f7;
+    overflow-wrap: anywhere;
+}
+.meridian-onboarding-account svg {
+    flex: none;
+    inline-size: 19px;
+    block-size: 19px;
+}
+.meridian-onboarding-account span {
+    display: block;
+    color: #425873;
+    font-size: 13px;
+}
+:is(.meridian-auth-actions button, .meridian-auth-restart, .meridian-auth-consent input):focus-visible {
+    outline: 2px solid #112b50;
+    outline-offset: 2px;
+}
+@media (max-width: 530px) {
+    .meridian-auth-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .meridian-auth-field input.meridian-auth-input {
+        font-size: 16px;
+    }
+}

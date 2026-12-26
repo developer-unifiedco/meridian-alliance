@@ -1,0 +1,260 @@
+@layer components {
+    .nm-storefront .collection-page {
+        --detail-secondary: var(--rose-dark);
+        padding-bottom: clamp(48px, 6vw, 84px);
+    }
+
+    .collection-page:dir(rtl) :is(.product-detail-breadcrumbs, .collection-link) svg {
+        scale: -1 1;
+    }
+
+    .collection-hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        min-block-size: 180px;
+        overflow: hidden;
+        border: 1px solid var(--retail-catalogue-border);
+        border-radius: 16px;
+        background: var(--paper);
+        color: var(--retail-catalogue-navy);
+    }
+
+    .collection-hero:has(.collection-cover) {
+        grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+    }
+
+    .collection-intro {
+        display: grid;
+        align-content: center;
+        gap: 8px;
+        min-inline-size: 0;
+        padding: 16px clamp(20px, 3vw, 40px);
+        overflow-wrap: anywhere;
+    }
+
+    .nm-storefront .collection-intro h1 {
+        margin: 0;
+        color: inherit;
+        font: 750 40px/1.08 var(--house-serif);
+        letter-spacing: -0.03em;
+        text-wrap: balance;
+    }
+
+    .nm-storefront .collection-description {
+        max-inline-size: 58ch;
+        margin: 0;
+        color: var(--house-muted);
+        font-size: 15px;
+        line-height: 1.45;
+    }
+
+    .collection-cover {
+        position: relative;
+        min-inline-size: 0;
+    }
+
+    .collection-cover img {
+        position: absolute;
+        inset: 0;
+        inline-size: 100%;
+        block-size: 100%;
+        padding: 16px;
+        object-fit: contain;
+    }
+
+    .collection-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 16px;
+        color: var(--house-muted);
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .nm-storefront .collection-link.collection-scope {
+        min-block-size: 28px;
+        color: var(--retail-catalogue-navy);
+    }
+
+    .collection-contents {
+        display: grid;
+        gap: 16px;
+        margin-block-start: 16px;
+        scroll-margin-top: var(--motion-header, 90px);
+    }
+
+    .discovery-toolbar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-inline-size: 0;
+        color: var(--retail-catalogue-navy);
+    }
+
+    .discovery-filters {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-inline-size: 0;
+        overflow-x: auto;
+        overscroll-behavior-inline: contain;
+        padding: 3px;
+        scrollbar-width: thin;
+        white-space: nowrap;
+    }
+
+    .discovery-chip-group {
+        display: flex;
+        flex: none;
+        align-items: center;
+        gap: 6px;
+        margin-inline-start: 4px;
+        padding-inline-start: 10px;
+        border-inline-start: 1px solid var(--retail-catalogue-border);
+    }
+
+    .discovery-filters .shop-collection {
+        flex: none;
+    }
+
+    @media (hover: hover) {
+        .discovery-filters .shop-collection:not([aria-current]):hover {
+            background: #fbf9f3;
+        }
+    }
+
+    .discovery-sort {
+        flex: none;
+        inline-size: clamp(132px, 39vw, 164px);
+        margin-inline-start: auto;
+    }
+
+    .nm-storefront .collection-page .catalogue-products-grid {
+        gap: 16px;
+        margin: 0;
+    }
+
+    .collection-brand-label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+    }
+
+    .collection-brand-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 24px 18px;
+    }
+
+    .collection-brand-art {
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        aspect-ratio: 1.8;
+        padding: 10%;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--paper);
+        color: var(--rose);
+        font: 42px/1 var(--serif);
+    }
+
+    .collection-brand-art img {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        object-fit: contain;
+        mix-blend-mode: multiply;
+    }
+
+    .collection-brand-label {
+        padding: 12px 2px;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+
+    .nm-storefront :is(.collection-brand-label, .collection-link) svg {
+        flex: none;
+        width: 17px;
+        height: 17px;
+        color: var(--rose-dark);
+    }
+
+    .collection-empty {
+        padding: 24px 0;
+    }
+
+    .nm-storefront .collection-link {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        min-height: 44px;
+        color: var(--rose-dark);
+        font-weight: 600;
+    }
+
+    @media (hover: hover) {
+        .collection-page
+            :is(
+                .collection-brand:hover .collection-brand-label,
+                .collection-link:hover
+            ) {
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+    }
+
+    @media (max-width: 900px) {
+        .collection-brand-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 640px) {
+        .collection-hero {
+            min-block-size: 130px;
+        }
+
+        .collection-hero:has(.collection-cover) {
+            grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        }
+
+        .collection-intro {
+            gap: 5px;
+            padding-block: 12px;
+            padding-inline: 16px 0;
+        }
+
+        .collection-hero:not(:has(.collection-cover)) .collection-intro {
+            padding-inline-end: 16px;
+        }
+
+        .nm-storefront .collection-intro h1 {
+            font-size: clamp(23px, 6.5vw, 30px);
+        }
+
+        .nm-storefront .collection-description {
+            font-size: 13px;
+            line-height: 1.35;
+        }
+
+        .collection-cover img {
+            padding: 12px;
+        }
+
+        .discovery-toolbar {
+            gap: 6px;
+        }
+
+        .discovery-sort {
+            inline-size: 128px;
+        }
+
+        .collection-brand-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px 12px;
+        }
+    }
+}

@@ -1,0 +1,221 @@
+{
+  "title": "Storefront",
+  "description": "",
+  "sections": [
+    {
+      "id": "hero",
+      "layout": "hero",
+      "name": "Hero",
+      "background": "original",
+      "source": "editorial",
+      "fields": {
+        "eyebrow": "",
+        "title": "",
+        "description": "",
+        "button": "",
+        "buttonLink": "",
+        "secondaryButton": "",
+        "secondaryLink": "",
+        "asideEyebrow": "",
+        "asideTitle": "",
+        "asideText": "",
+        "seal": "",
+        "sealLink": ""
+      },
+      "items": [],
+      "groups": []
+    },
+    {
+      "id": "marquee",
+      "layout": "marquee",
+      "name": "Wave marquee",
+      "background": "original",
+      "source": "editorial",
+      "fields": {
+        "message": ""
+      },
+      "items": [],
+      "groups": []
+    },
+    {
+      "id": "categories",
+      "layout": "tiles",
+      "name": "Category tiles",
+      "background": "original",
+      "frostedLabels": false,
+      "source": "editorial",
+      "fields": {
+        "title": ""
+      },
+      "items": [],
+      "groups": []
+    },
+    {
+      "id": "trending",
+      "layout": "shelf",
+      "name": "Product shelf",
+      "background": "original",
+      "tileBackground": true,
+      "source": "editorial",
+      "fields": {
+        "title": ""
+      },
+      "items": [],
+      "groups": []
+    },
+    {
+      "id": "beauty",
+      "layout": "tabs",
+      "name": "Tabbed edit",
+      "background": "original",
+      "tileBackground": true,
+      "source": "editorial",
+      "fields": {
+        "title": "",
+        "button": "",
+        "buttonLink": "",
+        "note": ""
+      },
+      "items": [],
+      "groups": []
+    },
+    {
+      "id": "statement",
+      "layout": "statement",
+      "name": "Brand statement",
+      "background": "original",
+      "source": "editorial",
+      "fields": {
+        "title": "",
+        "eyebrow": ""
+      },
+      "items": [],
+      "groups": []
+    },
+    {
+      "id": "fragrances",
+      "layout": "spotlight",
+      "name": "Fragrance spotlight",
+      "background": "original",
+      "tileBackground": true,
+      "source": "editorial",
+      "fields": {
+        "eyebrow": "",
+        "title": "",
+        "description": "",
+        "image": "",
+        "imageAlt": "",
+        "button": "",
+        "buttonLink": "",
+        "shelfEyebrow": "",
+        "shelfTitle": "",
+        "secondaryButton": "",
+        "secondaryLink": ""
+      },
+      "items": [],
+      "groups": []
+    },
+    {
+      "id": "bestsellers",
+      "layout": "shelf",
+      "name": "Product shelf",
+      "background": "original",
+      "tileBackground": true,
+      "source": "editorial",
+      "fields": {
+        "title": ""
+      },
+      "items": [],
+      "groups": []
+    },
+    {
+      "id": "brands",
+      "layout": "logos",
+      "name": "Brand strip",
+      "background": "original",
+      "source": "editorial",
+      "fields": {
+        "eyebrow": "",
+        "title": "",
+        "note": ""
+      },
+      "items": [],
+      "groups": []
+    },
+    {
+      "id": "concerns",
+      "layout": "concerns",
+      "name": "Concern tiles",
+      "background": "original",
+      "frostedLabels": false,
+      "source": "editorial",
+      "fields": {
+        "eyebrow": "",
+        "title": ""
+      },
+      "items": [],
+      "groups": []
+    },
+    {
+      "id": "featured-brands",
+      "layout": "campaign",
+      "name": "Campaign cards",
+      "background": "original",
+      "frostedLabels": false,
+      "source": "editorial",
+      "fields": {
+        "title": ""
+      },
+      "items": [],
+      "groups": []
+    },
+    {
+      "id": "help",
+      "layout": "chooser",
+      "name": "Shopping guide tiles",
+      "background": "original",
+      "frostedLabels": false,
+      "source": "editorial",
+      "fields": {
+        "title": "",
+        "button": "",
+        "buttonLink": "",
+        "secondaryButton": "",
+        "secondaryLink": ""
+      },
+      "items": [],
+      "groups": []
+    },
+    {
+      "id": "shopping-faqs",
+      "layout": "faq",
+      "name": "Questions and answers",
+      "background": "original",
+      "source": "editorial",
+      "fields": {
+        "eyebrow": "",
+        "title": ""
+      },
+      "items": [],
+      "groups": []
+    },
+    {
+      "id": "newsletter",
+      "layout": "newsletter",
+      "name": "Newsletter",
+      "background": "original",
+      "source": "editorial",
+      "fields": {
+        "eyebrow": "",
+        "title": "",
+        "description": "",
+        "placeholder": "",
+        "button": "",
+        "note": "",
+        "successMessage": ""
+      },
+      "items": [],
+      "groups": []
+    }
+  ]
+}

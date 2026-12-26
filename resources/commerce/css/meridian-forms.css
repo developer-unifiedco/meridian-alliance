@@ -1,0 +1,600 @@
+.meridian-commerce {
+    --form-navy: #1b2f52;
+    --form-muted: #56657f;
+    --form-border: #8590a6;
+    --form-cream: #f7f4ea;
+    --form-card-border: #e4dfd0;
+    --form-error: #922638;
+}
+
+.meridian-commerce :is(.meridian-form-input, .meridian-login-input, .meridian-auth-input) {
+    width: 100%;
+    min-width: 0;
+    height: 48px;
+    padding-inline: 14px;
+    border: 1px solid var(--form-border);
+    border-radius: 10px;
+    background: white;
+    color: var(--form-navy);
+    font-size: 16px;
+}
+
+.meridian-commerce
+    :is(.meridian-form-input, .meridian-login-input, .meridian-auth-input):focus-visible,
+.meridian-commerce .meridian-form-phone:focus-within {
+    border-color: var(--form-navy);
+    outline: none;
+    box-shadow: 0 0 0 3px rgb(27 47 82 / 17%);
+}
+
+.meridian-commerce
+    :is(.meridian-form-input, .meridian-login-input, .meridian-auth-input)[aria-invalid='true'],
+.meridian-commerce .meridian-form-phone:has([aria-invalid='true']) {
+    border-color: var(--form-error);
+}
+
+.meridian-commerce :is(.meridian-form-field, .meridian-login-field, .meridian-auth-field) {
+    display: grid;
+    min-width: 0;
+    gap: 8px;
+}
+
+.meridian-commerce :is(.meridian-form-field, .meridian-login-field, .meridian-auth-field) label {
+    color: var(--form-navy);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.meridian-commerce :is(.meridian-profile-card, .meridian-login-card, .meridian-onboarding-panel) {
+    border: 1px solid var(--form-card-border);
+    border-radius: 16px;
+    background: white;
+}
+
+.meridian-commerce :is(.meridian-form-button, .meridian-login-submit, .meridian-auth-primary) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding-inline: 24px;
+    border: 1px solid var(--form-navy);
+    border-radius: 10px;
+    background: var(--form-navy);
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.meridian-commerce
+    :is(.meridian-form-button, .meridian-login-submit, .meridian-auth-primary):hover:not(
+        :disabled
+    ) {
+    background: #28456f;
+}
+
+.meridian-commerce
+    :is(.meridian-form-button, .meridian-login-submit, .meridian-auth-primary):disabled {
+    border-color: #e1e5eb;
+    background: #e1e5eb;
+    color: var(--form-muted);
+    cursor: default;
+    opacity: 1;
+}
+
+.meridian-commerce
+    :is(.meridian-form-button, .meridian-form-action, .meridian-form-check input):focus-visible {
+    outline: 2px solid var(--form-navy);
+    outline-offset: 3px;
+}
+
+.meridian-commerce
+    :is(.meridian-form-check, .meridian-login-remember, .meridian-auth-consent label) {
+    display: flex;
+    align-items: start;
+    gap: 10px;
+}
+
+.meridian-commerce
+    :is(
+        .meridian-form-check input,
+        .meridian-login-remember [data-slot='checkbox'],
+        .meridian-auth-consent input
+    ) {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin-block-start: 2px;
+    border-color: var(--form-border);
+    accent-color: var(--form-navy);
+}
+
+.meridian-account-page {
+    background: var(--form-cream);
+    color: var(--form-navy);
+}
+
+.meridian-profile-stack {
+    display: grid;
+    min-width: 0;
+    gap: 24px;
+}
+
+.meridian-account-layout {
+    display: grid;
+    grid-template-columns: 208px minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+}
+
+.meridian-account-shell {
+    display: grid;
+    gap: 24px;
+    padding-block: 40px 64px;
+}
+
+.meridian-account-heading {
+    display: flex;
+    min-height: 40px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+}
+
+.meridian-account-nav {
+    display: grid;
+    gap: 4px;
+    padding: 8px;
+    border: 1px solid var(--form-card-border);
+    border-radius: 16px;
+    background: white;
+}
+
+.meridian-account-nav :is(a, button) {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    color: inherit;
+    text-align: start;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.meridian-account-nav [aria-current='page'],
+.meridian-account-nav :is(a, button):hover {
+    background: #eef2f7;
+}
+
+.meridian-account-nav [aria-current='page'] {
+    font-weight: 750;
+}
+
+.meridian-account-nav :is(a, button):focus-visible,
+.meridian-profile-address-action:focus-visible,
+#saved-address-heading:focus-visible {
+    outline: 2px solid var(--form-navy);
+    outline-offset: 2px;
+}
+
+.meridian-account-heading h1 {
+    font: 800 32px/1.15 var(--house-serif);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+}
+
+.meridian-profile-card {
+    display: grid;
+    min-width: 0;
+    gap: 16px;
+    padding: 24px;
+}
+
+.meridian-profile-card h2 {
+    font: 750 20px/1.2 var(--house-serif);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+}
+
+.meridian-profile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 20px 16px;
+}
+
+.meridian-profile-help {
+    color: var(--form-muted);
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.meridian-form-error {
+    color: var(--form-error);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.meridian-profile-status {
+    color: var(--form-muted);
+    font-size: 13px;
+}
+
+.meridian-profile-status:empty {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.meridian-form-phone {
+    display: flex;
+    align-items: center;
+    padding: 0;
+}
+
+.meridian-form-phone-code {
+    display: flex;
+    align-items: center;
+    align-self: stretch;
+    padding-inline: 14px 10px;
+    border-inline-end: 1px solid #dbe0e8;
+    color: var(--form-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.meridian-form-phone input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding-inline: 14px;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    outline: none;
+    color: inherit;
+}
+
+.meridian-commerce .meridian-form-phone input:focus {
+    outline: none;
+}
+
+.meridian-profile-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+}
+
+.meridian-profile-save {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 16px;
+}
+
+.meridian-profile-save .meridian-profile-actions {
+    margin-inline-start: auto;
+}
+
+.meridian-form-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    padding-inline: 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 650;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.meridian-form-action:hover:not(:disabled) {
+    background: #eef2f7;
+}
+
+.meridian-form-action:disabled {
+    cursor: default;
+    opacity: 0.65;
+}
+
+.meridian-profile-addresses,
+#saved-address-heading {
+    scroll-margin-top: 104px;
+}
+
+.meridian-profile-address-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding: 0;
+    list-style: none;
+}
+
+.meridian-profile-address-tile {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--form-card-border);
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+}
+
+.meridian-profile-address-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.meridian-profile-address-label {
+    margin: 0;
+    font-weight: 700;
+}
+
+.meridian-profile-address-summary {
+    color: var(--form-muted);
+    font-size: 14px;
+    font-style: normal;
+    line-height: 1.55;
+}
+
+.meridian-profile-address-summary .meridian-profile-help {
+    margin-block-start: 4px;
+}
+
+.meridian-profile-address-actions {
+    display: flex;
+    flex-shrink: 0;
+    gap: 4px;
+}
+
+.meridian-profile-address-action {
+    display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-radius: 8px;
+    color: var(--form-muted);
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.meridian-profile-address-edit {
+    padding-inline: 10px;
+    color: var(--form-navy);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.meridian-profile-address-action svg {
+    width: 16px;
+    height: 16px;
+    stroke-width: 1.75;
+}
+
+.meridian-profile-address-action:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+@media (hover: hover) {
+    .meridian-profile-address-edit:hover:not(:disabled) {
+        background: #eef2f7;
+    }
+
+    .meridian-profile-address-delete:hover:not(:disabled) {
+        background: #f9edf0;
+        color: var(--form-error);
+    }
+}
+
+.meridian-address-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgb(27 47 82 / 50%);
+}
+
+.meridian-commerce .meridian-address-dialog {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    width: min(640px, calc(100% - 32px));
+    height: fit-content;
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    overflow: hidden;
+    border: 1px solid var(--form-card-border);
+    border-radius: 16px;
+    background: white;
+    color: var(--form-navy);
+}
+
+.meridian-address-form {
+    display: grid;
+    min-height: 0;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.meridian-address-dialog-header,
+.meridian-address-dialog-footer {
+    padding: 24px;
+}
+
+.meridian-address-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-block-end: 1px solid var(--form-card-border);
+}
+
+.meridian-commerce .meridian-address-dialog-header h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: normal;
+}
+
+.meridian-address-dialog-header .meridian-profile-address-action:hover:not(:disabled) {
+    background: #eef2f7;
+    color: var(--form-navy);
+}
+
+.meridian-address-dialog-body {
+    display: grid;
+    align-content: start;
+    gap: 16px;
+    padding: 24px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: 16px;
+}
+
+.meridian-address-dialog-footer {
+    border-block-start: 1px solid var(--form-card-border);
+}
+
+.meridian-address-grid,
+.meridian-address-numbered-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 16px;
+}
+
+.meridian-address-numbered-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.meridian-address-wide {
+    grid-column: 1 / -1;
+}
+
+.meridian-commerce .meridian-address-type {
+    width: min(100%, 320px);
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 16px;
+}
+
+.meridian-address-type .meridian-form-error {
+    grid-column: 2;
+}
+
+.meridian-commerce .meridian-form-button-outline {
+    border-color: var(--form-border);
+    background: white;
+    color: var(--form-navy);
+}
+
+.meridian-commerce .meridian-form-button-outline:hover:not(:disabled) {
+    border-color: var(--form-navy);
+    background: #eef2f7;
+}
+
+.meridian-profile-delete-dialog {
+    position: fixed;
+    inset: 0;
+    width: min(420px, calc(100% - 32px));
+    height: fit-content;
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    overflow: auto;
+    overscroll-behavior: contain;
+    color: var(--form-navy);
+}
+
+.meridian-address-delete-summary {
+    display: grid;
+    gap: 4px;
+    padding: 12px 16px;
+    border: 1px solid var(--form-card-border);
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+
+.meridian-commerce .meridian-profile-delete-confirm {
+    border-color: var(--form-error);
+    background: var(--form-error);
+}
+
+.meridian-commerce .meridian-profile-delete-confirm:hover:not([aria-disabled='true']) {
+    background: #771e2e;
+}
+
+.meridian-profile-delete-confirm[aria-busy='true'] {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.meridian-form-check {
+    min-height: 44px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+@media (max-width: 799px) {
+    .meridian-account-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .meridian-account-nav {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 599px) {
+    .meridian-profile-grid,
+    .meridian-profile-address-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .meridian-account-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .meridian-commerce .meridian-address-dialog {
+        width: 100%;
+        height: 100dvh;
+        max-height: none;
+        border: 0;
+        border-radius: 0;
+    }
+
+    .meridian-address-dialog-header {
+        padding-block: max(16px, env(safe-area-inset-top)) 16px;
+    }
+
+    .meridian-address-dialog-footer {
+        padding-block: 16px max(16px, env(safe-area-inset-bottom));
+    }
+
+    .meridian-address-dialog-footer button[type='submit'] {
+        flex: 1;
+    }
+
+    .meridian-address-grid,
+    .meridian-commerce .meridian-address-type {
+        width: 100%;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .meridian-address-type .meridian-form-error {
+        grid-column: 1;
+    }
+}

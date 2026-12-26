@@ -1,0 +1,27 @@
+.meridian-cookie-panel {
+    position: fixed;
+    z-index: 68;
+    inset: auto max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px 24px;
+    max-width: 920px;
+    margin-inline: auto;
+    padding: 14px clamp(14px, 3vw, 24px);
+    border: 1px solid #8998aa;
+    border-radius: 14px;
+    background: #fff;
+    color: #112b50;
+}
+.meridian-cookie-panel > div:first-child { flex: 1 1 310px; }
+.meridian-cookie-panel h2 { font-size: 17px; font-weight: 800; }
+.meridian-cookie-panel p { margin-top: 4px; font-size: 14px; line-height: 1.45; }
+.meridian-cookie-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.meridian-cookie-actions button { min-height: 44px; padding: 8px 12px; border: 1px solid #112b50; border-radius: 8px; font-size: 14px; font-weight: 700; }
+.meridian-cookie-decline { background: white; color: #112b50; }
+.meridian-cookie-allow { background: #112b50; color: white; }
+.meridian-cookie-actions button:focus-visible { outline: 2px solid #112b50; outline-offset: 3px; }
+.meridian-cookie-decline:hover { background: #f7f4eb; }
+.meridian-cookie-allow:hover { background: #214776; }

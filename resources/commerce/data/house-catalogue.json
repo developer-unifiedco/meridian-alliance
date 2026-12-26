@@ -1,0 +1,28 @@
+{
+    "brand": { "name": "Nafeesathul Mariyam", "slug": "nafeesathul-mariyam", "image": "/commerce-assets/house-icon.png" },
+    "categories": {
+        "fragrances": { "name": "Fragrances", "image": "/commerce-assets/fragrances/neroli.webp" },
+        "oud": { "name": "Oud", "image": "/commerce-assets/fragrances/campaign.webp" },
+        "floral": { "name": "Floral", "image": "/commerce-assets/fragrances/materials.webp" },
+        "fresh": { "name": "Fresh & Citrus", "image": "/commerce-assets/fragrances/tea.webp" },
+        "amber": { "name": "Amber & Spice", "image": "/commerce-assets/fragrances/saffron-campaign.webp" },
+        "woods": { "name": "Woods", "image": "/commerce-assets/fragrances/cedar.webp" }
+    },
+    "products": {
+        "oud": { "slug": "oud-nocturne", "category": "oud", "price": 320 },
+        "saffron": { "slug": "saffron-dusk", "category": "amber", "price": 295 },
+        "rose": { "slug": "rose-veil", "category": "floral", "price": 280 },
+        "neroli": { "slug": "neroli-linen", "category": "fresh", "price": 245 },
+        "iris": { "slug": "iris-silk", "category": "floral", "price": 265 },
+        "cedar": { "slug": "cedar-suede", "category": "woods", "price": 290 },
+        "tea": { "slug": "white-tea", "category": "fresh", "price": 235 },
+        "blossom": { "slug": "orange-blossom", "category": "floral", "price": 255 },
+        "vanilla": { "slug": "vanilla-satin", "category": "amber", "price": 285 },
+        "royale": { "slug": "oud-royale", "category": "oud", "price": 355 },
+        "velvet": { "slug": "velvet-oud", "category": "oud", "price": 335 },
+        "santal": { "slug": "oud-santal", "category": "oud", "price": 325 },
+        "gardenia": { "slug": "gardenia-pearl", "category": "floral", "price": 275 },
+        "amber": { "slug": "amber-vinyl", "category": "amber", "price": 310 },
+        "jasmine": { "slug": "jasmine-nuit", "category": "floral", "price": 300 }
+    }
+}

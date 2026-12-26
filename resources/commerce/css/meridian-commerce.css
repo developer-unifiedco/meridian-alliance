@@ -1,0 +1,676 @@
+@import './retail-catalogue-theme.css';
+
+.meridian-commerce {
+    --meridian-gutter: clamp(16px, 4vw, 48px);
+}
+.meridian-commerce-wrap {
+    width: min(1344px, calc(100% - 2 * var(--meridian-gutter)));
+    margin-inline: auto;
+}
+.meridian-commerce .product-details-page {
+    background: white;
+}
+.meridian-commerce .product-detail-main {
+    width: min(1360px, calc(100% - 2 * var(--meridian-gutter)));
+    padding-top: clamp(4px, 1vw, 14px);
+}
+.meridian-commerce .product-detail-breadcrumbs {
+    margin-bottom: clamp(6px, 1vw, 14px);
+    padding-block: 8px;
+}
+.meridian-commerce .product-detail-breadcrumbs a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.meridian-commerce .product-detail-layout {
+    grid-template-columns: minmax(0, 1.27fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: 'gallery heading' 'gallery purchase';
+    gap: 16px clamp(28px, 4vw, 62px);
+}
+.meridian-commerce .product-detail-gallery[data-thumbnails='true'] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+}
+.meridian-commerce .product-detail-gallery > .product-detail-thumbnails {
+    grid-row: 2;
+    flex-direction: row;
+    contain: none;
+    overflow: auto hidden;
+    padding: 2px 2px 4px;
+}
+.meridian-commerce .product-detail-gallery > .product-detail-thumbnails button {
+    width: clamp(53px, 5.4vw, 73px);
+    border-color: var(--house-line);
+}
+.meridian-commerce .product-detail-gallery > .product-detail-thumbnails button[aria-pressed='true'] {
+    border-color: var(--house-text);
+    background: var(--house-ink);
+}
+.meridian-commerce .product-detail-gallery > .product-detail-thumbnails img {
+    object-fit: contain;
+}
+.meridian-commerce .product-detail-stage {
+    grid-row: 1;
+    aspect-ratio: 1.29;
+    border: 0;
+    border-radius: 16px;
+    background: var(--house-ink);
+}
+.meridian-commerce .product-detail-stage img {
+    padding: clamp(18px, 4vw, 62px);
+    mix-blend-mode: multiply;
+}
+.meridian-commerce .product-detail-stage:has(.product-detail-image-nav) img {
+    padding-inline: clamp(38px, 5vw, 76px);
+}
+.meridian-commerce .product-detail-gallery-tools {
+    margin-top: -4px;
+}
+.meridian-commerce .product-detail-share {
+    color: var(--house-muted);
+    font-weight: 650;
+}
+.meridian-commerce .product-detail-share:hover {
+    color: var(--house-text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.product-detail-expand,
+.meridian-commerce .product-detail-image-control {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--house-edge);
+    border-radius: 50%;
+    background: white;
+    color: var(--house-text);
+    touch-action: manipulation;
+}
+.product-detail-expand {
+    position: absolute;
+    inset-block-start: 12px;
+    inset-inline-end: 12px;
+    pointer-events: none;
+}
+.product-detail-expand svg,
+.meridian-commerce .product-detail-image-control svg {
+    width: 18px;
+    height: 18px;
+}
+.meridian-commerce .product-detail-zoom:hover .product-detail-expand,
+.meridian-commerce .product-detail-image-control:hover:not([aria-disabled='true'], :disabled) {
+    border-color: var(--house-text);
+    background: var(--house-hover);
+}
+.meridian-commerce .product-detail-image-control:is([aria-disabled='true'], :disabled) {
+    opacity: 0.48;
+    cursor: default;
+}
+.meridian-commerce .product-detail-image-control:focus-visible {
+    outline: 2px solid var(--house-text);
+    outline-offset: 2px;
+    opacity: 1;
+}
+.meridian-commerce .product-detail-zoom:focus-visible {
+    outline: 2px solid var(--house-text);
+    outline-offset: -3px;
+}
+.product-detail-image-nav {
+    position: absolute;
+    inset: 50% 12px auto;
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+.product-detail-image-nav > button {
+    pointer-events: auto;
+}
+.product-detail-viewer-frame {
+    position: relative;
+    min-height: 0;
+}
+.product-detail-viewer-frame .product-detail-lightbox-image {
+    height: 100%;
+}
+.product-detail-viewer-tools {
+    position: absolute;
+    inset: auto max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) auto;
+    display: flex;
+    gap: 8px;
+}
+.product-detail-heading {
+    grid-area: heading;
+    min-width: 0;
+}
+.product-detail-heading h1 {
+    font: 850 clamp(30px, 3.4vw, 48px)/1.05 var(--house-serif);
+    letter-spacing: -0.034em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+}
+.product-detail-heading-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0 16px;
+    margin-top: 6px;
+}
+.meridian-commerce .product-detail-heading-meta :is(.product-detail-brand, .product-detail-rating) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    color: var(--house-muted);
+    font-size: 14px;
+    font-weight: 650;
+}
+.meridian-commerce .product-detail-heading-meta .product-detail-rating:hover {
+    background: none;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+.meridian-commerce .product-detail-purchase {
+    border: 0;
+    border-top: 1px solid var(--house-line);
+    border-radius: 0;
+    padding: clamp(16px, 2vw, 24px) 0 0;
+}
+.meridian-commerce .product-detail-commercial {
+    align-items: baseline;
+    gap: 6px 14px;
+    margin-top: 0;
+}
+.meridian-commerce .product-detail-price {
+    font-size: clamp(26px, 2.65vw, 38px);
+    font-weight: 800;
+}
+.meridian-commerce .product-detail-saving {
+    flex-basis: auto;
+    color: #276044;
+    font-size: 13px;
+    font-weight: 700;
+}
+.meridian-commerce .product-detail-stock {
+    margin: 0;
+    color: #276044;
+    font-size: 13px;
+    font-weight: 700;
+}
+.meridian-commerce .product-detail-stock[data-status='low'] {
+    color: #85520f;
+}
+.meridian-commerce .product-detail-stock[data-status='out'] {
+    color: #993c34;
+}
+.meridian-commerce .product-detail-choice {
+    gap: 6px;
+    margin-top: 18px;
+}
+.meridian-commerce .product-detail-choice .choice-trigger {
+    min-height: 46px;
+}
+.meridian-commerce .product-detail-variant-label {
+    column-gap: 14px;
+    font-size: 14px;
+}
+.meridian-commerce .product-detail-sidebar {
+    display: grid;
+    align-content: start;
+    gap: 14px;
+}
+.meridian-commerce .product-detail-information {
+    margin-top: clamp(24px, 4vw, 48px);
+    padding-top: clamp(24px, 3vw, 38px);
+    overflow: visible;
+    border: 0;
+    border-top: 1px solid var(--house-line);
+    border-radius: 0;
+}
+.meridian-commerce .product-detail-information > details {
+    margin-top: clamp(18px, 2.5vw, 32px);
+    border: 1px solid var(--house-line);
+    border-radius: 12px;
+}
+.meridian-commerce .product-detail-actions {
+    margin-top: 16px;
+    gap: 8px;
+}
+.meridian-commerce .product-detail-actions button {
+    min-height: 48px;
+    border-radius: 9px;
+}
+.meridian-commerce .product-detail-quantity {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: 0 4px;
+    line-height: 1.15;
+}
+.product-detail-quantity small {
+    font-size: 11px;
+    font-weight: 550;
+}
+.meridian-commerce .product-detail-actions .product-detail-buy-form {
+    grid-column: auto;
+}
+.meridian-commerce .product-detail-save {
+    margin-top: 10px;
+}
+.meridian-commerce .product-detail-actions .product-detail-buy {
+    border-color: var(--house-edge);
+}
+.meridian-commerce .product-detail-fulfilment {
+    margin-top: 10px;
+    padding-block: 0 6px;
+}
+.meridian-commerce .product-detail-delivery {
+    font-size: 14px;
+    font-weight: 700;
+}
+.meridian-commerce .product-detail-delivery:hover span {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+.meridian-commerce .product-detail-delivery-fee {
+    font-size: 13px;
+}
+.meridian-commerce .product-detail-actions .product-detail-buy:hover:not(:disabled) {
+    background: var(--house-ink);
+}
+.meridian-commerce .product-detail-actions .product-detail-add,
+.meridian-commerce .checkout-page .checkout-primary,
+.meridian-commerce .bag-checkout .button {
+    background: var(--house-text);
+    color: white;
+    border-color: var(--house-text);
+}
+.meridian-commerce .product-detail-actions .product-detail-add:hover:not(:disabled),
+.meridian-commerce .checkout-page .checkout-primary:hover:not(:disabled),
+.meridian-commerce .bag-checkout .button:hover:not(:disabled) {
+    background: #214776;
+    color: white;
+}
+.meridian-commerce .product-detail-actions :is(.product-detail-add, .product-detail-buy):disabled {
+    background: #edf0f2;
+    color: var(--house-muted);
+    border-color: var(--house-line);
+}
+.meridian-commerce .product-detail-similar {
+    padding-block: clamp(26px, 3.5vw, 50px);
+    border-top: 1px solid var(--retail-catalogue-border);
+    background: var(--retail-catalogue-cream);
+}
+.meridian-commerce .retail-related .wrap {
+    width: min(1360px, calc(100% - 2 * var(--meridian-gutter)));
+}
+@media (max-width: 820px) {
+    .meridian-commerce .product-detail-layout {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto;
+        grid-template-areas: 'heading' 'gallery' 'purchase';
+        row-gap: 12px;
+    }
+    .meridian-commerce .product-detail-heading h1 {
+        font-size: clamp(27px, 5.8vw, 39px);
+    }
+    .meridian-commerce .product-detail-stage {
+        aspect-ratio: 1.42;
+        max-height: 420px;
+    }
+    .meridian-commerce .product-detail-purchase {
+        padding-top: 16px;
+    }
+}
+.meridian-commerce .checkout-page {
+    width: min(1180px, calc(100% - 2 * var(--meridian-gutter)));
+    min-height: 60svh;
+    padding-block-start: clamp(24px, 2.5vw, 32px);
+    align-content: start;
+}
+.meridian-commerce :is(.checkout-heading, .meridian-bag-page) h1 {
+    font: 850 clamp(34px, 4.4vw, 56px)/1.04 var(--house-serif);
+    letter-spacing: -0.035em;
+}
+.meridian-commerce .checkout-heading {
+    gap: 12px;
+    margin-block-end: 4px;
+}
+.checkout-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+}
+.meridian-commerce .checkout-progress {
+    border: 0;
+    border-bottom: 1px solid var(--house-line);
+}
+.meridian-commerce .checkout-progress li {
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    font-size: 13px;
+    font-weight: 650;
+}
+.checkout-progress-step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-block-size: 40px;
+    inline-size: 100%;
+    padding-inline: clamp(4px, 1.4vw, 14px);
+}
+.checkout-progress-step .checkout-progress-mark {
+    inline-size: 20px;
+    block-size: 20px;
+}
+.checkout-progress a:hover,
+.checkout-progress a:focus-visible {
+    color: var(--house-text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.meridian-commerce .checkout-progress li[aria-current] {
+    background: transparent;
+    box-shadow: inset 0 -2px var(--house-text);
+}
+.meridian-commerce .checkout-panel {
+    gap: 14px;
+    padding: clamp(16px, 2vw, 24px);
+    border-radius: 14px;
+}
+.meridian-commerce .checkout-panel h2 {
+    font: 750 20px/1.2 var(--house-serif);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+.meridian-commerce .checkout-progress li[aria-current] .checkout-progress-mark {
+    color: white;
+    background: var(--house-text);
+    border-color: var(--house-text);
+}
+.meridian-commerce .checkout-reservation {
+    justify-content: start;
+    min-height: 40px;
+    padding: 7px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: #f7f4eb;
+}
+.meridian-checkout-grid,
+.meridian-bag-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: clamp(14px, 3vw, 42px);
+    align-items: start;
+}
+.meridian-checkout-grid > * {
+    display: grid;
+    min-width: 0;
+    gap: 15px;
+}
+.meridian-commerce .meridian-bag-summary {
+    background: #f7f4eb;
+    border-color: #e3ded0;
+}
+.meridian-commerce .checkout-summary .checkout-section-heading > span {
+    font-weight: 650;
+}
+.meridian-commerce .checkout-confirmed-address,
+.meridian-commerce .checkout-summary {
+    gap: 12px;
+    padding-block: 16px;
+}
+.meridian-commerce .checkout-item-link img,
+.checkout-item-placeholder {
+    inline-size: 52px;
+    block-size: 52px;
+    flex: none;
+    border-radius: 7px;
+    background: white;
+}
+.checkout-item-placeholder {
+    display: grid;
+    place-items: center;
+    color: var(--house-muted);
+}
+.checkout-delivery-estimate,
+.checkout-saved-address {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+}
+:is(.checkout-delivery-estimate, .checkout-saved-address) > svg,
+.checkout-discount summary > svg {
+    flex: none;
+    inline-size: 18px;
+    block-size: 18px;
+}
+.checkout-saved-address > svg {
+    margin-block-start: 2px;
+}
+.checkout-delivery-estimate {
+    color: var(--house-muted);
+    font-size: 13px;
+}
+.meridian-commerce .checkout-totals dd {
+    white-space: normal;
+    text-align: end;
+}
+.meridian-commerce .checkout-totals .order-totals-final,
+.checkout-payment-total {
+    font-size: clamp(16px, 2vw, 20px);
+    font-weight: 760;
+}
+.checkout-payment-total {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    font-variant-numeric: tabular-nums;
+}
+.checkout-submit-bar {
+    display: grid;
+    gap: 10px;
+    padding-block-start: 14px;
+    border-top: 1px solid var(--house-line);
+}
+.checkout-discount {
+    min-width: 0;
+    border-bottom: 1px solid var(--house-line);
+}
+.checkout-discount summary {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    list-style: none;
+    cursor: pointer;
+    font-weight: 700;
+}
+.checkout-discount summary::-webkit-details-marker {
+    display: none;
+}
+.checkout-discount summary > span {
+    flex: 1;
+}
+.checkout-discount[open] summary > svg:last-child {
+    transform: rotate(180deg);
+}
+.checkout-discount form {
+    display: grid;
+    gap: 8px;
+    padding-block-end: 12px;
+}
+.meridian-commerce .checkout-page :is(.checkout-field input, .checkout-choice) {
+    min-height: 46px;
+    border-radius: 8px;
+    background: white;
+}
+.meridian-commerce .checkout-page .checkout-field [aria-invalid='true'] {
+    border-color: #9b2433;
+}
+.meridian-commerce .checkout-page :is(.checkout-primary, .checkout-secondary) {
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+}
+.meridian-commerce .checkout-page .checkout-primary {
+    min-height: 48px;
+}
+.meridian-commerce .checkout-page #checkout-stage-title:focus-visible {
+    outline: 2px solid var(--house-text);
+    outline-offset: 4px;
+}
+.meridian-bag-page {
+    min-height: 61svh;
+    width: min(1180px, calc(100% - 2 * var(--meridian-gutter)));
+    padding-block: clamp(25px, 4.5vw, 58px);
+}
+.meridian-bag-layout[data-empty='true'] {
+    grid-template-columns: minmax(0, 1fr);
+}
+.meridian-commerce .bag-browse {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: 8px;
+    min-height: 44px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+.bag-browse svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7px;
+}
+.meridian-commerce .meridian-bag-summary .bag-total {
+    margin: 0;
+    padding-block: 8px;
+    border-block: 1px solid #e3ded0;
+    font-size: 16px;
+}
+.meridian-commerce .meridian-bag-summary .bag-checkout {
+    margin: 0;
+}
+.meridian-commerce .checkout-error {
+    color: #9b2433;
+}
+.meridian-commerce .checkout-item-link img {
+    object-fit: contain;
+}
+@media (max-width: 720px) {
+    .meridian-checkout-grid,
+    .meridian-bag-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .meridian-commerce .product-detail-main {
+        width: calc(100% - 2 * var(--meridian-gutter));
+    }
+}
+
+html:has(.meridian-commerce) {
+    color-scheme: light;
+    --house-ink: #f7f4eb;
+    --house-surface: #fff;
+    --house-text: #112b50;
+    --house-muted: #4d5e73;
+    --house-gold: #112b50;
+    --house-hover: #f5eac8;
+    --house-line: #d4dbe2;
+    --house-edge: #8796a8;
+    --house-serif: 'Meridian Archivo', 'DM Sans', sans-serif;
+    --house-sans: 'DM Sans', system-ui, sans-serif;
+}
+
+.meridian-commerce {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+.meridian-commerce-content {
+    flex: 1;
+    min-width: 0;
+}
+.meridian-commerce-footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 14px;
+}
+.meridian-commerce-footer nav :is(a, button) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}
+.meridian-commerce-footer nav :is(a, button):hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+.meridian-commerce-footer {
+    background: #112b50;
+    color: #fff;
+}
+.meridian-commerce-footer .meridian-commerce-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 24px;
+    padding-block: 22px;
+}
+.meridian-footer-home {
+    font-family: var(--house-serif);
+    font-size: 1.2rem;
+    font-weight: 800;
+}
+.meridian-commerce-footer :focus-visible {
+    outline-color: #ffbf19;
+}
+.meridian-skip {
+    position: fixed;
+    z-index: 100;
+    inset: 10px auto auto 10px;
+    padding: 10px 14px;
+    background: #fff;
+    color: #112b50;
+    transform: translateY(-160%);
+}
+.meridian-skip:focus {
+    transform: none;
+}
+
+.meridian-account-submit {
+    display: inline-flex;
+    width: fit-content;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 14px;
+    border: 1px solid #112b50;
+    border-radius: 8px;
+    background: #112b50;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+}
+.meridian-account-submit:hover:not(:disabled) {
+    background: #214776;
+}
+.meridian-account-submit:focus-visible {
+    outline: 2px solid #112b50;
+    outline-offset: 3px;
+}

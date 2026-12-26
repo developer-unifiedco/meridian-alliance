@@ -1,0 +1,412 @@
+{
+    "meta": {
+        "title": "Nafeesathul Mariyam | House of Perfumes",
+        "description": "Explore the signature fragrances of Nafeesathul Mariyam."
+    },
+    "header": {
+        "announcement": "Just arrived · Saffron Dusk",
+        "announcementHref": "#featured",
+        "brandFirstLine": "Nafeesathul",
+        "brandSecondLine": "Mariyam",
+        "logoImage": "/commerce-assets/house-icon.png",
+        "navigation": {
+            "categories": {
+                "label": "Shop fragrances",
+                "href": "#categories"
+            },
+            "families": {
+                "label": "Scent families",
+                "href": "#families"
+            },
+            "occasions": {
+                "label": "By occasion",
+                "href": "#occasions"
+            }
+        }
+    },
+    "hero": {
+        "title": "Our house,",
+        "accent": "in notes.",
+        "introduction": "We compose our perfumes around the character of each ingredient. Explore three scents from our collection.",
+        "actionLabel": "Explore our fragrances",
+        "actionHref": "#categories",
+        "backgroundImage": "/commerce-assets/fragrances/hero/atelier-light.webp",
+        "scenes": [
+            {
+                "id": "oud",
+                "name": "Oud Nocturne",
+                "notes": "Black pepper · Smoked oud · Golden amber",
+                "bottleImage": "/commerce-assets/fragrances/hero/oud-bottle.webp",
+                "topNoteImage": "/commerce-assets/fragrances/hero/black-pepper.webp",
+                "heartNoteImage": "/commerce-assets/fragrances/hero/oud-wood.webp",
+                "baseNoteImage": "/commerce-assets/fragrances/hero/amber-resin.webp"
+            },
+            {
+                "id": "tea",
+                "name": "White Tea",
+                "notes": "Lemon peel · White tea · Soft musk",
+                "bottleImage": "/commerce-assets/fragrances/hero/tea-bottle.webp",
+                "topNoteImage": "/commerce-assets/fragrances/hero/lemon-peel.webp",
+                "heartNoteImage": "/commerce-assets/fragrances/hero/tea-leaves.webp",
+                "baseNoteImage": "/commerce-assets/fragrances/hero/soft-musk.webp"
+            },
+            {
+                "id": "vanilla",
+                "name": "Vanilla Satin",
+                "notes": "Pink pepper · Vanilla orchid · Tonka",
+                "bottleImage": "/commerce-assets/fragrances/hero/vanilla-bottle.webp",
+                "topNoteImage": "/commerce-assets/fragrances/hero/pink-pepper.webp",
+                "heartNoteImage": "/commerce-assets/fragrances/hero/vanilla-orchid.webp",
+                "baseNoteImage": "/commerce-assets/fragrances/hero/tonka.webp"
+            }
+        ]
+    },
+    "categories": {
+        "title": "Shop by",
+        "accent": "category",
+        "occasionTitle": "Shop by occasion",
+        "tiles": {
+            "new": {
+                "label": "New in",
+                "image": "/commerce-assets/fragrances/saffron.webp",
+                "href": ""
+            },
+            "bestsellers": {
+                "label": "Bestsellers",
+                "image": "/commerce-assets/fragrances/royale.webp",
+                "href": ""
+            },
+            "for-him": {
+                "label": "For him",
+                "image": "/commerce-assets/fragrances/him-editorial.webp",
+                "href": "#for-him"
+            },
+            "for-her": {
+                "label": "For her",
+                "image": "/commerce-assets/fragrances/her-editorial.webp",
+                "href": "#for-her"
+            },
+            "occasions": {
+                "label": "By occasion",
+                "image": "/commerce-assets/fragrances/date-editorial.webp",
+                "href": "#occasions"
+            },
+            "all": {
+                "label": "All fragrances",
+                "image": "/commerce-assets/fragrances/neroli.webp",
+                "href": ""
+            }
+        }
+    },
+    "spotlight": {
+        "eyebrow": "New in",
+        "productId": "saffron",
+        "title": "",
+        "notes": "",
+        "image": "/commerce-assets/fragrances/saffron-campaign.webp",
+        "imageAlt": "Saffron Dusk nestled in silk"
+    },
+    "families": {
+        "title": "Shop by",
+        "accent": "scent family",
+        "tiles": {
+            "oud": {
+                "label": "Oud",
+                "image": "/commerce-assets/fragrances/campaign.webp",
+                "href": "#oud"
+            },
+            "floral": {
+                "label": "Floral",
+                "image": "/commerce-assets/fragrances/materials.webp",
+                "href": "#floral"
+            }
+        }
+    },
+    "edits": {
+        "for-him": {
+            "name": "For him",
+            "image": "/commerce-assets/fragrances/him-editorial.webp",
+            "products": [
+                "cedar",
+                "oud",
+                "santal",
+                "neroli"
+            ]
+        },
+        "for-her": {
+            "name": "For her",
+            "image": "/commerce-assets/fragrances/her-editorial.webp",
+            "products": [
+                "iris",
+                "vanilla",
+                "rose",
+                "gardenia"
+            ]
+        },
+        "oud": {
+            "name": "Oud",
+            "image": "/commerce-assets/fragrances/campaign.webp",
+            "products": [
+                "royale",
+                "velvet",
+                "santal",
+                "oud"
+            ]
+        },
+        "floral": {
+            "name": "Floral",
+            "image": "/commerce-assets/fragrances/materials.webp",
+            "products": [
+                "rose",
+                "gardenia",
+                "iris",
+                "jasmine",
+                "blossom"
+            ]
+        },
+        "daily-wear": {
+            "name": "Daily wear",
+            "image": "/commerce-assets/fragrances/tea.webp",
+            "products": [
+                "tea",
+                "neroli",
+                "blossom",
+                "iris",
+                "santal"
+            ]
+        },
+        "date-night": {
+            "name": "Date night",
+            "image": "/commerce-assets/fragrances/date-editorial.webp",
+            "products": [
+                "vanilla",
+                "velvet",
+                "rose",
+                "jasmine"
+            ]
+        },
+        "party": {
+            "name": "Party",
+            "image": "/commerce-assets/fragrances/party-editorial.webp",
+            "products": [
+                "amber",
+                "saffron",
+                "royale",
+                "jasmine",
+                "velvet",
+                "oud"
+            ]
+        }
+    },
+    "community": {
+        "title": "How we wear it",
+        "tiles": {
+            "for-him": {
+                "image": "/commerce-assets/fragrances/him-editorial.webp",
+                "label": "",
+                "productId": "cedar"
+            },
+            "for-her": {
+                "image": "/commerce-assets/fragrances/her-editorial.webp",
+                "label": "",
+                "productId": "iris"
+            },
+            "date-night": {
+                "image": "/commerce-assets/fragrances/date-editorial.webp",
+                "label": "",
+                "productId": "vanilla"
+            },
+            "party": {
+                "image": "/commerce-assets/fragrances/party-editorial.webp",
+                "label": "",
+                "productId": "amber"
+            }
+        }
+    },
+    "footer": {
+        "perfumes": "Perfumes",
+        "collections": "Collections",
+        "occasions": "Occasions",
+        "copyright": "© Nafeesathul Mariyam LLC",
+        "backToTop": "Back to top"
+    },
+    "shelves": {
+        "new": {
+            "label": "New in",
+            "products": [
+                "saffron",
+                "iris",
+                "amber",
+                "jasmine"
+            ]
+        },
+        "bestsellers": {
+            "label": "Bestsellers",
+            "products": [
+                "oud",
+                "rose",
+                "royale",
+                "neroli"
+            ]
+        },
+        "all": {
+            "label": "All fragrances",
+            "products": [
+                "oud",
+                "saffron",
+                "rose",
+                "neroli",
+                "iris",
+                "cedar",
+                "tea",
+                "blossom",
+                "vanilla",
+                "royale",
+                "velvet",
+                "santal",
+                "gardenia",
+                "amber",
+                "jasmine"
+            ]
+        }
+    },
+    "products": {
+        "oud": {
+            "name": "Oud Nocturne",
+            "family": "Woody amber",
+            "topNote": "Black pepper",
+            "heartNote": "Smoked oud",
+            "baseNote": "Golden amber",
+            "image": "/commerce-assets/fragrances/oud.webp"
+        },
+        "saffron": {
+            "name": "Saffron Dusk",
+            "family": "Warm spice",
+            "topNote": "Saffron",
+            "heartNote": "Iris",
+            "baseNote": "Sandalwood",
+            "image": "/commerce-assets/fragrances/saffron.webp"
+        },
+        "rose": {
+            "name": "Rose Veil",
+            "family": "Soft floral",
+            "topNote": "Pink pepper",
+            "heartNote": "Damask rose",
+            "baseNote": "White musk",
+            "image": "/commerce-assets/fragrances/rose.webp"
+        },
+        "neroli": {
+            "name": "Neroli Linen",
+            "family": "Fresh citrus",
+            "topNote": "Bergamot",
+            "heartNote": "Neroli",
+            "baseNote": "White musk",
+            "image": "/commerce-assets/fragrances/neroli.webp"
+        },
+        "iris": {
+            "name": "Iris Silk",
+            "family": "Powdery floral",
+            "topNote": "Pear",
+            "heartNote": "Iris",
+            "baseNote": "Ambrette",
+            "image": "/commerce-assets/fragrances/iris.webp"
+        },
+        "cedar": {
+            "name": "Cedar Suede",
+            "family": "Dry woods",
+            "topNote": "Cardamom",
+            "heartNote": "Cedar",
+            "baseNote": "Suede",
+            "image": "/commerce-assets/fragrances/cedar.webp"
+        },
+        "tea": {
+            "name": "White Tea",
+            "family": "Fresh green",
+            "topNote": "Lemon peel",
+            "heartNote": "White tea",
+            "baseNote": "Soft musk",
+            "image": "/commerce-assets/fragrances/tea.webp"
+        },
+        "blossom": {
+            "name": "Orange Blossom",
+            "family": "Citrus floral",
+            "topNote": "Mandarin",
+            "heartNote": "Orange flower",
+            "baseNote": "Musk",
+            "image": "/commerce-assets/fragrances/blossom.webp"
+        },
+        "vanilla": {
+            "name": "Vanilla Satin",
+            "family": "Soft amber",
+            "topNote": "Pink pepper",
+            "heartNote": "Vanilla orchid",
+            "baseNote": "Tonka",
+            "image": "/commerce-assets/fragrances/vanilla.webp"
+        },
+        "royale": {
+            "name": "Oud Royale",
+            "family": "Spiced oud",
+            "topNote": "Saffron",
+            "heartNote": "Agarwood",
+            "baseNote": "Labdanum",
+            "image": "/commerce-assets/fragrances/royale.webp"
+        },
+        "velvet": {
+            "name": "Velvet Oud",
+            "family": "Warm woods",
+            "topNote": "Plum",
+            "heartNote": "Rose",
+            "baseNote": "Oud",
+            "image": "/commerce-assets/fragrances/velvet.webp"
+        },
+        "santal": {
+            "name": "Oud Santal",
+            "family": "Creamy woods",
+            "topNote": "Cardamom",
+            "heartNote": "Pale oud",
+            "baseNote": "Sandalwood",
+            "image": "/commerce-assets/fragrances/santal.webp"
+        },
+        "gardenia": {
+            "name": "Gardenia Pearl",
+            "family": "White floral",
+            "topNote": "Green leaves",
+            "heartNote": "Gardenia",
+            "baseNote": "Cashmere wood",
+            "image": "/commerce-assets/fragrances/gardenia.webp"
+        },
+        "amber": {
+            "name": "Amber Vinyl",
+            "family": "Spicy amber",
+            "topNote": "Ginger",
+            "heartNote": "Black vanilla",
+            "baseNote": "Amber resin",
+            "image": "/commerce-assets/fragrances/amber.webp"
+        },
+        "jasmine": {
+            "name": "Jasmine Nuit",
+            "family": "Warm floral",
+            "topNote": "Bitter orange",
+            "heartNote": "Jasmine",
+            "baseNote": "Benzoin",
+            "image": "/commerce-assets/fragrances/jasmine.webp"
+        }
+    },
+    "shopping": {
+        "menuTitle": "Explore",
+        "searchTitle": "Find a fragrance",
+        "searchPrompt": "Search by name or note…",
+        "noResults": "No fragrances found. Try oud, rose or saffron.",
+        "bagTitle": "Your bag",
+        "emptyBag": "Your bag is empty.",
+        "bagNotice": "",
+        "exploreCollection": "Explore collection",
+        "addToBag": "Add to bag",
+        "fragranceType": "Eau de parfum",
+        "topNote": "Top",
+        "heartNote": "Heart",
+        "baseNote": "Base",
+        "subtotal": "Subtotal",
+        "pricePerItem": "each"
+    }
+}

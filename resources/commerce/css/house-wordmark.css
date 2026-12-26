@@ -1,0 +1,21 @@
+@font-face {
+    font-family: 'House Montserrat';
+    src: url('../js/storefront/fonts/montserrat-light-wordmark.woff2') format('woff2');
+    font-weight: 300;
+    font-display: swap;
+}
+
+.house-wordmark {
+    font: 300 clamp(15px, 1.4vw, 21px) / 1.22 'House Montserrat', Arial, sans-serif;
+    letter-spacing: 0.24em;
+    padding-left: 0.24em;
+    text-transform: uppercase;
+    text-align: center;
+    white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+    .house-wordmark {
+        font-size: clamp(13px, 3.3vw, 17px);
+    }
+}

@@ -1,0 +1,197 @@
+.meridian-orders {
+    min-width: 0;
+}
+
+.meridian-orders-notifications {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    gap: 6px;
+    padding-inline: 10px;
+    border: 1px solid var(--form-border);
+    border-radius: 10px;
+    background: white;
+    color: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    touch-action: manipulation;
+}
+
+.meridian-orders-notifications svg,
+.meridian-order-body .meridian-order-chevron {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    stroke-width: 1.75;
+}
+
+.meridian-order-list {
+    display: grid;
+    gap: 12px;
+    padding: 0;
+    list-style: none;
+}
+
+.meridian-order-card {
+    display: grid;
+    gap: 12px;
+    padding: 20px;
+    border: 1px solid var(--form-card-border);
+    border-radius: 16px;
+    background: white;
+    color: inherit;
+    text-decoration: none;
+    touch-action: manipulation;
+}
+
+@media (hover: hover) {
+    .meridian-orders-notifications:hover {
+        background: #eef2f7;
+    }
+
+    .meridian-order-card:hover {
+        border-color: var(--form-border);
+        box-shadow: 0 4px 14px rgb(27 47 82 / 8%);
+    }
+}
+
+.meridian-order-card:focus-visible,
+.meridian-orders-notifications:focus-visible {
+    outline: 2px solid var(--form-navy);
+    outline-offset: 3px;
+}
+
+.meridian-order-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+}
+
+.meridian-order-reference {
+    display: flex;
+    min-width: 0;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 8px;
+    overflow-wrap: anywhere;
+}
+
+.meridian-order-reference h2 {
+    font: 700 14px/1.4 var(--retail-catalogue-font);
+    letter-spacing: normal;
+}
+
+.meridian-order-date {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0 8px;
+    white-space: nowrap;
+}
+
+.meridian-order-date,
+.meridian-order-meta,
+.meridian-order-more {
+    color: var(--form-muted);
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.meridian-order-badge {
+    flex: none;
+    max-width: 48%;
+    margin-inline-end: 28px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.35;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.meridian-order-body {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.meridian-order-body .meridian-order-thumbnail {
+    width: 72px;
+    height: 72px;
+    padding: 4px;
+    background: #f5f6f8;
+}
+
+.meridian-order-thumbnail img {
+    min-width: 0;
+    min-height: 0;
+    mix-blend-mode: multiply;
+}
+
+.meridian-order-product {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px 12px;
+    overflow-wrap: anywhere;
+}
+
+.meridian-order-name {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.meridian-order-more {
+    display: inline-block;
+    margin-inline-start: 8px;
+    font-weight: 500;
+}
+
+.meridian-order-meta {
+    margin-block-start: 4px;
+}
+
+.meridian-order-total {
+    grid-column: 2;
+    font-size: 14px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.meridian-order-chevron {
+    color: var(--form-muted);
+}
+
+[dir='rtl'] .meridian-order-chevron {
+    scale: -1 1;
+}
+
+@media (max-width: 599px) {
+    .meridian-order-header {
+        align-items: start;
+    }
+
+    .meridian-order-badge {
+        max-width: 52%;
+        margin-inline-end: 0;
+    }
+
+    .meridian-order-date > span {
+        display: none;
+    }
+
+    .meridian-order-product {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 6px;
+    }
+
+    .meridian-order-total {
+        grid-column: 1;
+    }
+}
