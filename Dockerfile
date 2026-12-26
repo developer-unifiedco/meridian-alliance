@@ -8,7 +8,7 @@ RUN --mount=type=cache,target=/root/.npm \
 COPY resources/commerce/package*.json resources/commerce/.npmrc ./resources/commerce/
 RUN --mount=type=cache,target=/root/.npm npm ci --prefix resources/commerce --no-audit
 
-FROM php:8.5-cli-trixie AS php-base
+FROM php:8.5-fpm-trixie AS php-base
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends libicu-dev libpq-dev unzip \
@@ -24,7 +24,8 @@ COPY --from=composer /usr/bin/composer /usr/local/bin/composer
 FROM composer-cli AS backend
 
 COPY composer.json composer.lock ./
-RUN COMPOSER_ALLOW_SUPERUSER=1 composer install \
+RUN --mount=type=cache,target=/tmp/composer-cache \
+    COMPOSER_CACHE_DIR=/tmp/composer-cache COMPOSER_ALLOW_SUPERUSER=1 composer install \
     --no-dev --no-interaction --prefer-dist --no-scripts --no-autoloader
 
 COPY . .
@@ -79,3 +80,20 @@ COPY --from=frontend /var/www/html/public/build/ ./public/build/
 COPY --from=frontend /var/www/html/public/commerce-build/ ./public/commerce-build/
 COPY --from=frontend /var/www/html/public/meridian-build/ ./public/meridian-build/
 COPY --from=frontend /var/www/html/resources/commerce/data/storefront-copy.json ./resources/commerce/data/storefront-copy.json
+
+FROM app AS render
+
+ARG RELEASE_SHA=local
+ENV MERIDIAN_RELEASE_SHA=${RELEASE_SHA}
+
+USER root
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends nginx supervisor \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY deploy/render/php-fpm.conf /usr/local/etc/php-fpm.d/zzz-render.conf
+COPY deploy/render/php.ini /usr/local/etc/php/conf.d/zz-render.ini
+
+USER www-data
+EXPOSE 10000
+CMD ["/bin/sh", "deploy/render/start.sh"]

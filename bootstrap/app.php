@@ -16,6 +16,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        if (env('RENDER') === true) {
+            $middleware->trustProxies(at: '*', headers: Request::HEADER_X_FORWARDED_PROTO);
+        }
+
         $middleware->encryptCookies(except: ['appearance', 'sidebar_state', StorefrontLocale::COOKIE]);
         $middleware->trimStrings(except: ['setup_key']);
 

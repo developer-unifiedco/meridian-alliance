@@ -1,0 +1,85 @@
+name: Deploy client demo
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: meridian-render-demo
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      IMAGE: ghcr.io/developer-unifiedco/meridian-alliance
+
+    steps:
+      - name: Check out the release
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build the Render image
+        run: |
+          docker buildx build --load --platform linux/amd64 --target render \
+            --build-arg RELEASE_SHA="$GITHUB_SHA" \
+            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --tag "$IMAGE:sha-$GITHUB_SHA" .
+
+      - name: Verify startup, PostgreSQL and the queue
+        run: bash deploy/render/smoke.sh "$IMAGE:sha-$GITHUB_SHA"
+
+      - name: Publish to GitHub Container Registry
+        id: publish
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker push "$IMAGE:sha-$GITHUB_SHA"
+          digest_ref=$(docker image inspect --format '{{index .RepoDigests 0}}' "$IMAGE:sha-$GITHUB_SHA")
+          [[ "$digest_ref" == "$IMAGE@sha256:"* ]]
+          docker tag "$IMAGE:sha-$GITHUB_SHA" "$IMAGE:demo"
+          docker push "$IMAGE:demo"
+          printf 'image=%s\n' "$digest_ref" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy the published digest to Render
+        id: render
+        env:
+          DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+          DEMO_URL: ${{ vars.RENDER_DEMO_URL }}
+          DIGEST_REF: ${{ steps.publish.outputs.image }}
+        run: |
+          if [[ -z "$DEPLOY_HOOK" ]]; then
+            echo 'Image published. Connect the Render deploy hook to enable deployment.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          : "${DEMO_URL:?Set the RENDER_DEMO_URL repository variable}"
+          curl --fail --silent --show-error --max-time 30 --get \
+            --data-urlencode "imgURL=$DIGEST_REF" "$DEPLOY_HOOK" > /dev/null
+          echo "triggered=true" >> "$GITHUB_OUTPUT"
+
+      - name: Verify the new revision is live
+        if: steps.render.outputs.triggered == 'true'
+        env:
+          DEMO_URL: ${{ vars.RENDER_DEMO_URL }}
+        run: |
+          for attempt in {1..60}; do
+            revision=$(curl --fail --silent --max-time 8 -D - -o /dev/null "${DEMO_URL%/}/up" \
+              | awk 'tolower($1) == "x-meridian-revision:" { sub(/\r$/, "", $2); print $2 }') || true
+            if [[ "$revision" == "$GITHUB_SHA" ]]; then
+              printf 'Render is serving revision `%s`.\n' "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo 'Render did not serve the expected revision. Check the deployment logs.' >&2
+          exit 1

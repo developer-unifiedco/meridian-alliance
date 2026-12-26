@@ -53,6 +53,7 @@ class CommerceServiceProvider extends ServiceProvider
             'filesystems.disks' => array_replace(config('filesystems.disks', []), $storage['disks']),
             'filesystems.public_uploads' => $storage['public_uploads'],
             'filesystems.payment_proofs_disk' => $storage['payment_proofs_disk'],
+            'filesystems.admin_avatars_disk' => $storage['admin_avatars_disk'],
             'inertia.pages.paths' => array_values(array_unique([
                 ...config('inertia.pages.paths', [resource_path('js/pages')]),
                 resource_path('commerce/js/pages'),

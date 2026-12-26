@@ -92,6 +92,31 @@ class AdminProfileTest extends TestCase
         $this->assertNull($admin->fresh()->avatar_path);
     }
 
+    public function test_profile_photos_use_the_private_commerce_disk_when_configured(): void
+    {
+        Storage::fake('local');
+        Storage::fake('commerce_admin_avatars');
+        config(['filesystems.admin_avatars_disk' => 'commerce_admin_avatars']);
+
+        $admin = $this->admin();
+        $oldPath = 'admin-avatars/legacy.png';
+        Storage::disk('local')->put($oldPath, 'Existing avatar');
+        $admin->forceFill(['avatar_path' => $oldPath])->save();
+        $this->actingAs($admin, 'admin')->get('/admin/profile/avatar')->assertOk();
+
+        $png = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/f70AAAAASUVORK5CYII=');
+        $this->post('/admin/profile/avatar', ['avatar' => UploadedFile::fake()->createWithContent('portrait.png', $png)])
+            ->assertRedirect('/admin/profile')->assertSessionHasNoErrors();
+        $newPath = $admin->fresh()->avatar_path;
+        Storage::disk('commerce_admin_avatars')->assertExists($newPath);
+        Storage::disk('local')->assertMissing([$oldPath, $newPath]);
+
+        $this->actingAs($admin->fresh(), 'admin')->get('/admin/profile/avatar')
+            ->assertOk()->assertHeader('Cache-Control', 'no-store, private');
+        $this->delete('/admin/profile/avatar')->assertRedirect('/admin/profile');
+        Storage::disk('commerce_admin_avatars')->assertMissing($newPath);
+    }
+
     public function test_staff_password_recovery_uses_a_separate_single_use_token(): void
     {
         Notification::fake();

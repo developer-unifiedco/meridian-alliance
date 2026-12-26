@@ -64,6 +64,7 @@ foreach ($paths as $path => $disk) {
 
 if ($mode !== 'local') {
     $disks['commerce_payment_proofs'] = [...$cloud, 'driver' => 's3', 'bucket' => $privateBucket, 'throw' => true];
+    $disks['commerce_admin_avatars'] = [...$cloud, 'driver' => 's3', 'bucket' => $privateBucket, 'throw' => true];
 }
 
 $disks['commerce_order_invoices'] = $mode === 'local'
@@ -74,4 +75,5 @@ return [
     'disks' => $disks,
     'public_uploads' => $mode === 'local' ? [] : $paths,
     'payment_proofs_disk' => $mode === 'local' ? 'local' : 'commerce_payment_proofs',
+    'admin_avatars_disk' => $mode === 'local' ? 'local' : 'commerce_admin_avatars',
 ];

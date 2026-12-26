@@ -6,9 +6,11 @@ use App\Concerns\PasswordValidationRules;
 use App\Http\Controllers\Controller;
 use App\Models\Admin;
 use Illuminate\Database\UniqueConstraintViolationException;
+use Illuminate\Filesystem\FilesystemAdapter;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
@@ -93,8 +95,9 @@ final class ProfileController extends Controller
     public function showAvatar(Request $request): StreamedResponse
     {
         $path = $this->admin($request)->avatar_path;
-        $disk = Storage::disk('local');
-        abort_unless($path && $disk->exists($path), 404);
+        abort_unless($path, 404);
+        $disk = $this->avatarDiskFor($path);
+        abort_unless($disk->exists($path), 404);
 
         return $disk->response($path, headers: [
             'Cache-Control' => 'private, no-store',
@@ -109,7 +112,8 @@ final class ProfileController extends Controller
             'avatar' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048', 'dimensions:max_width=2400,max_height=2400'],
         ]);
 
-        $path = $data['avatar']->store('admin-avatars', 'local');
+        $disk = Config::string('filesystems.admin_avatars_disk');
+        $path = $data['avatar']->store('admin-avatars', $disk);
         if ($path === false) {
             throw ValidationException::withMessages(['avatar' => 'The photo could not be uploaded. Try again.']);
         }
@@ -117,12 +121,12 @@ final class ProfileController extends Controller
         try {
             $previous = $this->replaceAvatar($admin, $path);
         } catch (Throwable $exception) {
-            Storage::disk('local')->delete($path);
+            Storage::disk($disk)->delete($path);
 
             throw $exception;
         }
         if ($previous) {
-            Storage::disk('local')->delete($previous);
+            $this->avatarDiskFor($previous)->delete($previous);
         }
 
         return $this->saved('Profile photo updated.');
@@ -132,10 +136,18 @@ final class ProfileController extends Controller
     {
         $path = $this->replaceAvatar($this->admin($request), null);
         if ($path) {
-            Storage::disk('local')->delete($path);
+            $this->avatarDiskFor($path)->delete($path);
         }
 
         return $this->saved('Profile photo removed.');
+    }
+
+    private function avatarDiskFor(string $path): FilesystemAdapter
+    {
+        $name = Config::string('filesystems.admin_avatars_disk');
+        $disk = Storage::disk($name);
+
+        return $name === 'local' || $disk->exists($path) ? $disk : Storage::disk('local');
     }
 
     private function replaceAvatar(Admin $admin, ?string $path): ?string
