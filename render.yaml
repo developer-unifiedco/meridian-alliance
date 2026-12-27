@@ -6,9 +6,6 @@ services:
     region: frankfurt
     image:
       url: ghcr.io/developer-unifiedco/meridian-alliance-client-demo:demo
-      creds:
-        fromRegistryCreds:
-          name: meridian-ghcr
     healthCheckPath: /up
     maxShutdownDelaySeconds: 100
     dockerCommand: /bin/sh deploy/render/start.sh
