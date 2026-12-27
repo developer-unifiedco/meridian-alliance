@@ -7,7 +7,6 @@ services:
     image:
       url: ghcr.io/developer-unifiedco/meridian-alliance-client-demo:demo
     healthCheckPath: /up
-    maxShutdownDelaySeconds: 100
     dockerCommand: /bin/sh deploy/render/start.sh
     envVars:
       - key: APP_ENV
