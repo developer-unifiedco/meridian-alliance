@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { formatMoney } from '@/lib/money';
 import type { ChatbotProductCard as Product } from '@/types/chatbot';
 import { WishlistButton } from './wishlist-button';
-import { useStorefront } from '@/hooks/use-storefront';
+import { useStorefront } from '@/hooks/storefront-state';
 import { productWishKeys } from '@/storefront/wishlist-storage';
 
 function ProductImage({ src }: { src: string }) {
@@ -28,15 +28,22 @@ function ProductImage({ src }: { src: string }) {
     );
 }
 
-export function ChatbotProductCard({ product }: { product: Product }) {
+export function ChatbotProductCard({
+    product,
+    standalone,
+}: {
+    product: Product;
+    standalone: boolean;
+}) {
     const { shoppingProducts } = useStorefront();
+    const ProductLink = standalone ? 'a' : StorefrontLink;
     const id = `catalogue:${product.product_id}` as const;
     const wishKeys = productWishKeys(shoppingProducts.find((item) => item.id === id) ?? { id });
     const options = product.available_options?.filter((name) => name !== product.variant_name);
 
     return (
         <article className="store-chat-product">
-            <StorefrontLink
+            <ProductLink
                 className="store-chat-product-link"
                 href={product.href}
                 aria-label={`View product ${product.name}, ${product.variant_name}`}
@@ -60,7 +67,7 @@ export function ChatbotProductCard({ product }: { product: Product }) {
                     )}
                 </div>
                 <ChevronRight aria-hidden="true" className="store-chat-product-chevron" />
-            </StorefrontLink>
+            </ProductLink>
             <WishlistButton name={product.name} keys={wishKeys} />
         </article>
     );

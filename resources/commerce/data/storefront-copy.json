@@ -3618,7 +3618,11 @@
     "group": "Navigation & shared controls"
   },
   {
-    "source": "Ask about sweets, snacks or your order…",
+    "source": "Ask about products or delivery…",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Automated shopping assistant",
     "group": "Navigation & shared controls"
   },
   {
@@ -3681,6 +3685,10 @@
   },
   {
     "source": "Chat messages",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Chat with us",
     "group": "Navigation & shared controls"
   },
   {
@@ -3900,14 +3908,6 @@
     "group": "Navigation & shared controls"
   },
   {
-    "source": "Find sweets and snacks",
-    "group": "Navigation & shared controls"
-  },
-  {
-    "source": "Find your signature scent.",
-    "group": "Navigation & shared controls"
-  },
-  {
     "source": "For example, 050 123 4567.",
     "group": "Navigation & shared controls"
   },
@@ -3992,10 +3992,6 @@
     "group": "Navigation & shared controls"
   },
   {
-    "source": "Looking through the catalogue…",
-    "group": "Navigation & shared controls"
-  },
-  {
     "source": "Maximum price",
     "group": "Navigation & shared controls"
   },
@@ -4004,7 +4000,7 @@
     "group": "Navigation & shared controls"
   },
   {
-    "source": "Minimise shopping assistant",
+    "source": "Meridian chat",
     "group": "Navigation & shared controls"
   },
   {
@@ -4141,6 +4137,10 @@
   },
   {
     "source": "Postal code (optional)",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Preparing a reply…",
     "group": "Navigation & shared controls"
   },
   {
@@ -4292,10 +4292,6 @@
     "group": "Navigation & shared controls"
   },
   {
-    "source": "Shopping assistant",
-    "group": "Navigation & shared controls"
-  },
-  {
     "source": "Shopping country",
     "group": "Navigation & shared controls"
   },
@@ -4340,7 +4336,7 @@
     "group": "Navigation & shared controls"
   },
   {
-    "source": "Start a consultation",
+    "source": "Start a chat",
     "group": "Navigation & shared controls"
   },
   {
@@ -4381,10 +4377,6 @@
   },
   {
     "source": "Tap a heart on any product to save it here.",
-    "group": "Navigation & shared controls"
-  },
-  {
-    "source": "Tell us what you’re looking for.",
     "group": "Navigation & shared controls"
   },
   {

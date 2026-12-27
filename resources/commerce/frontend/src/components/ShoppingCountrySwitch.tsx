@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ChoiceDropdown } from '../../../js/components/choice-dropdown';
+import type { StorefrontChatConfig } from '../../../js/types/chatbot';
 
 type Country = { code: string; name: string; currency: string };
 export type ShoppingCountryState = {
@@ -102,6 +103,7 @@ export function ShoppingCountrySwitch({
 export type StorefrontSession = {
     customer: { id: number } | null;
     shoppingCountry: ShoppingCountryState;
+    chatbot?: StorefrontChatConfig;
 };
 
 export async function loadStorefrontSession(signal?: AbortSignal): Promise<StorefrontSession> {
@@ -129,7 +131,9 @@ export function useStandaloneShopping(session: StorefrontSession | null) {
                 const current = await loadStorefrontSession(controller.signal);
                 if (
                     current.customer?.id !== session?.customer?.id ||
-                    current.shoppingCountry.current?.code !== session?.shoppingCountry.current?.code
+                    current.shoppingCountry.current?.code !== session?.shoppingCountry.current?.code ||
+                    current.chatbot?.scope !== session?.chatbot?.scope ||
+                    current.chatbot?.enabled !== session?.chatbot?.enabled
                 ) {
                     window.location.reload();
                 }

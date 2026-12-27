@@ -10,7 +10,7 @@ export default defineConfig(({ command }) => ({
     publicDir: fileURLToPath(new URL('../../../public', import.meta.url)),
     plugins: [
         react(),
-        devOrigin && {
+        devOrigin ? {
             name: 'meridian-homepage-dev-html',
             apply: 'serve',
             configureServer(server) {
@@ -56,8 +56,11 @@ export default defineConfig(({ command }) => ({
                         )
                         .replaceAll('src="/src/', `src="${devOrigin}/src/`),
             },
-        },
+        } : undefined,
     ],
+    resolve: {
+        alias: { '@': fileURLToPath(new URL('../js', import.meta.url)) },
+    },
     server: devOrigin
         ? { origin: devOrigin, allowedHosts: ['meridian-homepage'] }
         : undefined,

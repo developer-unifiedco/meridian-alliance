@@ -13,11 +13,10 @@ import {
     ArrowRight,
     ArrowUp,
     ArrowUpRight,
+    Bot,
+    Candy,
     CircleAlert,
-    Droplet,
     Gift,
-    MessageCircle,
-    Minus,
     Truck,
     Wallet,
     X,
@@ -41,10 +40,8 @@ import '../../../css/chatbot-widget.css';
 const directSupport = chatbotSupportLink(
     import.meta.env.VITE_STOREFRONT_SUPPORT_URL,
 );
-const brandPortrait = '/meridian-assets/assets/icons/meridian-192.png';
-const confectioneryImage = '/meridian-assets/assets/hero-confectionery-small.webp';
 const promptIcons = {
-    scent: Droplet,
+    product: Candy,
     gift: Gift,
     budget: Wallet,
     delivery: Truck,
@@ -52,8 +49,7 @@ const promptIcons = {
 
 function chatError(status: number): string {
     if (status === 419) return 'Refresh this page to continue chatting.';
-    if (status === 429)
-        return 'The chat limit has been reached. Try again later.';
+    if (status === 429) return 'The chat limit has been reached. Try again later.';
 
     return 'The chat is unavailable right now. Try again shortly.';
 }
@@ -61,30 +57,30 @@ function chatError(status: number): string {
 export default function ChatbotWidget({
     scope,
     greeting,
+    standalone,
 }: {
     scope: string;
     greeting: string;
+    standalone: boolean;
 }) {
     const { sessionUuid, turns, appendTurn } = useChatHistory(scope);
-    const { shoppingProducts, catalogue, catalogueError, currency } = useStorefront();
+    const { shoppingProducts, currency } = useStorefront();
     const prompts = useMemo(
         () => chatbotPrompts(shoppingProducts, currency),
         [shoppingProducts, currency],
     );
     const [open, setOpen] = useState(false);
-    const [minimised, setMinimised] = useState(false);
+    const [pointerOpened, setPointerOpened] = useState(false);
     const [draft, setDraft] = useState('');
     const [pending, setPending] = useState('');
     const [error, setError] = useState('');
-    const invitationId = useId();
     const errorId = useId();
-    const launcher = useRef<HTMLButtonElement>(null);
     const input = useRef<HTMLTextAreaElement>(null);
     const transcript = useRef<HTMLDivElement>(null);
     const request = useRef<AbortController | null>(null);
     const lastTurn = turns.at(-1);
-    const showInvitation = !open && !minimised;
     const showWelcome = turns.length === 0 && !pending;
+    const HelpLink = standalone ? 'a' : StorefrontLink;
 
     useEffect(() => () => request.current?.abort(), []);
 
@@ -188,81 +184,34 @@ export default function ChatbotWidget({
                         details.cancel();
                         return;
                     }
+                    if (next)
+                        setPointerOpened(
+                            details.source === 'mouse' ||
+                                details.source === 'touch' ||
+                                details.source === 'pen',
+                        );
                     setOpen(next);
                 }}
             >
-                <div
-                    className="store-chat-dock"
-                    data-invitation={showInvitation || undefined}
-                    data-chat-open={open || undefined}
-                >
-                    {showInvitation && (
-                        <img
-                            className="store-chat-character"
-                            src={confectioneryImage}
-                            alt=""
-                            width={380}
-                            height={760}
-                            decoding="async"
-                            draggable={false}
-                        />
-                    )}
-                    <div className="store-chat-invitation">
-                        {showInvitation && (
-                            <>
-                                <Button
-                                    type="button"
-                                    className="store-chat-icon store-chat-minimize"
-                                    aria-label="Minimise shopping assistant"
-                                    onClick={() => {
-                                        setMinimised(true);
-                                        launcher.current?.focus();
-                                    }}
-                                >
-                                    <Minus aria-hidden="true" />
-                                </Button>
-                                <div
-                                    className="store-chat-invite-copy"
-                                    id={invitationId}
-                                >
-                                    <p className="store-chat-invite-title">
-                                        Find your signature scent.
-                                    </p>
-                                    <p>Tell us what you’re looking for.</p>
-                                </div>
-                            </>
-                        )}
-                        <PopoverTrigger
-                            ref={launcher}
-                            className="store-chat-launcher"
-                            aria-describedby={
-                                showInvitation ? invitationId : undefined
-                            }
-                        >
-                            <MessageCircle aria-hidden="true" />
-                            <span>Shopping assistant</span>
-                            <ArrowUpRight
-                                aria-hidden="true"
-                                className="store-chat-launcher-arrow"
-                            />
-                        </PopoverTrigger>
-                    </div>
+                <div className="store-chat-dock" data-chat-open={open || undefined}>
+                    <PopoverTrigger className="store-chat-launcher">
+                        <Bot aria-hidden="true" />
+                        Chat with us
+                    </PopoverTrigger>
                 </div>
-                <PopoverContent inline className="store-chat-panel">
+                <PopoverContent
+                    inline
+                    className="store-chat-panel"
+                    data-pointer-opened={pointerOpened || undefined}
+                >
                     <header className="store-chat-header">
                         <div className="store-chat-identity">
-                            <span className="store-chat-avatar">
-                                <img
-                                    src={brandPortrait}
-                                    alt=""
-                                    width={360}
-                                    height={480}
-                                    decoding="async"
-                                />
+                            <span className="store-chat-avatar" aria-hidden="true">
+                                <Bot />
                             </span>
                             <div className="store-chat-heading">
-                                <PopoverTitle>Shopping assistant</PopoverTitle>
-                                <p>Meridian Alliance</p>
+                                <PopoverTitle>Meridian chat</PopoverTitle>
+                                <p>Automated shopping assistant</p>
                             </div>
                         </div>
                         <PopoverClose
@@ -275,11 +224,7 @@ export default function ChatbotWidget({
 
                     <div
                         className="store-chat-transcript"
-                        aria-label={
-                            showWelcome
-                                ? 'Start a consultation'
-                                : 'Chat messages'
-                        }
+                        aria-label={showWelcome ? 'Start a chat' : 'Chat messages'}
                         role="region"
                         tabIndex={0}
                         ref={transcript}
@@ -287,77 +232,46 @@ export default function ChatbotWidget({
                         {showWelcome ? (
                             <>
                                 <div className="store-chat-welcome">
-                                    <div className="store-chat-welcome-copy">
-                                        <h3>Find sweets and snacks</h3>
-                                        <p dir="auto">{greeting}</p>
-                                    </div>
-                                    <img
-                                        src={confectioneryImage}
-                                        className="store-chat-welcome-portrait"
-                                        alt=""
-                                        width={380}
-                                        height={760}
-                                        decoding="async"
-                                    />
+                                    <p className="store-chat-reply" dir="auto">
+                                        {greeting}
+                                    </p>
                                 </div>
-                                {(catalogue ||
-                                    catalogueError ||
-                                    shoppingProducts.length > 0) && (
-                                    <ul
-                                        className="store-chat-prompts"
-                                        aria-label="Ways to start"
-                                    >
-                                        {prompts.map(
-                                            ({
-                                                kind,
-                                                label,
-                                                detail,
-                                                message,
-                                            }) => {
-                                                const Icon = promptIcons[kind];
-                                                return (
-                                                    <li key={kind}>
-                                                        <Button
-                                                            type="button"
-                                                            className="store-chat-prompt"
-                                                            disabled={
-                                                                !sessionUuid
-                                                            }
-                                                            onClick={(
-                                                                event,
-                                                            ) => {
-                                                                if (
-                                                                    event.detail ===
-                                                                    0
-                                                                )
-                                                                    input.current?.focus();
-                                                                void send(
-                                                                    message,
-                                                                );
-                                                            }}
-                                                        >
-                                                            <span className="store-chat-prompt-icon">
-                                                                <Icon aria-hidden="true" />
-                                                            </span>
-                                                            <span className="store-chat-prompt-copy">
-                                                                <strong>
-                                                                    {label}
-                                                                </strong>
-                                                                <span>
-                                                                    {detail}
-                                                                </span>
-                                                            </span>
-                                                            <ArrowRight
-                                                                aria-hidden="true"
-                                                                className="store-chat-prompt-arrow"
-                                                            />
-                                                        </Button>
-                                                    </li>
-                                                );
-                                            },
-                                        )}
-                                    </ul>
-                                )}
+                                <ul
+                                    className="store-chat-prompts"
+                                    aria-label="Ways to start"
+                                >
+                                    {prompts.map(
+                                        ({ kind, label, detail, message }) => {
+                                            const Icon = promptIcons[kind];
+                                            return (
+                                                <li key={kind}>
+                                                    <Button
+                                                        type="button"
+                                                        className="store-chat-prompt"
+                                                        disabled={!sessionUuid}
+                                                        onClick={(event) => {
+                                                            if (event.detail === 0)
+                                                                input.current?.focus();
+                                                            void send(message);
+                                                        }}
+                                                    >
+                                                        <span className="store-chat-prompt-icon">
+                                                            <Icon aria-hidden="true" />
+                                                        </span>
+                                                        <span className="store-chat-prompt-copy">
+                                                            <strong>{label}</strong>
+                                                            <span>{detail}</span>
+                                                        </span>
+                                                        <ArrowRight
+                                                            aria-hidden="true"
+                                                            className="store-chat-prompt-arrow"
+                                                        />
+                                                    </Button>
+                                                </li>
+                                            );
+                                        },
+                                    )}
+                                </ul>
                             </>
                         ) : (
                             <div
@@ -397,21 +311,14 @@ export default function ChatbotWidget({
                                                 className="store-chat-products"
                                                 aria-label="Suggested products"
                                             >
-                                                {turn.products.map(
-                                                    (product) => (
-                                                        <li
-                                                            key={
-                                                                product.variant_id
-                                                            }
-                                                        >
-                                                            <ChatbotProductCard
-                                                                product={
-                                                                    product
-                                                                }
-                                                            />
-                                                        </li>
-                                                    ),
-                                                )}
+                                                {turn.products.map((product) => (
+                                                    <li key={product.variant_id}>
+                                                        <ChatbotProductCard
+                                                            standalone={standalone}
+                                                            product={product}
+                                                        />
+                                                    </li>
+                                                ))}
                                             </ul>
                                         )}
                                     </div>
@@ -441,7 +348,7 @@ export default function ChatbotWidget({
                                                 <i />
                                                 <i />
                                             </span>
-                                            Looking through the catalogue…
+                                            Preparing a reply…
                                         </p>
                                     </div>
                                 )}
@@ -467,7 +374,7 @@ export default function ChatbotWidget({
                                 aria-label="Your message"
                                 aria-describedby={error ? errorId : undefined}
                                 autoComplete="off"
-                                placeholder="Ask about sweets, snacks or your order…"
+                                placeholder="Ask about products or delivery…"
                                 dir="auto"
                                 rows={1}
                                 autoResize
@@ -496,14 +403,10 @@ export default function ChatbotWidget({
                                     ? 'Chats may be stored.'
                                     : 'Refresh this page to start a chat.'}
                             </PopoverDescription>
-                            <StorefrontLink
-                                href={directSupport ?? '/#faq'}
-                            >
-                                {directSupport
-                                    ? 'Contact support'
-                                    : 'Store help'}
+                            <HelpLink href={directSupport ?? '/#faq'}>
+                                {directSupport ? 'Contact support' : 'Store help'}
                                 <ArrowUpRight aria-hidden="true" />
-                            </StorefrontLink>
+                            </HelpLink>
                         </div>
                     </form>
                 </PopoverContent>

@@ -1,5 +1,6 @@
 import { CookiePreferences } from '../../js/components/storefront/cookie-preferences';
 import { CustomerMenu } from '../../js/components/storefront/customer-menu';
+import { StorefrontChat } from '../../js/components/storefront/storefront-chat';
 import { WholesalePreview } from './components/WholesalePreview';
 import { WholesaleCatalogue } from './components/WholesaleCatalogue';
 import { AboutSection } from './components/AboutSection';
@@ -187,6 +188,7 @@ function MeridianHomepageContent({
                     {toastMessage}
                 </p>
             </div>
+            {!preview && <StorefrontChat config={session?.chatbot} standalone />}
         </>
     );
 }
