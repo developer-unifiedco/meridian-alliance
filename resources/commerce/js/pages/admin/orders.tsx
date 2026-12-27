@@ -82,15 +82,15 @@ type OrderRow = {
     } | null;
     can_reject: boolean;
     returns: OrderReturn[];
-    return_refund_limit: string;
     cancellation_reason: string | null;
-    refund_mode: 'demo' | 'manual' | null;
+    refund_mode: 'stripe' | 'demo' | 'manual' | null;
     refund_amount: string | null;
     refund: {
         status: string;
         amount: string;
         reference: string;
         pending: boolean;
+        automatic: boolean;
         deliveryChargeExcluded: string | null;
     } | null;
     subtotal: string;
@@ -791,7 +791,6 @@ function OrderEditor({
                     order={order.id}
                     returns={order.returns}
                     currency={order.currency_code}
-                    limit={order.return_refund_limit}
                 />
                 <div className="admin-order-summary-grid grid gap-4 sm:grid-cols-2">
                     <section className={sectionClass}>
@@ -1043,7 +1042,9 @@ function OrderEditor({
                                     <p className="text-sm text-admin-muted">
                                         {order.refund_mode === 'demo'
                                             ? `A test refund of ${formatMoney(refundAmount ?? '0', undefined, order.currency_code)} will be recorded.`
-                                            : `A refund of ${formatMoney(refundAmount ?? '0', undefined, order.currency_code)} will be added to Transactions for manual processing.`}
+                                            : order.refund_mode === 'stripe'
+                                              ? `Stripe will process a refund of ${formatMoney(refundAmount ?? '0', undefined, order.currency_code)} to the original payment method.`
+                                              : `A refund of ${formatMoney(refundAmount ?? '0', undefined, order.currency_code)} will be added to Transactions for manual processing.`}
                                     </p>
                                 )}
                                 {order.failed_delivery_refund && (
@@ -1148,7 +1149,7 @@ function OrderEditor({
                                 <p className="text-sm wrap-anywhere text-admin-muted">
                                     Refund reference {order.refund.reference}
                                 </p>
-                                {order.refund.pending && (
+                                {order.refund.pending && !order.refund.automatic && (
                                     <form
                                         className="space-y-3"
                                         onSubmit={(event) => {

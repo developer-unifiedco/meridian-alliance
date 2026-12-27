@@ -104,6 +104,7 @@ class CountryDeliveryTest extends TestCase
     public function test_qatar_zone_overrides_the_standard_fee_and_free_delivery_applies_at_the_threshold(): void
     {
         $country = Country::findOrFail('QA');
+        $country->update(['cash_on_delivery_enabled' => true]);
         $country->update(['delivery_fee' => 17, 'free_delivery_threshold' => 70]);
         $country->deliveryAreas()->create(['match_key' => '5', 'name' => 'Doha central', 'fee' => 12.50]);
         $variant = $this->variant($country, 35);
@@ -141,7 +142,7 @@ class CountryDeliveryTest extends TestCase
     {
         $country = Country::findOrFail('AE');
         $country->update([
-            'delivery_enabled' => true, 'delivery_fee' => null, 'free_delivery_threshold' => 120,
+            'delivery_enabled' => true, 'cash_on_delivery_enabled' => true, 'delivery_fee' => null, 'free_delivery_threshold' => 120,
             'delivery_min_days' => 1, 'delivery_max_days' => 3,
         ]);
         $rate = $country->deliveryAreas()->create(['match_key' => 'marina', 'name' => 'Marina', 'fee' => '14.00']);
@@ -176,10 +177,10 @@ class CountryDeliveryTest extends TestCase
             ->where('stage', 'card')->where('currency', 'AED')->where('deliveryArea', 'Marina')
             ->where('deliveryAmount', 14000)->where('total', 102000)->where('deliveryEstimate.max', 3));
         $rate->update(['fee' => 18]);
-        $payment = ['order_number' => $token, 'subtotal' => 88000, 'delivery_amount' => 14000, 'tax_amount' => 0, 'currency' => 'AED'];
-        $this->postJson('/checkout/demo/start', $payment)->assertUnprocessable()->assertJsonValidationErrors('payment');
+        $payment = ['order_number' => $token, 'method' => 'cod', 'subtotal' => 88000, 'delivery_amount' => 14000, 'tax_amount' => 0, 'currency' => 'AED'];
+        $this->postJson('/checkout/place', $payment)->assertUnprocessable()->assertJsonValidationErrors('payment');
         $this->assertDatabaseCount('orders', 0);
-        $this->post('/checkout/demo/start', [...$payment, 'delivery_amount' => 18000])->assertRedirect('/checkout');
+        $this->post('/checkout/place', [...$payment, 'delivery_amount' => 18000])->assertRedirect('/checkout');
 
         $order = Order::query()->sole();
         $this->assertSame('AED', $order->currency_code);
@@ -189,9 +190,7 @@ class CountryDeliveryTest extends TestCase
         $this->assertSame(3, $order->delivery_max_days);
         $rate->update(['fee' => 22]);
         $country->update(['delivery_max_days' => 7, 'free_delivery_threshold' => 95]);
-        $this->get('/checkout')->assertOk()->assertInertia(fn (Assert $page) => $page
-            ->where('stage', 'otp')->where('deliveryAmount', 18000)->where('total', 106000)
-            ->where('freeDeliveryThreshold', '120.00')->where('deliveryEstimate.max', 3)->where('currency', 'AED'));
+        $this->get('/checkout')->assertRedirect('/my-orders/'.$order->order_number);
         $this->get('/my-orders/'.$order->order_number)->assertOk()->assertInertia(fn (Assert $page) => $page
             ->where('order.currency', 'AED')->where('order.deliveryArea', 'Marina')->where('order.shippingAmount', '18.000'));
     }

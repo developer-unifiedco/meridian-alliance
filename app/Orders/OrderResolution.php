@@ -3,6 +3,7 @@
 namespace App\Orders;
 
 use App\Checkout\CheckoutReservations;
+use App\Checkout\StripeGateway;
 use App\Constants\OrderStatus;
 use App\Constants\PaymentGateway;
 use App\Constants\PaymentMethod;
@@ -28,6 +29,11 @@ final class OrderResolution
 
     public static function allowed(Order $order): bool
     {
+        if ($order->status === OrderStatus::AWAITING_PAYMENT && $order->payment_status === PaymentStatus::PENDING) {
+            return $order->shipped_at === null && $order->delivered_at === null
+                && $order->transactions->contains(fn (Transaction $payment) => $payment->gateway === PaymentGateway::STRIPE && $payment->status === TransactionStatus::PENDING);
+        }
+
         return $order->shipped_at === null && $order->delivered_at === null
             && (OrderStatus::needsReview($order->status) || OrderStatus::awaitsShipment($order->status))
             && ! in_array($order->payment_status, [PaymentStatus::PENDING, PaymentStatus::REFUNDED, PaymentStatus::TEST_REFUNDED,
@@ -53,6 +59,10 @@ final class OrderResolution
         $subtotal = max(0, (int) round(((float) $order->subtotal - (float) $order->discount_amount) * 1000));
         $amount = min($subtotal, $paid - $shipping);
 
+        if (self::stripePayment($order)) {
+            $amount = intdiv($amount, 10) * 10;
+        }
+
         return [
             'amount' => number_format($amount / 1000, 3, '.', ''),
             'deliveryChargeExcluded' => number_format($shipping / 1000, 3, '.', ''),
@@ -62,6 +72,10 @@ final class OrderResolution
 
     public static function refundAmount(Order $order): string
     {
+        if ($stripe = self::stripePayment($order)) {
+            return $stripe->amount;
+        }
+
         $payments = self::payments($order);
         if ($payments->isEmpty()) {
             return $order->total_amount;
@@ -80,12 +94,18 @@ final class OrderResolution
             $order->payment_status === PaymentStatus::TEST_PAID ? TransactionStatus::TEST_PAID : TransactionStatus::PAID);
     }
 
+    public static function stripePayment(Order $order): ?Transaction
+    {
+        return $order->transactions->first(fn (Transaction $payment) => $payment->gateway === PaymentGateway::STRIPE
+            && in_array($payment->status, [TransactionStatus::PAID, TransactionStatus::TEST_PAID], true));
+    }
+
     public static function refundReference(Order $order): string
     {
         return 'REFUND-'.$order->order_number;
     }
 
-    /** @return array{status: string, amount: string, reference: string, pending: bool, deliveryChargeExcluded: string|null}|null */
+    /** @return array{status: string, amount: string, reference: string, pending: bool, automatic: bool, deliveryChargeExcluded: string|null}|null */
     public static function refundDetails(?Transaction $refund): ?array
     {
         if ($refund === null) {
@@ -97,6 +117,7 @@ final class OrderResolution
             'amount' => $refund->amount,
             'reference' => $refund->payload['external_reference'] ?? $refund->reference,
             'pending' => $refund->status === TransactionStatus::REFUND_PENDING,
+            'automatic' => $refund->gateway === PaymentGateway::STRIPE,
             'deliveryChargeExcluded' => $refund->payload['delivery_charge_excluded'] ?? null,
         ];
     }
@@ -118,6 +139,12 @@ final class OrderResolution
             $test = $current->payment_status === PaymentStatus::TEST_PAID;
             $amount = $test || $current->payment_status === PaymentStatus::PAID ? self::refundAmount($current) : '0.000';
             $refundNeeded = (float) $amount > 0;
+            $stripe = self::stripePayment($current) !== null;
+            $pending = $current->payment_status === PaymentStatus::PENDING;
+            if ($pending) {
+                CheckoutReservation::query()->where('token', $current->checkout_token)->where('user_id', $current->user_id)
+                    ->where('status', CheckoutReservation::PENDING)->update(['status' => CheckoutReservation::RELEASED]);
+            }
 
             $this->restoreStock($current);
             $this->voidUncollectedCash($current);
@@ -128,13 +155,14 @@ final class OrderResolution
                 'cancelled_at' => now(),
                 'cancelled_by_admin_id' => $customer ? null : $actor->id,
                 'cancelled_by_customer' => $customer,
-                'payment_status' => $refundNeeded && $test ? PaymentStatus::TEST_REFUNDED : $current->payment_status,
+                'payment_status' => $refundNeeded && $test && ! $stripe ? PaymentStatus::TEST_REFUNDED : $current->payment_status,
             ]);
 
             $refund = $refundNeeded ? $this->createRefund($current, $amount, $test) : null;
 
             $message = match (true) {
-                $refundNeeded && $test => 'Your test refund is complete.',
+                $refundNeeded && $test && ! $stripe => 'Your test refund is complete.',
+                $pending => 'If your payment clears, we will refund the full amount.',
                 $refundNeeded => 'Your refund is pending.',
                 default => 'View your order for the cancellation reason.',
             };
@@ -159,6 +187,7 @@ final class OrderResolution
             $this->voidUncollectedCash($current);
             $refund = self::failedDeliveryRefund($current);
             $refundNeeded = $refund !== null && (float) $refund['amount'] > 0;
+            $stripe = self::stripePayment($current) !== null;
             $test = $current->payment_status === PaymentStatus::TEST_PAID;
             $refundTransaction = $refundNeeded ? $this->createRefund($current, $refund['amount'], $test, [
                 'delivery_charge_excluded' => $refund['deliveryChargeExcluded'],
@@ -170,13 +199,13 @@ final class OrderResolution
                 'delivery_failure_reason' => $reason,
                 'delivery_failed_at' => now(),
                 'delivery_failed_by_admin_id' => $admin->id,
-                'payment_status' => $refundNeeded && $test
+                'payment_status' => $refundNeeded && $test && ! $stripe
                     ? ($refund['partial'] ? PaymentStatus::TEST_PARTIALLY_REFUNDED : PaymentStatus::TEST_REFUNDED)
                     : $current->payment_status,
             ]);
 
             $message = match (true) {
-                $refundNeeded && $test => 'Your test refund is complete. View the breakdown in My Orders.',
+                $refundNeeded && $test && ! $stripe => 'Your test refund is complete. View the breakdown in My Orders.',
                 $refundNeeded => 'Your refund is pending. View the breakdown in My Orders.',
                 default => 'View My Orders for your delivery details.',
             };
@@ -189,13 +218,19 @@ final class OrderResolution
     public function createRefund(Order $order, string $amount, bool $test, array $details = [], ?string $reference = null): Transaction
     {
         $paymentStatus = $test ? TransactionStatus::TEST_PAID : TransactionStatus::PAID;
-        $payment = $order->transactions->first(fn (Transaction $transaction) => $transaction->status === $paymentStatus);
+        $payment = self::stripePayment($order) ?? $order->transactions->first(fn (Transaction $transaction) => $transaction->status === $paymentStatus);
+
+        $stripe = $payment?->gateway === PaymentGateway::STRIPE;
+        if ($stripe) {
+            $amount = StripeGateway::decimal(StripeGateway::minor($amount));
+            $details['live'] = $payment->payload['live'];
+        }
 
         return $order->transactions()->create([
             'user_id' => $order->user_id,
             'reference' => $reference ?? self::refundReference($order),
             'gateway' => $payment->gateway ?? ($test ? PaymentGateway::DEMO : PaymentGateway::MANUAL),
-            'status' => $test ? TransactionStatus::TEST_REFUNDED : TransactionStatus::REFUND_PENDING,
+            'status' => $test && ! $stripe ? TransactionStatus::TEST_REFUNDED : TransactionStatus::REFUND_PENDING,
             'amount' => $amount,
             'payload' => ['payment_reference' => $payment->payload['payment_id'] ?? $payment->reference ?? $order->payment_reference, ...$details],
         ]);
@@ -233,6 +268,10 @@ final class OrderResolution
 
     public static function completeRefund(Order $order, Transaction $refund, Admin $admin, string $reference): void
     {
+        if ($refund->gateway === PaymentGateway::STRIPE) {
+            throw ValidationException::withMessages(['action' => 'Stripe confirms this refund automatically.']);
+        }
+
         $usedReference = $order->transactions()
             ->where('status', TransactionStatus::REFUNDED)->get()
             ->contains(fn (Transaction $transaction) => strcasecmp($transaction->payload['external_reference'] ?? '', $reference) === 0);

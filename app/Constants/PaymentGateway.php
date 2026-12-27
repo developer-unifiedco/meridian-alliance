@@ -14,6 +14,8 @@ final class PaymentGateway
 
     public const int MANUAL = 5;
 
+    public const int STRIPE = 6;
+
     /**
      * @return array<int, string>
      */
@@ -25,6 +27,7 @@ final class PaymentGateway
             self::MYFATOORAH => 'MyFatoorah',
             self::DEMO => 'Demo checkout',
             self::MANUAL => 'Manual payment',
+            self::STRIPE => 'Stripe',
         ];
     }
 

@@ -93,9 +93,7 @@ Route::middleware('auth:web')->group(function () {
         Route::post('/checkout/discount', [CheckoutController::class, 'discount'])->block()->name('checkout.discount');
         Route::post('/checkout/place', [CheckoutController::class, 'place'])->block()->name('checkout.place');
         Route::get('/checkout/online/{orderNumber}', [CheckoutController::class, 'onlineReturn'])->block()->name('checkout.online.return');
-        Route::post('/checkout/demo/start', [CheckoutController::class, 'startDemo'])->block()->name('checkout.demo.start');
-        Route::post('/checkout/demo/verify', [CheckoutController::class, 'verifyDemo'])->block()->name('checkout.demo.verify');
-        Route::post('/checkout/demo/complete', [CheckoutController::class, 'completeDemo'])->block()->name('checkout.demo.complete');
+        Route::post('/checkout/online/{orderNumber}/resume', [CheckoutController::class, 'resumeOnline'])->block()->name('checkout.online.resume');
     });
     Route::post('/checkout/release', [CheckoutController::class, 'release'])->middleware('throttle:60,1')->name('checkout.release');
     Route::post('/checkout/order', [CheckoutController::class, 'store'])->middleware('throttle:15,1')->block()->name('checkout.store');

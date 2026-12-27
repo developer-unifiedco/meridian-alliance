@@ -6,6 +6,7 @@ use App\Checkout\CheckoutReservations;
 use App\Models\Brand;
 use App\Models\Category;
 use App\Models\CheckoutReservation;
+use App\Models\Country;
 use App\Models\Product;
 use App\Models\ProductVariant;
 use App\Models\User;
@@ -21,6 +22,7 @@ class BagQuoteTest extends TestCase
 
     public function test_country_quotes_use_live_offers_and_the_selected_warehouses_sellable_stock(): void
     {
+        Country::findOrFail('QA')->update(['cash_on_delivery_enabled' => true]);
         $this->travelTo(today()->addHours(10));
         $shared = $this->variant('MA-SHARED', bothCountries: true);
         $qatarOnly = $this->variant('MA-QATAR');
@@ -84,6 +86,7 @@ class BagQuoteTest extends TestCase
 
     public function test_checkout_requires_a_current_bag_price_and_country(): void
     {
+        Country::findOrFail('QA')->update(['cash_on_delivery_enabled' => true]);
         $variant = $this->variant('MA-CHANGE');
         $this->stock($variant, 'QA', 4);
         $customer = User::factory()->create();

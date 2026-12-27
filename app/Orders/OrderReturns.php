@@ -2,6 +2,7 @@
 
 namespace App\Orders;
 
+use App\Checkout\StripeGateway;
 use App\Constants\OrderStatus;
 use App\Constants\PaymentStatus;
 use App\Constants\TransactionStatus;
@@ -19,7 +20,7 @@ use Illuminate\Validation\ValidationException;
 
 final class OrderReturns
 {
-    private const array REFUND_STATUSES = [TransactionStatus::REFUND_PENDING, TransactionStatus::REFUNDED, TransactionStatus::TEST_REFUNDED];
+    private const array REFUND_STATUSES = [TransactionStatus::REFUND_PENDING, TransactionStatus::REFUNDED, TransactionStatus::TEST_REFUNDED, TransactionStatus::REFUND_FAILED];
 
     private const array TEST_STATUSES = [PaymentStatus::TEST_PAID, PaymentStatus::TEST_PARTIALLY_REFUNDED, PaymentStatus::TEST_REFUNDED];
 
@@ -78,7 +79,7 @@ final class OrderReturns
         }, attempts: 3);
     }
 
-    public function finish(Order $order, int $returnId, Admin $admin, string $amount, ?string $message): void
+    public function finish(Order $order, int $returnId, Admin $admin, ?string $amount, ?string $message): void
     {
         DB::transaction(function () use ($order, $returnId, $admin, $amount, $message): void {
             $current = Order::query()->with('transactions')->lockForUpdate()->findOrFail($order->id);
@@ -87,25 +88,28 @@ final class OrderReturns
                 return;
             }
             $this->requireStatus($return, OrderReturn::APPROVED);
-            $amount = self::minor($amount);
-            if ($amount > self::remaining($current)) {
-                throw ValidationException::withMessages(['refund_amount' => 'Enter an amount within the remaining refundable balance, excluding the delivery fee.']);
+            $expected = self::selectedAmount($current, $return);
+            if ($amount !== null && self::minor($amount) !== $expected) {
+                throw ValidationException::withMessages(['refund_amount' => 'The refund must match the value of the selected items. Review the updated amount.']);
             }
 
             $test = self::isTest($current);
-            $refund = $amount > 0 ? $this->resolution->createRefund(
-                $current, self::decimal($amount), $test, reference: 'RETURN-'.$return->id.'-'.$current->order_number,
+            $stripe = OrderResolution::stripePayment($current) !== null;
+            $refund = $expected > 0 ? $this->resolution->createRefund(
+                $current, self::decimal($expected), $test,
+                details: ['delivery_charge_excluded' => $current->shipping_amount],
+                reference: 'RETURN-'.$return->id.'-'.$current->order_number,
             ) : null;
             $return->update([
                 'status' => OrderReturn::COMPLETED, 'completed_by_admin_id' => $admin->id,
                 'refund_transaction_id' => $refund?->id, 'customer_message' => $message,
             ]);
-            if ($refund && $test) {
+            if ($refund && $test && ! $stripe) {
                 $this->updatePaymentStatus($current);
             }
             $body = match (true) {
                 $refund === null => 'Your return is complete.',
-                $test => 'Your test refund is complete.',
+                $test && ! $stripe => 'Your test refund is complete.',
                 default => 'Your return is complete and your refund is pending.',
             };
             (new CustomerOrderUpdate($current, 'Return completed', $body, $return, $refund))->dispatch($current->user);
@@ -171,6 +175,48 @@ final class OrderReturns
         return self::decimal(self::remaining($order));
     }
 
+    public static function selectedRefund(Order $order, OrderReturn $return): string
+    {
+        return self::decimal(self::selectedAmount($order, $return));
+    }
+
+    private static function selectedAmount(Order $order, OrderReturn $return): int
+    {
+        $remaining = self::remaining($order);
+        $items = $order->items->sortBy('id');
+        $subtotal = $items->sum(fn (OrderProduct $line) => self::minor($line->total_price));
+        if ($remaining === 0 || $subtotal === 0) {
+            return 0;
+        }
+
+        $scale = OrderResolution::stripePayment($order) ? 10 : 1;
+        $pool = intdiv(max(0, self::captured($order) - self::minor($order->shipping_amount)), $scale);
+        $previous = [];
+        foreach ($order->returns->where('status', OrderReturn::COMPLETED)->where('id', '!=', $return->id) as $finished) {
+            foreach ($finished->items as $item) {
+                $previous[$item['id']] = ($previous[$item['id']] ?? 0) + $item['quantity'];
+            }
+        }
+
+        $quantities = collect($return->items)->pluck('quantity', 'id');
+        $offset = 0;
+        $selected = 0;
+        foreach ($items as $line) {
+            $total = self::minor($line->total_price);
+            $quantity = $quantities->get($line->id, 0);
+            if ($quantity > 0 && $line->quantity > 0) {
+                $sold = min($line->quantity, $previous[$line->id] ?? 0);
+                $start = $offset + $total * ($sold / $line->quantity);
+                $end = $offset + $total * (min($line->quantity, $sold + $quantity) / $line->quantity);
+                // Cumulative rounding apportions discounts and tax without losing cents across separate returns.
+                $selected += (int) round($pool * ($end / $subtotal)) - (int) round($pool * ($start / $subtotal));
+            }
+            $offset += $total;
+        }
+
+        return min($selected, intdiv($remaining, $scale)) * $scale;
+    }
+
     private function updatePaymentStatus(Order $order): void
     {
         $test = self::isTest($order);
@@ -196,6 +242,9 @@ final class OrderReturns
         if (! self::isTest($order) && ! in_array($order->payment_status, [PaymentStatus::PAID, PaymentStatus::PARTIALLY_REFUNDED, PaymentStatus::REFUNDED], true)) {
             return 0;
         }
+        if ($stripe = OrderResolution::stripePayment($order)) {
+            return StripeGateway::minor($stripe->amount) * 10;
+        }
         $payments = $order->transactions->where('status', self::isTest($order) ? TransactionStatus::TEST_PAID : TransactionStatus::PAID);
         $total = self::minor($order->total_amount);
         if ($payments->isEmpty()) {
@@ -217,7 +266,7 @@ final class OrderReturns
         return in_array($order->payment_status, self::TEST_STATUSES, true);
     }
 
-    private static function minor(string $amount): int
+    private static function minor(string|float $amount): int
     {
         return (int) round((float) $amount * 1000);
     }

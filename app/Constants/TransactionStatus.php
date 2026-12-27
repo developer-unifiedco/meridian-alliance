@@ -18,6 +18,8 @@ final class TransactionStatus
 
     public const int TEST_REFUNDED = 7;
 
+    public const int REFUND_FAILED = 8;
+
     /**
      * @return array<int, string>
      */
@@ -31,6 +33,7 @@ final class TransactionStatus
             self::TEST_PAID => 'Test payment successful',
             self::REFUND_PENDING => 'Refund pending',
             self::TEST_REFUNDED => 'Test refund completed',
+            self::REFUND_FAILED => 'Refund needs attention',
         ];
     }
 

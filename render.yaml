@@ -35,8 +35,6 @@ services:
         value: "true"
       - key: QUEUE_CONNECTION
         value: database
-      - key: COMMERCE_DEMO_CHECKOUT
-        value: "false"
       - key: LOG_CHANNEL
         value: stderr
       - key: LOG_LEVEL

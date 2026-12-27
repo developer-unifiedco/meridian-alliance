@@ -248,15 +248,11 @@
     "group": "Checkout & account"
   },
   {
-    "source": "Continue to verification",
+    "source": "Continue to Stripe",
     "group": "Checkout & account"
   },
   {
     "source": "Continue with Google",
-    "group": "Checkout & account"
-  },
-  {
-    "source": "Couldn’t place your order.",
     "group": "Checkout & account"
   },
   {
@@ -313,10 +309,6 @@
   },
   {
     "source": "Delivery is unavailable in this zone. Choose another address.",
-    "group": "Checkout & account"
-  },
-  {
-    "source": "Demo verification code",
     "group": "Checkout & account"
   },
   {
@@ -392,14 +384,6 @@
     "group": "Checkout & account"
   },
   {
-    "source": "Enter the demo code",
-    "group": "Checkout & account"
-  },
-  {
-    "source": "Enter the demo code 123456.",
-    "group": "Checkout & account"
-  },
-  {
     "source": "Enter your email address and we’ll send you a one-time link.",
     "group": "Checkout & account"
   },
@@ -412,10 +396,6 @@
     "group": "Checkout & account"
   },
   {
-    "source": "Expiry date",
-    "group": "Checkout & account"
-  },
-  {
     "source": "Faster checkout",
     "group": "Checkout & account"
   },
@@ -425,10 +405,6 @@
   },
   {
     "source": "Finish signing up with Google",
-    "group": "Checkout & account"
-  },
-  {
-    "source": "for this demo. No code will be sent to your phone.",
     "group": "Checkout & account"
   },
   {
@@ -596,6 +572,22 @@
     "group": "Checkout & account"
   },
   {
+    "source": "Open Stripe Checkout",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Open the secure payment page to pay for your order.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Opening payment…",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "Opening Stripe…",
+    "group": "Checkout & account"
+  },
+  {
     "source": "or use email",
     "group": "Checkout & account"
   },
@@ -708,19 +700,11 @@
     "group": "Checkout & account"
   },
   {
-    "source": "Payment pending",
-    "group": "Checkout & account"
-  },
-  {
     "source": "Payment reference",
     "group": "Checkout & account"
   },
   {
     "source": "Payment status",
-    "group": "Checkout & account"
-  },
-  {
-    "source": "Payment status unavailable",
     "group": "Checkout & account"
   },
   {
@@ -780,10 +764,6 @@
     "group": "Checkout & account"
   },
   {
-    "source": "Reconnect and try checkout again.",
-    "group": "Checkout & account"
-  },
-  {
     "source": "Recovery code",
     "group": "Checkout & account"
   },
@@ -836,10 +816,6 @@
     "group": "Checkout & account"
   },
   {
-    "source": "Review checkout",
-    "group": "Checkout & account"
-  },
-  {
     "source": "Save and continue",
     "group": "Checkout & account"
   },
@@ -865,10 +841,6 @@
   },
   {
     "source": "Saving…",
-    "group": "Checkout & account"
-  },
-  {
-    "source": "Security code",
     "group": "Checkout & account"
   },
   {
@@ -901,10 +873,6 @@
   },
   {
     "source": "Signing in…",
-    "group": "Checkout & account"
-  },
-  {
-    "source": "Simulate a card payment.",
     "group": "Checkout & account"
   },
   {
@@ -988,27 +956,11 @@
     "group": "Checkout & account"
   },
   {
-    "source": "Test card filled",
-    "group": "Checkout & account"
-  },
-  {
-    "source": "Test card number",
-    "group": "Checkout & account"
-  },
-  {
-    "source": "The payment session is unavailable. Review checkout to try again.",
-    "group": "Checkout & account"
-  },
-  {
     "source": "The payment status is still being checked. Try again shortly.",
     "group": "Checkout & account"
   },
   {
     "source": "The support team replied to your ticket.",
-    "group": "Checkout & account"
-  },
-  {
-    "source": "This checkout is not using the test card.",
     "group": "Checkout & account"
   },
   {
@@ -1029,6 +981,10 @@
   },
   {
     "source": "This ticket has already changed status.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "This total is outside the supported online payment range. Choose another payment method or update your bag.",
     "group": "Checkout & account"
   },
   {
@@ -1088,23 +1044,11 @@
     "group": "Checkout & account"
   },
   {
-    "source": "Use",
-    "group": "Checkout & account"
-  },
-  {
     "source": "Use a different account",
     "group": "Checkout & account"
   },
   {
     "source": "Use my password instead",
-    "group": "Checkout & account"
-  },
-  {
-    "source": "Use test card",
-    "group": "Checkout & account"
-  },
-  {
-    "source": "Use the test card to confirm your order. This checkout does not charge a real card.",
     "group": "Checkout & account"
   },
   {
@@ -1129,10 +1073,6 @@
   },
   {
     "source": "We save these details to manage your account and contact you about orders.",
-    "group": "Checkout & account"
-  },
-  {
-    "source": "We’ll confirm your order when the test payment finishes.",
     "group": "Checkout & account"
   },
   {
@@ -1161,6 +1101,10 @@
   },
   {
     "source": "You haven’t placed an order yet.",
+    "group": "Checkout & account"
+  },
+  {
+    "source": "You’ll complete payment on Stripe.",
     "group": "Checkout & account"
   },
   {
@@ -1196,7 +1140,7 @@
     "group": "Checkout & account"
   },
   {
-    "source": "Your order will be confirmed as soon as the payment is verified.",
+    "source": "Your order will be confirmed as soon as we verify your payment.",
     "group": "Checkout & account"
   },
   {
@@ -4417,6 +4361,10 @@
   },
   {
     "source": "Update or remove unavailable quantities to continue.",
+    "group": "Navigation & shared controls"
+  },
+  {
+    "source": "Use",
     "group": "Navigation & shared controls"
   },
   {

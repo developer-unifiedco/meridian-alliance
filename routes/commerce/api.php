@@ -6,6 +6,7 @@ use App\Http\Controllers\StorefrontCatalogueController;
 use App\Http\Controllers\StorefrontCatalogueOptionsController;
 use App\Http\Controllers\StorefrontProductController;
 use App\Http\Controllers\StorefrontShopController;
+use App\Http\Controllers\StripeWebhookController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/storefront/catalogue', StorefrontCatalogueController::class)->name('storefront.catalogue');
@@ -14,5 +15,6 @@ Route::get('/storefront/catalogue/options/{source}', StorefrontCatalogueOptionsC
     ->whereIn('source', Catalogue::SOURCES)->name('storefront.catalogue.options');
 Route::get('/storefront/products/{id}/variants', [StorefrontProductController::class, 'variants'])
     ->whereNumber('id')->name('storefront.products.variants');
+Route::post('/webhook/payments/stripe', StripeWebhookController::class)->name('storefront.payments.stripe');
 Route::post('/storefront/payments/myfatoorah/{country}', MyFatoorahWebhookController::class)
     ->whereIn('country', ['QA', 'AE'])->middleware('throttle:120,1')->name('storefront.payments.myfatoorah');

@@ -5,9 +5,10 @@ namespace App\Http\Controllers;
 use App\Checkout\CheckoutOrders;
 use App\Checkout\CheckoutReservations;
 use App\Checkout\DeliveryRates;
-use App\Checkout\DemoCheckoutPayment;
 use App\Checkout\HostedCheckoutPayment;
 use App\Checkout\PaymentOptions;
+use App\Checkout\StripeCheckout;
+use App\Checkout\StripeGateway;
 use App\Constants\AddressType;
 use App\Constants\OrderStatus;
 use App\Constants\PaymentGateway;
@@ -17,7 +18,6 @@ use App\Constants\TransactionStatus;
 use App\Homepage\Catalogue;
 use App\Http\Responses\CustomerSignInPrompt;
 use App\Inventory\RetailAvailability;
-use App\Jobs\SettleDemoCheckout;
 use App\Models\CheckoutReservation;
 use App\Models\Country;
 use App\Models\Order;
@@ -47,13 +47,11 @@ use Throwable;
  */
 class CheckoutController extends Controller
 {
-    private const string DEMO_OTP = '123456';
-
     public function __construct(
         private CheckoutReservations $reservations,
-        private DemoCheckoutPayment $payment,
         private CheckoutOrders $checkoutOrders,
         private HostedCheckoutPayment $online,
+        private StripeCheckout $stripe,
         private PaymentOptions $paymentOptions,
     ) {}
 
@@ -82,6 +80,9 @@ class CheckoutController extends Controller
         }
         $customer = $request->user('web');
         $oldToken = $request->session()->get('checkout.number');
+        if ($customer && $oldToken && $this->orderForCheckout($customer, $oldToken)?->status === OrderStatus::AWAITING_PAYMENT) {
+            return to_route('checkout.show', status: 303);
+        }
         $oldHold = $customer && $oldToken ? $this->reservations->forCustomer($customer, $oldToken) : null;
         $lines = $this->availableLines(collect($validated['items']), $market->code, ownReservation: $oldHold?->canPay() ? $oldHold->id : null);
         if ($lines->count() !== count($validated['items'])) {
@@ -155,13 +156,6 @@ class CheckoutController extends Controller
             $reservation = $this->reservations->reserve($customer, $token, $items, $this->checkoutCountry($request));
         }
 
-        if ($order?->payment_method === PaymentMethod::TEST_CARD
-            && $reservation?->status === CheckoutReservation::PENDING && $reservation->payment_due_at?->isPast()) {
-            $this->payment->settle($reservation->id);
-            $reservation->refresh();
-            $order = $this->orderForCheckout($customer, $token);
-        }
-
         if ($order && ($order->cancellation_reason !== null || $order->delivery_failed_at !== null
             || in_array($order->payment_status, [PaymentStatus::PAID, PaymentStatus::TEST_PAID], true)
             || ($order->payment_method === PaymentMethod::COD && OrderStatus::awaitsShipment($order->status)))) {
@@ -181,7 +175,7 @@ class CheckoutController extends Controller
         $stage = match (true) {
             $reservation?->status === CheckoutReservation::FAILED => 'failed',
             $order?->payment_method === PaymentMethod::ONLINE && $order->payment_status === PaymentStatus::PENDING => 'online',
-            $reservation?->status === CheckoutReservation::PENDING => $reservation->verified_at ? 'processing' : 'otp',
+            $reservation?->status === CheckoutReservation::PENDING => 'online',
             $reservation === null => 'unavailable',
             ! $reservation->canPay() => 'expired',
             ! $confirmed || $request->query('step') === 'delivery' => 'delivery',
@@ -207,19 +201,25 @@ class CheckoutController extends Controller
             ];
         }
 
+        $attempt = $stage === 'online' ? $order?->transactions()
+            ->whereIn('gateway', [PaymentGateway::STRIPE, PaymentGateway::MYFATOORAH])
+            ->where('status', TransactionStatus::PENDING)->first() : null;
+        $stripeOpen = $attempt?->gateway === PaymentGateway::STRIPE && $this->stripe->canOpen($attempt);
+
         return Inertia::render('checkout', [
             ...$summary,
             'orderNumber' => $token,
             'stage' => $stage,
             'reservationExpiresAt' => $reservation?->canPay() ? $reservation->expires_at->getTimestampMs() : null,
             'serverTime' => now()->getTimestampMs(),
-            'processingDelay' => $stage === 'processing' ? max(0, $reservation->payment_due_at->getTimestampMs() - now()->getTimestampMs()) : null,
             'paymentOptions' => $summary['total'] === 0 ? [['value' => 'free', 'label' => 'No payment required']] : $this->paymentOptions->forCountry($country),
-            'onlinePaymentUrl' => $stage === 'online' && $reservation?->payment_due_at?->isFuture()
-                ? ($order->transactions()->where('gateway', PaymentGateway::MYFATOORAH)->first()?->payload['url'] ?? null)
-                : null,
-            'onlineStatusUrl' => $stage === 'online' ? route('checkout.online.return', ['orderNumber' => $order->order_number], false) : null,
-            'demoCode' => $stage === 'otp' ? self::DEMO_OTP : null,
+            'onlinePaymentUrl' => $attempt?->gateway === PaymentGateway::MYFATOORAH && $reservation?->payment_due_at?->isFuture()
+                ? ($attempt->payload['url'] ?? null) : null,
+            'onlineStatusUrl' => $attempt?->gateway === PaymentGateway::MYFATOORAH
+                ? route('checkout.online.return', ['orderNumber' => $order->order_number], false) : null,
+            'stripeOpenUrl' => $stripeOpen ? route('checkout.online.resume', ['orderNumber' => $order->order_number], false) : null,
+            'stripeNeedsOpening' => $stripeOpen && $attempt->provider_invoice_id === null,
+            'stripePending' => $attempt?->gateway === PaymentGateway::STRIPE,
             'orderUrl' => $order ? route('customer.orders.show', ['orderNumber' => $order->order_number], false) : null,
             'customer' => [
                 'name' => $customer->name,
@@ -349,14 +349,9 @@ class CheckoutController extends Controller
         return to_route('checkout.show', status: 303);
     }
 
-    public function startDemo(Request $request): Response
-    {
-        return $this->beginPayment($request, 'demo');
-    }
-
     public function place(Request $request): Response
     {
-        $data = $request->validate(['method' => ['required', Rule::in(['cod', 'online', 'free'])]]);
+        $data = $request->validate(['method' => ['required', Rule::in(['cod', 'online', 'stripe', 'free'])]]);
 
         return $this->beginPayment($request, $data['method']);
     }
@@ -446,23 +441,28 @@ class CheckoutController extends Controller
                 throw ValidationException::withMessages(['payment' => 'Choose an available payment method for this order.']);
             }
 
-            if ($method === 'demo') {
-                $this->payment->start($reservation, $customer, $shipping, $summary);
-
-                return null;
+            if ($method === 'stripe') {
+                $minor = StripeGateway::minor(number_format($summary['total'] / 1000, 3, '.', ''));
+                if ($minor === 0 || $minor > 99_999_999) {
+                    throw ValidationException::withMessages(['payment' => 'This total is outside the supported online payment range. Choose another payment method or update your bag.']);
+                }
             }
 
             [$paymentMethod, $gateway, $prefix] = match ($method) {
                 'online' => [PaymentMethod::ONLINE, PaymentGateway::MYFATOORAH, 'ONLINE'],
+                'stripe' => [PaymentMethod::ONLINE, PaymentGateway::STRIPE, 'STRIPE'],
                 'cod' => [PaymentMethod::COD, PaymentGateway::COD, 'COD'],
                 'free' => [PaymentMethod::COMPLIMENTARY, null, 'FREE'],
             };
             $order = $this->checkoutOrders->create($reservation, $customer, $shipping, $summary, $paymentMethod, $gateway, $prefix);
-            if ($method === 'online') {
+            if ($paymentMethod === PaymentMethod::ONLINE) {
                 $reservation->update([
                     'status' => CheckoutReservation::PENDING,
-                    'payment_due_at' => now()->addMinutes(HostedCheckoutPayment::INVOICE_MINUTES),
+                    'payment_due_at' => now()->addMinutes($method === 'stripe' ? StripeCheckout::SESSION_MINUTES : HostedCheckoutPayment::INVOICE_MINUTES),
                 ]);
+                if ($method === 'stripe') {
+                    $this->stripe->prepare($order, $reservation);
+                }
             } else {
                 if (! $this->checkoutOrders->allocate($reservation, $order)) {
                     throw ValidationException::withMessages(['payment' => 'Some items are no longer available. Update your bag and try again.']);
@@ -475,6 +475,9 @@ class CheckoutController extends Controller
 
         if ($order && $method === 'online') {
             return Inertia::location($this->online->open($order));
+        }
+        if ($order && $method === 'stripe') {
+            return $this->openStripe($order);
         }
 
         return to_route('checkout.show', status: 303);
@@ -504,51 +507,24 @@ class CheckoutController extends Controller
         return to_route('customer.orders.show', ['orderNumber' => $order->order_number], 303);
     }
 
-    public function verifyDemo(Request $request): RedirectResponse
+    public function resumeOnline(Request $request, string $orderNumber): Response
     {
-        $token = $this->checkoutToken($request);
-        $this->sessionItems($request, $token);
-        $customer = $request->user('web');
+        $order = $request->user('web')->orders()->where('order_number', $orderNumber)
+            ->whereHas('transactions', fn ($query) => $query->where('gateway', PaymentGateway::STRIPE))
+            ->firstOrFail();
 
-        DB::transaction(function () use ($request, $customer, $token): void {
-            $reservation = $this->lockedReservation($customer, $token);
-            if ($this->orderForCheckout($customer, $token)?->payment_method !== PaymentMethod::TEST_CARD) {
-                throw ValidationException::withMessages(['payment' => 'This checkout is not using the test card.']);
-            }
-            if ($reservation?->verified_at) {
-                return;
-            }
-            if ($reservation?->status !== CheckoutReservation::PENDING || ! $reservation->payment_due_at?->isFuture()) {
-                throw ValidationException::withMessages(['payment' => 'The payment session is unavailable. Review checkout to try again.']);
-            }
-            $request->validate(['code' => ['required', 'string', Rule::in([self::DEMO_OTP])]], [
-                'code.in' => 'Enter the demo code 123456.',
-            ]);
-            $ready = now()->addSeconds(2);
-            $reservation->update(['verified_at' => now(), 'payment_due_at' => $ready]);
-            SettleDemoCheckout::dispatch($reservation->id)->onQueue('checkout-payments')->delay($ready)->afterCommit();
-        }, attempts: 3);
-
-        return to_route('checkout.show', status: 303);
+        return $this->openStripe($order);
     }
 
-    public function completeDemo(Request $request): RedirectResponse
+    private function openStripe(Order $order): Response
     {
-        $token = $this->checkoutToken($request);
-        $customer = $request->user('web');
-        if ($reservation = $this->reservations->forCustomer($customer, $token)) {
-            $this->payment->settle($reservation->id);
+        try {
+            $url = $this->stripe->open($order);
+        } catch (ValidationException $error) {
+            return to_route('checkout.show', status: 303)->withErrors($error->errors());
         }
 
-        $order = $this->orderForCheckout($customer, $token);
-        if ($order && ($order->cancellation_reason !== null || $order->delivery_failed_at !== null
-            || in_array($order->payment_status, [PaymentStatus::PAID, PaymentStatus::TEST_PAID], true)
-            || ($order->payment_method === PaymentMethod::COD && OrderStatus::awaitsShipment($order->status)))) {
-            return $this->orderReceipt($request, $order, $token);
-        }
-        $this->sessionItems($request, $token);
-
-        return to_route('checkout.show', status: 303);
+        return $url === null ? to_route('checkout.show', status: 303) : Inertia::location($url);
     }
 
     private function lockedReservation(User $customer, string $token): ?CheckoutReservation

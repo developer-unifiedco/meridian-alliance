@@ -2,28 +2,39 @@
 
 namespace App\Checkout;
 
+use App\Constants\PaymentGateway;
 use App\Models\Country;
 
 final class PaymentOptions
 {
-    public function __construct(private MyFatoorahGateway $gateway) {}
+    public function __construct(private StripeGateway $stripe, private MyFatoorahGateway $myFatoorah) {}
+
+    public function onlineGateway(Country $country): ?int
+    {
+        return match (true) {
+            $this->stripe->configured($country->code, $country->currency_code) => PaymentGateway::STRIPE,
+            $this->myFatoorah->configured($country->code, $country->currency_code) => PaymentGateway::MYFATOORAH,
+            default => null,
+        };
+    }
+
+    public function onlineSandbox(int $gateway): bool
+    {
+        return $gateway === PaymentGateway::STRIPE ? ! $this->stripe->live() : (bool) config('services.myfatoorah.sandbox');
+    }
 
     /** @return list<array{value: string, label: string}> */
     public function forCountry(Country $country): array
     {
         $options = [];
-        $online = $country->online_payment_enabled && $this->gateway->configured($country->code, $country->currency_code);
-        if ($online) {
+        if ($country->online_payment_enabled && ($gateway = $this->onlineGateway($country)) !== null) {
             $options[] = [
-                'value' => 'online',
-                'label' => config('services.myfatoorah.sandbox') ? 'Online payment (test)' : 'Online payment',
+                'value' => $gateway === PaymentGateway::STRIPE ? 'stripe' : 'online',
+                'label' => $this->onlineSandbox($gateway) ? 'Online payment (test)' : 'Online payment',
             ];
         }
         if ($country->cash_on_delivery_enabled) {
             $options[] = ['value' => 'cod', 'label' => 'Cash on delivery'];
-        }
-        if (config('commerce.demo_checkout') && ! app()->isProduction() && ! $online && ($options === [] || app()->environment('local', 'testing'))) {
-            $options[] = ['value' => 'demo', 'label' => 'Test card'];
         }
 
         return $options;

@@ -20,3 +20,26 @@ If GHCR rejects the workflow token, grant the repository Write access in the pac
 - [Render image deployment and registry credentials](https://render.com/docs/deploying-an-image)
 - [Neon pooled and direct connections](https://neon.com/docs/connect/connection-pooling)
 - [Supabase Storage S3 credentials](https://supabase.com/docs/guides/storage/s3/authentication)
+
+## Stripe Checkout
+
+Use a separate Stripe sandbox and staging database before configuring live payments. The application supports Stripe Checkout for the Qatar (QAR) and UAE (AED) storefront markets. Confirm that the Stripe merchant account can charge in the selected currencies and process refunds for the payment methods enabled in Stripe Dashboard.
+
+1. Set `APP_URL` to the public HTTPS origin of the storefront. Keep the scheduler and queue worker on an always-on instance.
+2. In Stripe Workbench, create a **snapshot** webhook endpoint for the same Stripe account and mode at `https://YOUR-STOREFRONT/api/webhook/payments/stripe`. Use API version `2026-12-16.endive` and select:
+   - `checkout.session.completed`
+   - `checkout.session.async_payment_succeeded`
+   - `checkout.session.async_payment_failed`
+   - `checkout.session.expired`
+   - `refund.created`
+   - `refund.updated`
+   - `refund.failed`
+3. In your hosting platform’s secret settings, set `STRIPE_SECRET` to a restricted server key and `STRIPE_WEBHOOK_SECRET` to the signing secret for that endpoint. The key needs access to create, retrieve, and expire Checkout Sessions, read their PaymentIntents, and create, retrieve, and list refunds. Verify the permissions with a complete sandbox purchase and refund. The hosted payment page uses no publishable key.
+4. Set `STRIPE_MARKETS` to `AE`, `QA`, or `AE,QA`. In the store admin, select each warehouse and enable **Online payment** in **Checkout settings**. Stripe takes precedence when configured for a market. The existing cash-on-delivery setting is independent, and existing MyFatoorah payments continue to reconcile through their original gateway.
+5. In the sandbox, verify a successful payment, a decline and retry, abandonment, a pre-dispatch cancellation, and an approved return. Check Workbench for successful webhook deliveries and confirm that `checkout:maintain` runs each minute and reconciles any pending Stripe payments and refunds.
+
+For localhost, run `stripe listen --all-snapshot --forward-to http://localhost:8000/api/webhook/payments/stripe`. Use the signing secret printed by the CLI in your local `STRIPE_WEBHOOK_SECRET`.
+
+An abandoned Stripe session has a 35-minute window. The scheduler releases its stock at the deadline and checks payment state with Stripe. If a payment clears after cancellation, the full amount is refunded automatically. A verified payment can only create a shippable order if its stock can be allocated.
+
+For returns, staff complete the approved return to initiate its refund. The amount covers the selected quantities, apportions order discounts and item tax, and excludes the delivery fee. Orders show the refund as complete once Stripe confirms it. If Stripe reports a failure or an ambiguous refund requires review, use the order’s payment and refund references to check the original payment in Workbench before arranging a replacement. Keep each environment’s Stripe keys, signing secret and database paired so that pending payments and refunds remain recoverable.

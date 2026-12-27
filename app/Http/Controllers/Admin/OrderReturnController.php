@@ -16,7 +16,7 @@ final class OrderReturnController
         $data = $request->validate([
             'action' => ['required', Rule::enum(OrderReturnAction::class)],
             'customer_message' => ['required_if:action,approve,decline', 'nullable', 'string', 'max:500'],
-            'refund_amount' => ['required_if:action,complete', 'nullable', 'numeric', 'decimal:0,3', 'min:0', 'max:9999999.999'],
+            'refund_amount' => ['nullable', 'numeric', 'decimal:0,3', 'min:0', 'max:9999999.999'],
             'refund_reference' => ['required_if:action,record-refund', 'nullable', 'string', 'max:120'],
         ]);
         $admin = $request->user('admin');
@@ -24,7 +24,7 @@ final class OrderReturnController
 
         match ($action) {
             OrderReturnAction::Approve, OrderReturnAction::Decline => $returns->review($order, $orderReturn, $admin, $action === OrderReturnAction::Approve, $data['customer_message']),
-            OrderReturnAction::Complete => $returns->finish($order, $orderReturn, $admin, (string) $data['refund_amount'], $data['customer_message'] ?? null),
+            OrderReturnAction::Complete => $returns->finish($order, $orderReturn, $admin, isset($data['refund_amount']) ? (string) $data['refund_amount'] : null, $data['customer_message'] ?? null),
             OrderReturnAction::RecordRefund => $returns->recordRefund($order, $orderReturn, $admin, $data['refund_reference']),
         };
 

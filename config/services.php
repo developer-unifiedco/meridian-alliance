@@ -18,6 +18,12 @@ return [
         'wholesale_email' => env('MERIDIAN_WHOLESALE_EMAIL', 'meridianallianceuae@gmail.com'),
     ],
 
+    'stripe' => [
+        'secret' => env('STRIPE_SECRET'),
+        'webhook_secret' => env('STRIPE_WEBHOOK_SECRET'),
+        'markets' => array_values(array_filter(array_map('trim', explode(',', (string) env('STRIPE_MARKETS', ''))))),
+    ],
+
     'myfatoorah' => [
         'sandbox' => env('MYFATOORAH_SANDBOX', false),
         'tokens' => ['QA' => env('MYFATOORAH_QA_TOKEN'), 'AE' => env('MYFATOORAH_AE_TOKEN')],

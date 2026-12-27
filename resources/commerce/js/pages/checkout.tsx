@@ -1,14 +1,12 @@
 import '../../css/checkout.css';
 
 import { Form, Head, Link, router, useForm, usePage } from '@inertiajs/react';
-import { Radio, RadioGroup, RadioIndicator } from '@ui-sdk/react/radio';
 import {
     Banknote,
     Check,
     ChevronDown,
     Clock,
     CreditCard,
-    LoaderCircle,
     MapPin,
     Package,
     Tag,
@@ -28,6 +26,7 @@ import {
     CheckoutAddressForm,
     type CheckoutAddress,
 } from '@/components/storefront/checkout-address';
+import { useOrderUpdates } from '@/hooks/use-order-updates';
 import { useStorefront } from '@/hooks/use-storefront';
 import { formatMoney } from '@/lib/money';
 import { deliveryEstimateLabel, type DeliveryEstimate } from '@/lib/delivery';
@@ -46,8 +45,6 @@ type CheckoutItem = {
 type CheckoutStage =
     | 'delivery'
     | 'card'
-    | 'otp'
-    | 'processing'
     | 'online'
     | 'expired'
     | 'unavailable'
@@ -63,6 +60,9 @@ type CheckoutProps = {
     paymentOptions: { value: string; label: string }[];
     onlinePaymentUrl: string | null;
     onlineStatusUrl: string | null;
+    stripeOpenUrl: string | null;
+    stripeNeedsOpening: boolean;
+    stripePending: boolean;
     deliveryAmount: number | null;
     deliveryArea: string | null;
     currency: string;
@@ -77,23 +77,10 @@ type CheckoutProps = {
     selectedAddress: CheckoutAddress | null;
     addressTypes: string[];
     stage: CheckoutStage;
-    processingDelay: number | null;
     reservationExpiresAt: number | null;
     serverTime: number;
     orderUrl: string | null;
-    demoCode: string | null;
 };
-
-const testCard = [
-    {
-        id: 'demo-number',
-        label: 'Test card number',
-        value: '4242 4242 4242 4242',
-        wide: true,
-    },
-    { id: 'demo-expiry', label: 'Expiry date', value: '12/30' },
-    { id: 'demo-cvc', label: 'Security code', value: '123' },
-] as const;
 
 function Progress({ stage }: { stage: CheckoutStage }) {
     const active = stage === 'delivery' ? 1 : 2;
@@ -290,6 +277,7 @@ function CheckoutSummary({
                         type="submit"
                         form={action.form}
                         disabled={action.disabled}
+                        data-agent-confirm="Submits this checkout and may place the order"
                     >
                         {action.label}
                         {totalLabel && !action.pending && (
@@ -617,16 +605,28 @@ function OnlinePending({ props }: { props: CheckoutProps }) {
     const { errors } = usePage().props;
     return (
         <section className="checkout-panel">
+            {props.stripePending && <WatchPayment />}
             <h2 id="checkout-stage-title" tabIndex={-1}>
-                Online payment pending
+                {props.stripeNeedsOpening ? 'Open Stripe Checkout' : 'Online payment pending'}
             </h2>
-            <p className="checkout-muted">
-                Your order will be confirmed as soon as the payment is verified.
+            <p className="checkout-muted" role="status">
+                {props.stripeNeedsOpening
+                    ? 'Open the secure payment page to pay for your order.'
+                    : 'Your order will be confirmed as soon as we verify your payment.'}
             </p>
             {errors.payment && (
                 <p className="checkout-error" role="alert">
                     {errors.payment}
                 </p>
+            )}
+            {props.stripeOpenUrl && (
+                <Form action={props.stripeOpenUrl} method="post">
+                    {({ processing }) => (
+                        <button className="checkout-primary" type="submit" disabled={processing}>
+                            {processing ? 'Opening Stripe…' : 'Continue to Stripe'}
+                        </button>
+                    )}
+                </Form>
             )}
             {props.onlinePaymentUrl && (
                 <a className="checkout-secondary" href={props.onlinePaymentUrl}>
@@ -634,15 +634,22 @@ function OnlinePending({ props }: { props: CheckoutProps }) {
                 </a>
             )}
             {props.onlineStatusUrl && (
-                <Link
-                    className="checkout-text-action"
-                    href={props.onlineStatusUrl}
-                >
+                <Link className="checkout-text-action" href={props.onlineStatusUrl}>
                     Check payment status
+                </Link>
+            )}
+            {props.orderUrl && (
+                <Link className="checkout-text-action" href={props.orderUrl}>
+                    View order
                 </Link>
             )}
         </section>
     );
+}
+
+function WatchPayment() {
+    useOrderUpdates('stage', 'stripeOpenUrl', 'stripeNeedsOpening', 'stripePending');
+    return null;
 }
 
 const paymentDetails: Record<
@@ -653,7 +660,7 @@ const paymentDetails: Record<
         icon: Banknote,
         description: 'Pay in cash when your order arrives.',
     },
-    demo: { icon: CreditCard, description: 'Simulate a card payment.' },
+    stripe: { icon: CreditCard, description: 'You’ll complete payment on Stripe.' },
     online: {
         icon: CreditCard,
         description: 'Pay securely through MyFatoorah.',
@@ -693,78 +700,50 @@ function ConfirmedAddress({
 }
 
 function PaymentForm({ props }: { props: CheckoutProps }) {
-    const {
-        orderNumber,
-        subtotal,
-        deliveryAmount,
-        tax,
-        stage,
-        demoCode,
-        selectedAddress,
-    } = props;
-    const [cardFilled, setCardFilled] = useState(false);
-    const [preferred, setPreferred] = useState(
-        props.paymentOptions[0]?.value ?? '',
-    );
-    const method = props.paymentOptions.some(
-        (option) => option.value === preferred,
-    )
+    const { orderNumber, subtotal, deliveryAmount, tax, selectedAddress } = props;
+    const [preferred, setPreferred] = useState(props.paymentOptions[0]?.value ?? '');
+    const method = props.paymentOptions.some((option) => option.value === preferred)
         ? preferred
-        : props.paymentOptions[0]?.value;
-    const demo = method === 'demo';
-    const form = useForm({ code: '' });
+        : props.paymentOptions[0]?.value ?? '';
+    const form = useForm({});
     const errors: Record<string, string | undefined> = form.errors;
-
+    const error = errors.payment ?? errors.checkout ?? errors.order_number;
+    const errorRef = useRef<HTMLParagraphElement>(null);
     const submitting = useRef(false);
     const formId = 'checkout-payment-form';
-    const canSubmit =
-        stage === 'card'
-            ? Boolean(method) &&
-              deliveryAmount !== null &&
-              (!demo || cardFilled)
-            : form.data.code.length === 6;
+    const online = method === 'stripe' || method === 'online';
     const action: CheckoutAction = {
         form: formId,
         label: form.processing
-            ? 'Placing order…'
-            : stage === 'card' && demo
-              ? 'Continue to verification'
-              : stage === 'card' && method === 'online'
-                ? 'Continue to online payment'
-                : 'Place order',
-        disabled: form.processing || !canSubmit,
+            ? online ? 'Opening payment…' : 'Placing order…'
+            : method === 'stripe' ? 'Continue to Stripe'
+              : online ? 'Continue to online payment' : 'Place order',
+        disabled: form.processing || !method || deliveryAmount === null,
         pending: form.processing,
     };
+    const detail = paymentDetails[method];
 
     function submit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
         if (submitting.current || action.disabled) return;
 
         submitting.current = true;
-        const options = {
+        form.transform(() => ({
+            order_number: orderNumber,
+            subtotal,
+            delivery_amount: deliveryAmount,
+            currency: props.currency,
+            method,
+            discount_amount: props.discountAmount,
+            discount_code: props.discountCode,
+            tax_amount: tax?.amount ?? 0,
+        }));
+        form.post('/checkout/place', {
             onFinish: () => {
                 submitting.current = false;
             },
-        };
-        if (stage === 'card') {
-            form.transform(() => ({
-                order_number: orderNumber,
-                subtotal,
-                delivery_amount: deliveryAmount,
-                currency: props.currency,
-                method,
-                discount_amount: props.discountAmount,
-                discount_code: props.discountCode,
-                tax_amount: tax?.amount ?? 0,
-            }));
-            form.post(
-                demo ? '/checkout/demo/start' : '/checkout/place',
-                options,
-            );
-        } else {
-            form.transform(({ code }) => ({ order_number: orderNumber, code }));
-            form.post('/checkout/demo/verify', options);
-        }
+            onError: () => requestAnimationFrame(() => errorRef.current?.focus()),
+        });
     }
 
     return (
@@ -778,141 +757,35 @@ function PaymentForm({ props }: { props: CheckoutProps }) {
             >
                 <div className="checkout-section-heading">
                     <h2 id="checkout-stage-title" tabIndex={-1}>
-                        {stage === 'card'
-                            ? 'Payment method'
-                            : 'Enter the demo code'}
+                        Payment method
                     </h2>
                 </div>
-                {stage === 'card' && props.paymentOptions.length > 0 && (
-                    <RadioGroup
-                        aria-labelledby="checkout-stage-title"
-                        className="checkout-payment-methods"
-                        name="payment-method"
-                        value={method}
-                        disabled={form.processing}
-                        onValueChange={(value) => setPreferred(value ?? '')}
-                    >
-                        {props.paymentOptions.map(({ label, value }) => {
-                            const { icon: Icon, description } =
-                                paymentDetails[value] ?? paymentDetails.online;
-                            const labelId = `checkout-method-${value}-label`;
-                            const descriptionId = `checkout-method-${value}-description`;
-                            return (
-                                <label
-                                    className="checkout-payment-method"
-                                    key={value}
-                                >
-                                    <Radio
-                                        value={value}
-                                        className="checkout-payment-radio"
-                                        aria-labelledby={labelId}
-                                        aria-describedby={descriptionId}
-                                    >
-                                        <RadioIndicator className="checkout-payment-dot" />
-                                    </Radio>
-                                    <Icon aria-hidden="true" />
-                                    <span>
-                                        <strong id={labelId}>{label}</strong>
-                                        <span
-                                            className="checkout-muted"
-                                            id={descriptionId}
-                                        >
-                                            {description}
-                                        </span>
-                                    </span>
-                                </label>
-                            );
-                        })}
-                    </RadioGroup>
-                )}
-                {stage === 'card' && !method && (
+                {detail ? (
+                    <div className="checkout-field">
+                        <ChoiceDropdown
+                            label="Payment method"
+                            className="checkout-choice"
+                            popupClassName="checkout-choice-popup"
+                            options={props.paymentOptions}
+                            value={method}
+                            onChange={setPreferred}
+                            disabled={form.processing}
+                            searchable={false}
+                            leadingIcon={<detail.icon aria-hidden="true" />}
+                            aria-describedby="checkout-payment-description"
+                        />
+                        <p id="checkout-payment-description" className="checkout-muted">
+                            {detail.description}
+                        </p>
+                    </div>
+                ) : (
                     <p className="checkout-muted">
                         Payment is currently unavailable in this country.
                     </p>
                 )}
-                {stage === 'card' && demo && (
-                    <>
-                        <p className="checkout-muted">
-                            Use the test card to confirm your order. This
-                            checkout does not charge a real card.
-                        </p>
-                        <button
-                            className="checkout-secondary"
-                            type="button"
-                            disabled={cardFilled}
-                            onClick={() => setCardFilled(true)}
-                        >
-                            {cardFilled ? 'Test card filled' : 'Use test card'}
-                        </button>
-                        <div className="checkout-field-grid">
-                            {testCard.map((field) => (
-                                <div
-                                    key={field.id}
-                                    className={`checkout-field${'wide' in field ? ' checkout-field-wide' : ''}`}
-                                >
-                                    <label htmlFor={field.id}>
-                                        {field.label}
-                                    </label>
-                                    <input
-                                        id={field.id}
-                                        value={cardFilled ? field.value : ''}
-                                        readOnly
-                                        autoComplete="off"
-                                    />
-                                </div>
-                            ))}
-                        </div>
-                    </>
-                )}
-                {stage === 'otp' && (
-                    <>
-                        <p className="checkout-muted">
-                            Use <strong>{demoCode}</strong> for this demo. No
-                            code will be sent to your phone.
-                        </p>
-                        <div className="checkout-field checkout-code-field">
-                            <label htmlFor="checkout-demo-code">
-                                Demo verification code
-                            </label>
-                            <input
-                                id="checkout-demo-code"
-                                name="code"
-                                autoComplete="off"
-                                inputMode="numeric"
-                                maxLength={6}
-                                pattern="[0-9]{6}"
-                                required
-                                aria-invalid={!!errors.code}
-                                aria-describedby={
-                                    errors.code
-                                        ? 'checkout-code-error'
-                                        : undefined
-                                }
-                                value={form.data.code}
-                                onChange={(event) =>
-                                    form.setData(
-                                        'code',
-                                        event.target.value.replace(/\D/g, ''),
-                                    )
-                                }
-                            />
-                            {errors.code && (
-                                <p
-                                    className="checkout-error"
-                                    id="checkout-code-error"
-                                    role="alert"
-                                >
-                                    {errors.code}
-                                </p>
-                            )}
-                        </div>
-                    </>
-                )}
-                {(errors.payment || errors.checkout || errors.order_number) && (
-                    <p className="checkout-error" role="alert">
-                        {errors.payment ??
-                            errors.checkout ??
-                            errors.order_number}
+                {error && (
+                    <p ref={errorRef} tabIndex={-1} className="checkout-error" role="alert">
+                        {error}
                     </p>
                 )}
             </form>
@@ -923,90 +796,12 @@ function PaymentForm({ props }: { props: CheckoutProps }) {
                 {selectedAddress && (
                     <ConfirmedAddress
                         address={selectedAddress}
-                        editable={stage === 'card' && !form.processing}
+                        editable={!form.processing}
                     />
                 )}
                 <CheckoutSummary {...props} action={action} />
             </aside>
         </div>
-    );
-}
-
-function Processing({
-    orderNumber,
-    delay,
-    orderUrl,
-}: {
-    orderNumber: string;
-    delay: number;
-    orderUrl: string | null;
-}) {
-    const [error, setError] = useState('');
-    useEffect(() => {
-        let active = true;
-        let timer: number;
-        function finish() {
-            router.post(
-                '/checkout/demo/complete',
-                { order_number: orderNumber },
-                {
-                    preserveScroll: true,
-                    onError: (errors) =>
-                        setError(
-                            Object.values(errors)[0] ??
-                                'Couldn’t place your order.',
-                        ),
-                    onNetworkError: () => {
-                        if (active)
-                            setError('Reconnect and try checkout again.');
-                        return false;
-                    },
-                    onSuccess: (page) => {
-                        if (active && page.props.stage === 'processing') {
-                            timer = window.setTimeout(finish, 1000);
-                        }
-                    },
-                },
-            );
-        }
-        timer = window.setTimeout(finish, Math.max(delay, 150));
-        return () => {
-            active = false;
-            window.clearTimeout(timer);
-        };
-    }, [delay, orderNumber]);
-
-    return (
-        <section className="checkout-panel checkout-result" aria-live="polite">
-            {!error && (
-                <LoaderCircle aria-hidden="true" className="checkout-spinner" />
-            )}
-            <h2 id="checkout-stage-title" tabIndex={-1}>
-                {error ? 'Payment status unavailable' : 'Payment pending'}
-            </h2>
-            {error ? (
-                <>
-                    <p className="checkout-error">{error}</p>
-                    <Link
-                        className="checkout-secondary"
-                        href="/checkout?step=delivery"
-                    >
-                        Review checkout
-                    </Link>
-                </>
-            ) : (
-                <>
-                    <p className="checkout-muted">
-                        We’ll confirm your order when the test payment finishes.
-                    </p>
-                    {orderUrl && (
-                        <Link href={orderUrl} className="checkout-text-action">
-                            View order
-                        </Link>
-                    )}
-                </>
-            )}
-        </section>
     );
 }
 
@@ -1206,14 +1001,7 @@ export default function Checkout(props: CheckoutProps) {
         );
     } else if (stage === 'online') {
         content = <OnlinePending props={props} />;
-    } else if (stage === 'processing') {
-        content = (
-            <Processing
-                orderNumber={props.orderNumber}
-                delay={props.processingDelay ?? 0}
-                orderUrl={props.orderUrl}
-            />
-        );
+
     }
 
     return (
@@ -1232,7 +1020,7 @@ export default function Checkout(props: CheckoutProps) {
                 </div>
                 <Progress stage={stage} />
             </header>
-            {stage === 'card' || stage === 'otp' ? (
+            {stage === 'card' ? (
                 <PaymentForm
                     key={`${props.orderNumber}-${stage}`}
                     props={props}

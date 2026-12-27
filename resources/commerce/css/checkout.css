@@ -15,71 +15,6 @@
     flex-shrink: 0;
 }
 
-.checkout-payment-methods {
-    display: grid;
-    gap: 8px;
-    min-inline-size: 0;
-}
-
-.checkout-payment-method {
-    display: grid;
-    grid-template-columns: 20px 20px minmax(0, 1fr);
-    align-items: center;
-    gap: 12px;
-    min-block-size: 56px;
-    padding: 9px 12px;
-    border: 1px solid var(--house-line);
-    border-radius: 9px;
-    cursor: pointer;
-    touch-action: manipulation;
-}
-
-.checkout-payment-method:has([data-checked]) {
-    border-color: var(--house-text);
-    background: #eff4f8;
-}
-
-.checkout-payment-method:has([role='radio']:focus-visible) {
-    outline: 2px solid var(--house-text);
-    outline-offset: 2px;
-}
-
-.checkout-payment-method:has([data-disabled]) {
-    cursor: default;
-}
-
-.checkout-payment-method > svg {
-    inline-size: 20px;
-    block-size: 20px;
-}
-
-.checkout-payment-method .checkout-muted {
-    display: block;
-    font-size: 13px;
-    line-height: 1.35;
-}
-
-.checkout-payment-radio {
-    display: grid;
-    place-items: center;
-    inline-size: 20px;
-    block-size: 20px;
-    border: 1px solid var(--house-edge);
-    border-radius: 50%;
-    background: white;
-}
-
-.checkout-payment-radio[data-checked] {
-    border-color: var(--house-text);
-}
-
-.checkout-payment-dot {
-    inline-size: 10px;
-    block-size: 10px;
-    border-radius: 50%;
-    background: var(--house-text);
-}
-
 .meridian-commerce .checkout-page .checkout-change-address {
     text-decoration: underline;
     text-underline-offset: 3px;
@@ -392,21 +327,8 @@
         --focus-outline-offset: 1px;
     }
 
-    .checkout-field input[readonly] {
-        font-variant-numeric: tabular-nums;
-    }
-
     .nm-storefront .checkout-field [aria-invalid='true'] {
         border-color: #ffaba0;
-    }
-
-    .checkout-code-field {
-        max-width: 15rem;
-    }
-
-    .nm-storefront .checkout-code-field input {
-        font-variant-numeric: tabular-nums;
-        letter-spacing: 0.22em;
     }
 
     .checkout-error {

@@ -71,7 +71,7 @@ class OrderController extends Controller
             ->when($queueStatuses !== [], fn ($q) => $q->whereIn('status', $queueStatuses))
             ->when($queue === 'returns' && $search === '', fn ($q) => $q->whereHas('returns', fn ($returns) => $returns
                 ->whereIn('status', OrderReturn::OPEN)
-                ->orWhereHas('refund', fn ($refund) => $refund->where('status', TransactionStatus::REFUND_PENDING))))
+                ->orWhereHas('refund', fn ($refund) => $refund->whereIn('status', [TransactionStatus::REFUND_PENDING, TransactionStatus::REFUND_FAILED]))))
             ->when($queue === 'returns' && $search !== '', fn ($q) => $q->whereHas('returns'))
             ->when($status !== null && $status !== '', fn ($q) => $q->where('status', (int) $status))
             ->when($paymentStatus !== null && $paymentStatus !== '', fn ($q) => $q->where('payment_status', (int) $paymentStatus))
@@ -92,7 +92,7 @@ class OrderController extends Controller
                 'can_fail_delivery' => OrderResolution::canFailDelivery($order),
                 'failed_delivery_refund' => OrderResolution::canFailDelivery($order) ? OrderResolution::failedDeliveryRefund($order) : null,
                 'can_reject' => $this->canReject($order),
-                'refund_mode' => match ($order->payment_status) {
+                'refund_mode' => OrderResolution::stripePayment($order) ? 'stripe' : match ($order->payment_status) {
                     PaymentStatus::TEST_PAID => 'demo',
                     PaymentStatus::PAID => 'manual',
                     default => null,
@@ -100,7 +100,10 @@ class OrderController extends Controller
                 'refund_amount' => in_array($order->payment_status, [PaymentStatus::TEST_PAID, PaymentStatus::PAID], true)
                     ? OrderResolution::refundAmount($order) : null,
                 'refund' => OrderResolution::refundDetails($order->transactions->firstWhere('reference', OrderResolution::refundReference($order))),
-                'returns' => $order->returns->map(OrderReturns::details(...)),
+                'returns' => $order->returns->map(fn ($return) => [
+                    ...OrderReturns::details($return),
+                    'selectedRefund' => $return->status === OrderReturn::APPROVED ? OrderReturns::selectedRefund($order, $return) : null,
+                ]),
                 'return_refund_limit' => OrderReturns::refundLimit($order),
             ]);
 

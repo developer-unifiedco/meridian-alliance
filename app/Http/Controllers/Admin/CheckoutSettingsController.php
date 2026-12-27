@@ -2,7 +2,8 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Checkout\MyFatoorahGateway;
+use App\Checkout\PaymentOptions;
+use App\Constants\PaymentGateway;
 use App\Http\Controllers\Controller;
 use App\Models\Country;
 use App\Models\DiscountCode;
@@ -17,16 +18,18 @@ use Inertia\Response;
 
 final class CheckoutSettingsController extends Controller
 {
-    public function edit(Request $request, MyFatoorahGateway $gateway): Response
+    public function edit(Request $request, PaymentOptions $payments): Response
     {
         abort_unless($request->user('admin')?->is_active, 403);
 
         $country = AdminWarehouse::fromRequest($request)->market();
+        $gateway = $payments->onlineGateway($country);
 
         return Inertia::render('admin/checkout-settings', [
             'country' => $country->shoppingOption(),
-            'configured' => $gateway->configured($country->code, $country->currency_code),
-            'sandbox' => (bool) config('services.myfatoorah.sandbox'),
+            'configured' => $gateway !== null,
+            'provider' => $gateway === null ? null : PaymentGateway::label($gateway),
+            'sandbox' => $gateway !== null && $payments->onlineSandbox($gateway),
             'settings' => $country->only('online_payment_enabled', 'cash_on_delivery_enabled'),
         ]);
     }

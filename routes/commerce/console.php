@@ -3,6 +3,8 @@
 use App\Checkout\CheckoutReservations;
 use App\Checkout\DemoCheckoutPayment;
 use App\Checkout\HostedCheckoutPayment;
+use App\Checkout\StripeCheckout;
+use App\Checkout\StripeRefunds;
 use App\Inventory\StockLevels;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
@@ -10,9 +12,11 @@ use Illuminate\Support\Facades\Schedule;
 
 Schedule::command('chatbot:prune')->dailyAt('03:15')->timezone('UTC')->withoutOverlapping();
 
-Artisan::command('checkout:maintain', function (CheckoutReservations $reservations, DemoCheckoutPayment $payment, HostedCheckoutPayment $hosted) {
+Artisan::command('checkout:maintain', function (CheckoutReservations $reservations, DemoCheckoutPayment $payment, HostedCheckoutPayment $hosted, StripeCheckout $stripe, StripeRefunds $refunds) {
     $expired = $reservations->expireUnpaid();
     $payment->settleDue();
+    $refunds->maintain();
+    $stripe->maintain();
     $hosted->maintain();
 
     $this->info("Expired {$expired} unpaid checkout holds.");

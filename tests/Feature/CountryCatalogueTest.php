@@ -148,6 +148,7 @@ class CountryCatalogueTest extends TestCase
 
     public function test_checkout_quotes_the_qatar_offer_and_rejects_an_ineligible_market(): void
     {
+        Country::findOrFail('QA')->update(['cash_on_delivery_enabled' => true]);
         $product = $this->product();
         $variant = $product->variants()->firstOrFail();
         $product->markets()->create(['country_code' => 'QA', 'is_active' => true]);

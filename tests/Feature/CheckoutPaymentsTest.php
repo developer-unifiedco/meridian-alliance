@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Checkout\CheckoutReservations;
 use App\Checkout\PaymentOptions;
+use App\Checkout\StripeGateway;
 use App\Constants\OrderStatus;
 use App\Constants\PaymentMethod;
 use App\Constants\PaymentStatus;
@@ -16,6 +17,7 @@ use App\Models\CheckoutReservation;
 use App\Models\Country;
 use App\Models\Order;
 use App\Models\Product;
+use App\Models\Transaction;
 use App\Models\User;
 use App\Models\Warehouse;
 use App\Notifications\AdminOrderStatusMail;
@@ -26,17 +28,21 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Queue;
+use Illuminate\Support\Str;
+use Illuminate\Testing\TestResponse;
 use Inertia\Testing\AssertableInertia as Assert;
+use Mockery\MockInterface;
+use RuntimeException;
+use Stripe\Checkout\Session;
+use Stripe\Refund;
 use Tests\TestCase;
 
 class CheckoutPaymentsTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_production_checkout_never_offers_the_demo_card(): void
+    public function test_checkout_never_offers_the_demo_card(): void
     {
-        config(['commerce.demo_checkout' => true]);
-        $this->app->instance('env', 'production');
         $country = Country::findOrFail('AE');
         $options = app(PaymentOptions::class);
 
@@ -65,7 +71,6 @@ class CheckoutPaymentsTest extends TestCase
 
     public function test_cod_rechecks_discount_allocates_once_and_records_cash_on_delivery(): void
     {
-        config(['commerce.demo_checkout' => true]);
         Notification::fake();
         Queue::fake([GenerateOrderInvoice::class]);
         $country = Country::findOrFail('QA');
@@ -80,7 +85,6 @@ class CheckoutPaymentsTest extends TestCase
             ->where('deliveryAmount', 10000)->where('total', 50000)->where('tax', null)
             ->where('paymentOptions', [
                 ['value' => 'cod', 'label' => 'Cash on delivery'],
-                ['value' => 'demo', 'label' => 'Test card'],
             ]));
 
         $payment = ['order_number' => $token, 'method' => 'cod', 'subtotal' => 50000, 'delivery_amount' => 10000,
@@ -114,7 +118,7 @@ class CheckoutPaymentsTest extends TestCase
         $this->assertSame(PaymentStatus::PENDING, $order->payment_status);
         $this->assertSame(5, $batch->fresh()->quantity);
         $this->postJson('/checkout/demo/verify', ['order_number' => $token, 'code' => '123456'])
-            ->assertUnprocessable()->assertJsonValidationErrors('payment');
+            ->assertNotFound();
 
         $result = $this->providerResponse($order, 'Paid', 'QAR', '50.00');
         Http::fake(['*/v2/GetPaymentStatus' => Http::sequence()
@@ -241,6 +245,211 @@ class CheckoutPaymentsTest extends TestCase
         $this->assertDatabaseHas('transactions', [
             'order_id' => $order->id, 'status' => TransactionStatus::REFUND_PENDING, 'amount' => 50,
         ]);
+    }
+
+    public function test_stripe_retries_the_same_checkout_and_fulfills_only_verified_paid_webhooks(): void
+    {
+        $gateway = $this->stripe();
+        [$token, $batch] = $this->checkout($this->onlineCountry());
+        $gateway->shouldReceive('createSession')->twice()->andReturnUsing(function (Transaction $payment) {
+            $this->assertSame('aed', $payment->payload['checkout_parameters']['line_items'][0]['price_data']['currency']);
+            $this->assertSame(5000, $payment->payload['checkout_parameters']['line_items'][0]['price_data']['unit_amount']);
+            $this->assertSame($payment->reference, $payment->payload['checkout_parameters']['client_reference_id']);
+
+            if (! isset($this->stripeAttempt)) {
+                $this->stripeAttempt = $payment->reference;
+                throw new RuntimeException('Connection lost');
+            }
+            $this->assertSame($this->stripeAttempt, $payment->reference);
+
+            return $this->stripeSession($payment);
+        });
+
+        $this->placeStripe($token)->assertRedirect('/checkout')->assertSessionHasErrors('payment');
+        $order = Order::query()->sole();
+        $resume = '/checkout/online/'.$order->order_number.'/resume';
+        $this->withHeader('X-Inertia', 'true')->post($resume)->assertStatus(409)
+            ->assertHeader('X-Inertia-Location', 'https://checkout.stripe.com/c/pay/local');
+        $this->flushHeaders();
+        $this->get('/checkout/online/'.$order->order_number.'?session_id=untrusted')->assertRedirect('/checkout');
+        $this->assertSame(5, $batch->fresh()->quantity);
+        $this->assertSame(PaymentStatus::PENDING, $order->fresh()->payment_status);
+
+        $payment = $order->transactions()->sole();
+        $processing = $this->stripeSession($payment, ['status' => 'complete', 'url' => null]);
+        $wrong = $this->stripeSession($payment, ['amount_total' => 4999]);
+        $paid = $this->stripePaid($payment);
+        $gateway->shouldReceive('session')->with('cs_local')->times(4)->andReturn($processing, $wrong, $paid, $paid);
+        $this->postJson('/api/webhook/payments/stripe', [])->assertBadRequest();
+        $this->stripeEvent('checkout.session.completed', $processing)->assertNoContent();
+        $this->assertSame(PaymentStatus::PENDING, $order->fresh()->payment_status);
+        $this->stripeEvent('checkout.session.completed', $wrong)->assertServerError();
+        $this->assertSame(5, $batch->fresh()->quantity);
+        $this->stripeEvent('checkout.session.async_payment_succeeded', $paid)->assertNoContent();
+        $this->stripeEvent('checkout.session.completed', $processing)->assertNoContent();
+        $this->assertSame(4, $batch->fresh()->quantity);
+        $this->assertSame(PaymentStatus::PAID, $order->fresh()->payment_status);
+        $this->get('/checkout')->assertRedirect('/my-orders/'.$order->order_number);
+    }
+
+    public function test_stripe_maintenance_expires_abandoned_sessions_and_releases_inventory(): void
+    {
+        $gateway = $this->stripe();
+        [$token, $batch] = $this->checkout($this->onlineCountry());
+        $this->openStripe($gateway, $token);
+        $order = Order::query()->sole();
+        $payment = $order->transactions()->sole();
+
+        $this->travel(36)->minutes();
+        $gateway->shouldReceive('session')->with('cs_local')->once()->andReturn($this->stripeSession($payment));
+        $gateway->shouldReceive('expire')->with('cs_local')->once()
+            ->andReturn($this->stripeSession($payment, ['status' => 'expired', 'url' => null]));
+        $this->artisan('checkout:maintain')->assertSuccessful();
+        $this->assertSame(0, CheckoutReservations::reservedQuantity($batch->product_variant_id, $batch->warehouse_id));
+        $this->assertSame(PaymentStatus::FAILED, $order->fresh()->payment_status);
+        $this->get('/checkout')->assertInertia(fn (Assert $page) => $page->where('stage', 'failed'));
+    }
+
+    public function test_stripe_refunds_a_late_capture_after_customer_cancellation_without_allocating_stock(): void
+    {
+        $gateway = $this->stripe();
+        $country = $this->onlineCountry();
+        $country->update(['delivery_fee' => 10]);
+        [$token, $batch] = $this->checkout($country);
+        $this->openStripe($gateway, $token, 10000, 6000);
+        $order = Order::query()->sole();
+        $payment = $order->transactions()->sole();
+        $cancel = '/my-orders/'.$order->order_number.'/cancel';
+        $this->post($cancel, ['reason' => 'Ordered the wrong product'])->assertRedirect();
+        $this->assertSame(0, CheckoutReservations::reservedQuantity($batch->product_variant_id, $batch->warehouse_id));
+
+        $paid = $this->stripePaid($payment, 6000);
+        $gateway->shouldReceive('session')->with('cs_local')->once()->andReturn($paid);
+        $this->stripeEvent('checkout.session.async_payment_succeeded', $paid)->assertNoContent();
+        $refund = $order->transactions()->where('status', TransactionStatus::REFUND_PENDING)->sole();
+        $this->assertSame('60.000', $refund->amount);
+        $this->assertSame(5, $batch->fresh()->quantity);
+        $this->assertSame(OrderStatus::CANCELLED, $order->fresh()->status);
+
+        $remote = $this->stripeRefund($refund, 6000, 'succeeded');
+        $gateway->shouldReceive('createRefund')->once()->andReturn($remote);
+        $gateway->shouldReceive('refund')->with('re_local')->once()->andReturn($remote);
+        $this->travel(2)->minutes();
+        $this->artisan('checkout:maintain')->assertSuccessful();
+        $this->stripeEvent('refund.updated', $remote)->assertNoContent();
+        $this->assertSame(PaymentStatus::REFUNDED, $order->fresh()->payment_status);
+        $this->assertSame(TransactionStatus::REFUNDED, $refund->fresh()->status);
+    }
+
+    public function test_stripe_uses_the_selected_return_value_and_records_refund_failure(): void
+    {
+        $gateway = $this->stripe();
+        $country = $this->onlineCountry();
+        $country->update(['delivery_fee' => 10]);
+        $country->discountCodes()->create(['code' => 'RETURN', 'type' => 'fixed', 'value' => 4]);
+        [$token] = $this->checkout($country);
+        $this->post('/checkout/discount', ['order_number' => $token, 'code' => 'return'])->assertRedirect('/checkout');
+        $this->openStripe($gateway, $token, 10000, 5600, ['discount_amount' => 4000, 'discount_code' => 'RETURN']);
+        $order = Order::query()->sole();
+        $paid = $this->stripePaid($order->transactions()->sole(), 5600);
+        $gateway->shouldReceive('session')->with('cs_local')->once()->andReturn($paid);
+        $this->stripeEvent('checkout.session.completed', $paid)->assertNoContent();
+        $order->update(['status' => OrderStatus::DELIVERED, 'shipped_at' => now(), 'delivered_at' => now()]);
+
+        $this->post('/my-orders/'.$order->order_number.'/returns', [
+            'request_key' => (string) Str::uuid(),
+            'items' => [$order->items()->sole()->id => 1], 'reason' => 'Damaged box',
+        ])->assertRedirect();
+        $return = $order->returns()->sole();
+        $path = '/admin/orders/'.$order->id.'/returns/'.$return->id;
+        $this->actingAs($this->admin(), 'admin');
+        $this->put($path, ['action' => 'approve', 'customer_message' => 'Return approved.'])->assertRedirect();
+        $this->putJson($path, ['action' => 'complete', 'refund_amount' => 56])->assertUnprocessable();
+        $this->put($path, ['action' => 'complete'])->assertRedirect();
+        $refund = $return->fresh()->refund;
+        $this->assertSame('46.000', $refund->amount);
+        $this->assertSame('10.000', $refund->payload['delivery_charge_excluded']);
+        $this->putJson($path, ['action' => 'record-refund', 'refund_reference' => 'made-up'])->assertUnprocessable();
+
+        $pending = $this->stripeRefund($refund, 4600, 'pending');
+        $gateway->shouldReceive('createRefund')->once()->andReturn($pending);
+        $this->travel(2)->minutes();
+        $this->artisan('checkout:maintain')->assertSuccessful();
+        $this->assertSame(TransactionStatus::REFUND_PENDING, $refund->fresh()->status);
+        $failed = $this->stripeRefund($refund, 4600, 'failed');
+        $gateway->shouldReceive('refund')->with('re_local')->once()->andReturn($failed);
+        $this->stripeEvent('refund.failed', $failed)->assertNoContent();
+        $this->assertSame(TransactionStatus::REFUND_FAILED, $refund->fresh()->status);
+        $this->assertSame(PaymentStatus::PAID, $order->fresh()->payment_status);
+    }
+
+    private ?string $stripeAttempt = null;
+
+    private function stripe(): MockInterface
+    {
+        Notification::fake();
+        config([
+            'services.stripe.secret' => 'rk_'.'live_fixture',
+            'services.stripe.webhook_secret' => 'whsec_fixture',
+            'services.stripe.markets' => ['AE'],
+        ]);
+
+        return $this->partialMock(StripeGateway::class);
+    }
+
+    private function placeStripe(string $token, int $delivery = 0, array $extra = []): TestResponse
+    {
+        return $this->withHeader('X-Inertia', 'true')->post('/checkout/place', [
+            'order_number' => $token, 'method' => 'stripe', 'subtotal' => 50000, 'delivery_amount' => $delivery,
+            'currency' => 'AED', ...$extra,
+        ]);
+    }
+
+    private function openStripe(MockInterface $gateway, string $token, int $delivery = 0, int $amount = 5000, array $extra = []): void
+    {
+        $gateway->shouldReceive('createSession')->once()
+            ->andReturnUsing(fn (Transaction $attempt) => $this->stripeSession($attempt, ['amount_total' => $amount]));
+        $this->placeStripe($token, $delivery, $extra)->assertStatus(409);
+        $this->flushHeaders();
+    }
+
+    private function stripeSession(Transaction $payment, array $override = []): Session
+    {
+        return Session::constructFrom([
+            'object' => 'checkout.session', 'id' => 'cs_local', 'mode' => 'payment', 'livemode' => true,
+            'metadata' => ['meridian_payment' => $payment->reference], 'client_reference_id' => $payment->reference,
+            'amount_total' => 5000, 'currency' => 'aed', 'status' => 'open', 'payment_status' => 'unpaid',
+            'url' => 'https://checkout.stripe.com/c/pay/local', ...$override,
+        ]);
+    }
+
+    private function stripePaid(Transaction $payment, int $amount = 5000): Session
+    {
+        return $this->stripeSession($payment, [
+            'amount_total' => $amount, 'status' => 'complete', 'payment_status' => 'paid', 'url' => null,
+            'payment_intent' => ['object' => 'payment_intent', 'id' => 'pi_local', 'status' => 'succeeded',
+                'currency' => 'aed', 'livemode' => true, 'amount_received' => $amount],
+        ]);
+    }
+
+    private function stripeRefund(Transaction $refund, int $amount, string $status): Refund
+    {
+        return Refund::constructFrom([
+            'object' => 'refund', 'id' => 're_local', 'currency' => 'aed', 'amount' => $amount,
+            'metadata' => ['meridian_refund' => $refund->reference], 'payment_intent' => 'pi_local', 'status' => $status,
+        ]);
+    }
+
+    private function stripeEvent(string $event, Session|Refund $object): TestResponse
+    {
+        $payload = json_encode(['object' => 'event', 'id' => 'evt_local', 'livemode' => true, 'type' => $event, 'data' => ['object' => $object]]);
+        $time = time();
+        $signature = hash_hmac('sha256', $time.'.'.$payload, config('services.stripe.webhook_secret'));
+
+        return $this->call('POST', '/api/webhook/payments/stripe', [], [], [], [
+            'CONTENT_TYPE' => 'application/json', 'HTTP_ACCEPT' => 'application/json',
+            'HTTP_STRIPE_SIGNATURE' => 't='.$time.',v1='.$signature,
+        ], $payload);
     }
 
     private function onlineCountry(): Country

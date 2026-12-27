@@ -7,10 +7,12 @@ export type OrderReturn = {
     items: { id: number; name: string; variant: string; quantity: number }[];
     reason: string;
     customerMessage: string | null;
+    selectedRefund?: string | null;
     refund: {
         status: string;
         amount: string;
         pending: boolean;
+        automatic: boolean;
         reference: string;
     } | null;
 };

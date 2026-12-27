@@ -2,7 +2,6 @@ import { useForm } from '@inertiajs/react';
 import { Button } from '@ui-sdk/react/button';
 import {
     Field,
-    FieldDescription,
     FieldError,
     FieldLabel,
 } from '@ui-sdk/react/field';
@@ -28,12 +27,10 @@ export function AdminOrderReturns({
     order,
     returns,
     currency,
-    limit,
 }: {
     order: number;
     returns: OrderReturn[];
     currency: string;
-    limit: string;
 }) {
     if (!returns.length) return null;
 
@@ -41,7 +38,9 @@ export function AdminOrderReturns({
         <section className="admin-modal-section space-y-3 p-4">
             <h3 className="text-sm font-semibold">Returns</h3>
             <ul className="divide-y divide-admin-line">
-                {returns.map((item) => (
+                {returns.map((item) => {
+                    const manualRefund = item.refund?.pending && !item.refund.automatic;
+                    return (
                     <li
                         className="space-y-3 py-3 first:pt-0 last:pb-0"
                         key={item.id}
@@ -53,17 +52,17 @@ export function AdminOrderReturns({
                         />
                         {(item.status === 'requested' ||
                             item.status === 'approved' ||
-                            item.refund?.pending) && (
+                            manualRefund) && (
                             <ReturnForm
                                 key={item.status}
                                 order={order}
                                 item={item}
                                 currency={currency}
-                                limit={limit}
                             />
                         )}
                     </li>
-                ))}
+                    );
+                })}
             </ul>
         </section>
     );
@@ -82,24 +81,21 @@ function ReturnForm({
     order,
     item,
     currency,
-    limit,
 }: {
     order: number;
     item: OrderReturn;
     currency: string;
-    limit: string;
 }) {
     const form = useForm({
         action: '',
         customer_message: '',
-        refund_amount: Number(limit) === 0 ? '0' : '',
         refund_reference: '',
     });
     const fieldRef = useRef<HTMLTextAreaElement>(null);
-    const amountRef = useRef<HTMLInputElement>(null);
     const refundRef = useRef<HTMLInputElement>(null);
     const reviewing = item.status === 'requested';
     const approved = item.status === 'approved';
+    const manualRefund = item.refund?.pending && !item.refund.automatic;
 
     function submit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -112,8 +108,7 @@ function ReturnForm({
             preserveScroll: true,
             onSuccess: () => toast.success(messages[action]),
             onError: (errors) => {
-                if (errors.refund_amount) amountRef.current?.focus();
-                else if (errors.refund_reference) refundRef.current?.focus();
+                if (errors.refund_reference) refundRef.current?.focus();
                 else fieldRef.current?.focus();
             },
         });
@@ -131,39 +126,11 @@ function ReturnForm({
                         Review the returned items or supporting evidence before
                         completing the return.
                     </p>
-                    <Field
-                        name="refund_amount"
-                        invalid={Boolean(form.errors.refund_amount)}
-                    >
-                        <FieldLabel className="mb-1 block text-sm font-medium">
-                            Refund amount ({currency})
-                        </FieldLabel>
-                        <Input
-                            className={control}
-                            ref={amountRef}
-                            inputMode="decimal"
-                            autoComplete="off"
-                            required
-                            value={form.data.refund_amount}
-                            onValueChange={(value) =>
-                                form.setData('refund_amount', value)
-                            }
-                        />
-                        {form.errors.refund_amount ? (
-                            <FieldError
-                                match
-                                className="mt-1 block text-xs text-admin-danger"
-                            >
-                                {form.errors.refund_amount}
-                            </FieldError>
-                        ) : (
-                            <FieldDescription className="mt-1 block text-xs text-admin-muted">
-                                Up to {formatMoney(limit, 3, currency)} remains
-                                refundable. Delivery fees are excluded. Enter 0
-                                if no refund is due.
-                            </FieldDescription>
-                        )}
-                    </Field>
+                    <div className="text-sm">
+                        <p className="font-medium">Refund for selected items</p>
+                        <p className="tabular-nums">{formatMoney(item.selectedRefund ?? '0', 3, currency)}</p>
+                        <p className="text-admin-muted">Delivery fees are excluded.</p>
+                    </div>
                 </>
             )}
             {(reviewing || approved) && (
@@ -197,7 +164,7 @@ function ReturnForm({
                     )}
                 </Field>
             )}
-            {item.refund?.pending && (
+            {manualRefund && (
                 <Field
                     name="refund_reference"
                     invalid={Boolean(form.errors.refund_reference)}
@@ -268,12 +235,12 @@ function ReturnForm({
                         value="complete"
                         className={primary}
                         disabled={form.processing}
-                        data-agent-confirm="Completes the return and records the refund amount"
+                        data-agent-confirm="Completes the return and queues the refund, if one is due"
                     >
                         Complete return
                     </Button>
                 )}
-                {item.refund?.pending && (
+                {manualRefund && (
                     <Button
                         type="submit"
                         name="action"

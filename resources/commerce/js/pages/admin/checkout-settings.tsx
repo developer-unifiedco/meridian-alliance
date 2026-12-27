@@ -8,6 +8,7 @@ type Country = { code: string; name: string; currency: string };
 type Props = {
     country: Country;
     configured: boolean;
+    provider: string | null;
     sandbox: boolean;
     settings: {
         online_payment_enabled: boolean;
@@ -67,6 +68,7 @@ function CountryCheckoutSettings({
     country,
     settings,
     configured,
+    provider,
     sandbox,
 }: Props) {
     const element = useRef<HTMLFormElement>(null);
@@ -140,9 +142,9 @@ function CountryCheckoutSettings({
                     <p className="text-sm text-admin-muted">
                         {configured
                             ? sandbox
-                                ? 'MyFatoorah test credentials are configured.'
-                                : 'MyFatoorah is configured for this country.'
-                            : 'Online payment requires a MyFatoorah key for this country and an HTTPS storefront URL.'}
+                                ? `${provider} is configured in test mode.`
+                                : `${provider} is configured for this country.`
+                            : 'Configure a payment provider for this country to offer online payment.'}
                     </p>
                 </section>
                 <Link href="/admin/offers"
