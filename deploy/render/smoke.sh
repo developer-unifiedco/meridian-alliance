@@ -40,6 +40,7 @@ if ! curl -fsS --retry 35 --retry-connrefused --retry-all-errors --retry-delay 2
     exit 1
 fi
 
+curl -fsS "$address/" > /dev/null
 curl -fsS "$address/developer/set-up" > /dev/null
 docker exec "$app" php artisan db:seed --class=DemoStoreSeeder --force --no-interaction
 curl -fsS "$address/storefront/content?catalogue=1" | python3 -c '

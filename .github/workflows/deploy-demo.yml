@@ -76,7 +76,8 @@ jobs:
           for attempt in {1..60}; do
             revision=$(curl --fail --silent --max-time 8 -D - -o /dev/null "${DEMO_URL%/}/up" \
               | awk 'tolower($1) == "x-meridian-revision:" { sub(/\r$/, "", $2); print $2 }') || true
-            if [[ "$revision" == "$GITHUB_SHA" ]]; then
+            if [[ "$revision" == "$GITHUB_SHA" ]] &&
+                curl --fail --silent --max-time 15 --output /dev/null "${DEMO_URL%/}/"; then
               printf 'Render is serving revision `%s`.\n' "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
               exit 0
             fi
