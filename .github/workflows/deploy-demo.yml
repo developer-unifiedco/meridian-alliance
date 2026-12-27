@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      IMAGE: ghcr.io/developer-unifiedco/meridian-alliance
+      IMAGE: ghcr.io/developer-unifiedco/meridian-alliance-client-demo
 
     steps:
       - name: Check out the release

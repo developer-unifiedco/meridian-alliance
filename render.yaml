@@ -5,7 +5,7 @@ services:
     plan: free
     region: frankfurt
     image:
-      url: ghcr.io/developer-unifiedco/meridian-alliance:demo
+      url: ghcr.io/developer-unifiedco/meridian-alliance-client-demo:demo
       creds:
         fromRegistryCreds:
           name: meridian-ghcr

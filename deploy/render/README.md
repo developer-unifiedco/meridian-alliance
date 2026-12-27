@@ -1,6 +1,6 @@
 # Meridian client demo on Render
 
-The GitHub Actions workflow builds the Linux image from `main` and smoke-tests it against a clean PostgreSQL instance with pgvector. It publishes `ghcr.io/developer-unifiedco/meridian-alliance:demo` and a commit tag. Once the deploy hook is configured, it deploys the exact digest it tested and checks the revision served by Render.
+The GitHub Actions workflow builds the Linux image from `main` and smoke-tests it against a clean PostgreSQL instance with pgvector. It publishes the dedicated demo image at `ghcr.io/developer-unifiedco/meridian-alliance-client-demo:demo` and a commit tag. Once the deploy hook is configured, it deploys the exact digest it tested and checks the revision served by Render.
 
 ## First deployment
 
