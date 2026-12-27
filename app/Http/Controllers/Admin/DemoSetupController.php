@@ -6,6 +6,7 @@ use App\Actions\CreateAdministrator;
 use App\Exceptions\DemoStoreConflict;
 use App\Http\Controllers\Controller;
 use Database\Seeders\DemoStoreSeeder;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
@@ -64,9 +65,11 @@ class DemoSetupController extends Controller
                     flush();
                 }
             };
-            $progress = static fn (string $stage, string $status) => $send([
-                'type' => 'stage', 'stage' => $stage, 'status' => $status,
-            ]);
+            $activeStage = 'starting';
+            $progress = static function (string $stage, string $status) use ($send, &$activeStage): void {
+                $activeStage = $stage;
+                $send(['type' => 'stage', 'stage' => $stage, 'status' => $status]);
+            };
 
             try {
                 if ($operation === 'admin') {
@@ -85,8 +88,16 @@ class DemoSetupController extends Controller
                 $send(['type' => 'error', 'message' => $exception->getMessage()]);
             } catch (Throwable $exception) {
                 // Database exceptions may contain credential bindings in their formatted messages.
-                report(new RuntimeException('Demo setup '.$operation.' failed ('.$exception::class.', code '.$exception->getCode().').'));
-                $send(['type' => 'error', 'message' => 'Setup could not finish. Check the deployment logs before trying again.']);
+                report(new RuntimeException("Demo setup {$operation} failed during {$activeStage} (".$exception::class.', code '.$exception->getCode().').'));
+                $message = 'Setup could not finish. Check the deployment logs before trying again.';
+                if ($exception instanceof QueryException) {
+                    $message = match ((string) $exception->getCode()) {
+                        '55P03' => 'Setup could not get a database lock. Let any other setup run finish, then try again.',
+                        '57014' => 'A database query timed out. Check the deployment logs before trying again.',
+                        default => $message,
+                    };
+                }
+                $send(['type' => 'error', 'message' => $message]);
             }
         }, headers: [
             ...self::HEADERS,

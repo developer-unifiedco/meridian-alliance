@@ -4,10 +4,15 @@ namespace Database\Seeders;
 
 use App\Exceptions\DemoStoreConflict;
 use App\Inventory\StockLevels;
+use App\Models\Batch;
 use App\Models\Collection;
+use App\Models\ProductMarket;
 use App\Models\ProductVariant;
+use App\Models\Stock;
+use App\Models\VariantMarketPrice;
 use App\Models\Warehouse;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Eloquent\Collection as ModelCollection;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
@@ -77,72 +82,117 @@ class MeridianFrontendSeeder extends Seeder
         DB::transaction(function () use ($stockLevels, $warehouses): void {
             $featured = Collection::query()->where('type', 'product')->where('slug', 'featured')->first();
             $featuredIds = $featured?->products()->pluck('products.id')->all() ?? [];
+            $variants = ProductVariant::query()->whereIn('sku', array_keys(self::RETAIL_PRICES))
+                ->with(['product' => fn ($query) => $query->withExists('markets')])
+                ->withExists('marketPrices')->orderBy('id')->lockForUpdate()->get()->keyBy('sku');
+            $listings = [];
+            $marketPrices = [];
 
-            $position = 0;
             foreach (self::RETAIL_PRICES as $sku => [$qar, $aed]) {
-                $variant = ProductVariant::query()->where('sku', $sku)->lockForUpdate()->first();
+                $variant = $variants->get($sku);
                 if ($variant === null) {
                     throw new DemoStoreConflict("The retail SKU {$sku} is missing. Check for a product with a conflicting slug or barcode.");
                 }
 
                 $product = $variant->product;
-                if (! $product->markets()->exists()) {
+                if (! $product->getAttribute('markets_exists')) {
                     $product->update([
                         'is_active' => true,
                         'is_featured' => $product->is_featured || in_array($product->id, $featuredIds, true),
                     ]);
                 }
-                if (! $variant->marketPrices()->exists()) {
+                if (! $variant->getAttribute('market_prices_exists')) {
                     $variant->update(['is_active' => true]);
                 }
 
                 $prices = ['QA' => $qar, 'AE' => $aed];
                 foreach ($warehouses as $code => $warehouse) {
-                    $product->markets()->firstOrCreate(['country_code' => $code], ['is_active' => true]);
-                    $variant->marketPrices()->firstOrCreate(
-                        ['country_code' => $code],
-                        ['regular_price' => $prices[$code], 'offer_price' => self::OFFERS[$sku][$code] ?? null],
-                    );
-                    $this->receiveStock($variant, $warehouse, $position, $stockLevels);
+                    $listings[$code.'-'.$product->id] = [
+                        'product_id' => $product->id, 'country_code' => $code, 'is_active' => true,
+                    ];
+                    $marketPrices[] = [
+                        'product_variant_id' => $variant->id, 'country_code' => $code,
+                        'regular_price' => $prices[$code], 'offer_price' => self::OFFERS[$sku][$code] ?? null,
+                    ];
                 }
-                $position++;
+            }
+
+            ProductMarket::query()->insertOrIgnore(array_values($listings));
+            VariantMarketPrice::query()->insertOrIgnore($marketPrices);
+
+            foreach ($warehouses as $warehouse) {
+                $this->seedWarehouse($variants, $warehouse, $stockLevels);
             }
         });
     }
 
-    private function receiveStock(ProductVariant $variant, Warehouse $warehouse, int $position, StockLevels $stockLevels): void
+    /** @param ModelCollection<string, ProductVariant> $variants */
+    private function seedWarehouse(ModelCollection $variants, Warehouse $warehouse, StockLevels $stockLevels): void
     {
-        $country = $warehouse->country_code;
-        $batchNumber = "DEMO-{$country}-{$variant->sku}";
-        $today = today($warehouse->timezone)->toImmutable();
-        $quantity = self::LOW_STOCK[$country][$variant->sku] ?? (($country === 'QA' ? 24 : 14) + ($position % 6) * 4);
+        $variantIds = $variants->modelKeys();
+        $existingLots = Batch::query()->where('warehouse_id', $warehouse->id)
+            ->whereIn('product_variant_id', $variantIds)->distinct()->pluck('product_variant_id')->flip();
+        $existingStocks = Stock::query()->where('warehouse_id', $warehouse->id)
+            ->whereIn('product_variant_id', $variantIds)->pluck('product_variant_id')->flip();
 
-        if ($variant->batches()->where('warehouse_id', $warehouse->id)->exists()) {
-            if (! $variant->stocks()->where('warehouse_id', $warehouse->id)->exists()) {
-                $stockLevels->sync($variant, $warehouse);
+        $newLots = [];
+        $recalculate = [];
+        foreach (array_keys(self::RETAIL_PRICES) as $position => $sku) {
+            $variant = $variants->get($sku);
+            if ($existingLots->has($variant->id)) {
+                continue;
             }
+            array_push($newLots, ...$this->demoLots($variant, $warehouse, $position));
+            if ($existingStocks->has($variant->id)) {
+                $recalculate[] = $variant;
+            }
+        }
+        Batch::query()->fillAndInsert($newLots);
+        foreach ($recalculate as $variant) {
+            $stockLevels->sync($variant, $warehouse);
+        }
 
+        $newStockIds = array_values(array_diff($variantIds, $existingStocks->keys()->all()));
+        if ($newStockIds === []) {
             return;
         }
 
-        $variant->batches()->create([
+        $quantities = StockLevels::sellableBatches($warehouse)->whereIn('product_variant_id', $newStockIds)
+            ->selectRaw('product_variant_id, SUM(quantity) AS quantity')->groupBy('product_variant_id')
+            ->pluck('quantity', 'product_variant_id');
+        Stock::query()->fillAndInsertOrIgnore(array_map(fn (int $id) => [
             'warehouse_id' => $warehouse->id,
+            'product_variant_id' => $id,
+            'quantity' => (int) $quantities->get($id, 0),
+        ], $newStockIds));
+    }
+
+    private function demoLots(ProductVariant $variant, Warehouse $warehouse, int $position): array
+    {
+        $country = $warehouse->country_code;
+        $today = today($warehouse->timezone)->toImmutable();
+        $quantity = self::LOW_STOCK[$country][$variant->sku] ?? (($country === 'QA' ? 24 : 14) + ($position % 6) * 4);
+        $batchNumber = "DEMO-{$country}-{$variant->sku}";
+        $identity = ['warehouse_id' => $warehouse->id, 'product_variant_id' => $variant->id];
+
+        $lots = [[
+            ...$identity,
             'batch_number' => $batchNumber,
             'quantity' => $quantity,
             'manufactured_at' => $today->subDays(21),
             'expires_at' => $today->addDays(90 + ($position % 5) * 30),
-        ]);
+        ]];
 
         if (in_array($variant->sku, ['MA-A521', 'MA-M247'], true)) {
-            $variant->batches()->create([
-                'warehouse_id' => $warehouse->id,
+            $lots[] = [
+                ...$identity,
                 'batch_number' => $batchNumber.'-B',
                 'quantity' => 6,
                 'manufactured_at' => $today->subDays(42),
                 'expires_at' => $today->addDays($country === 'QA' ? 31 : 45),
-            ]);
+            ];
         }
 
-        $stockLevels->sync($variant, $warehouse);
+        return $lots;
     }
 }

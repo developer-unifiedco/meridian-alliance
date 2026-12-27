@@ -26,22 +26,37 @@ class MeridianCatalogueCopySeeder extends Seeder
             $this->fillBySlug(Collection::class, $copy['collections']);
             (new MeridianFoodInformationSeeder)->fillArabic();
 
+            $productIds = ProductVariant::query()->whereIn('sku', array_keys($copy['products']))
+                ->pluck('product_id', 'sku');
+            $products = Product::query()->whereKey($productIds->unique()->values()->all())
+                ->with(['brand', 'category.parent'])->orderBy('id')->lockForUpdate()->get()->keyBy('id');
+            $variants = ProductVariant::query()->whereIn('product_id', $products->modelKeys())
+                ->orderBy('id')->lockForUpdate()->get()->groupBy('product_id');
+            $variantSkus = $variants->flatten(1)->pluck('sku')->all();
+            $wholesaleBySku = WholesaleProduct::query()
+                ->withWhereHas('variants', fn ($query) => $query->whereIn('sku', $variantSkus))
+                ->orderBy('id')->lockForUpdate()->get()
+                ->flatMap(fn (WholesaleProduct $record) => $record->variants->mapWithKeys(
+                    fn ($variant) => [$variant->sku => $record],
+                ));
+
             foreach ($copy['products'] as $sku => $fields) {
-                $primary = ProductVariant::query()->where('sku', $sku)->first();
-                if ($primary === null) {
+                $product = $products->get($productIds->get($sku));
+                if ($product === null) {
                     continue;
                 }
 
-                $product = $primary->product()->lockForUpdate()->firstOrFail();
                 $product->fill($this->missing($product->getAttributes(), $fields))->saveQuietly();
 
-                foreach ($product->variants()->lockForUpdate()->get() as $variant) {
+                foreach ($variants->get($product->id, []) as $variant) {
                     $nameAr = $copy['variants'][$variant->name] ?? null;
                     if (filled($nameAr) && blank($variant->name_ar)) {
                         $variant->updateQuietly(['name_ar' => $nameAr]);
                     }
 
-                    $this->fillWholesale($variant, $product, $fields);
+                    if ($wholesale = $wholesaleBySku->get($variant->sku)) {
+                        $this->fillWholesale($wholesale, $variant, $product, $fields);
+                    }
                 }
             }
         });
@@ -55,15 +70,8 @@ class MeridianCatalogueCopySeeder extends Seeder
         }
     }
 
-    private function fillWholesale(ProductVariant $variant, Product $product, array $copy): void
+    private function fillWholesale(WholesaleProduct $wholesale, ProductVariant $variant, Product $product, array $copy): void
     {
-        $wholesale = WholesaleProduct::query()
-            ->whereHas('variants', fn ($variants) => $variants->where('sku', $variant->sku))
-            ->lockForUpdate()->first();
-        if ($wholesale === null) {
-            return;
-        }
-
         $brand = $product->brand;
         $category = $product->category?->parent ?? $product->category;
         $fields = [

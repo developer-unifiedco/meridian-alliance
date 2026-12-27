@@ -51,8 +51,15 @@ class DemoSetupTest extends TestCase
     {
         config(['demo-setup.key' => self::KEY]);
 
-        $response = $this->runSetup('full', self::ADMIN);
-        $events = $this->events($response);
+        DB::enableQueryLog();
+        try {
+            $response = $this->runSetup('full', self::ADMIN);
+            $events = $this->events($response);
+            $this->assertLessThan(300, count(DB::getQueryLog()), 'Demo setup must limit database round trips.');
+        } finally {
+            DB::disableQueryLog();
+            DB::flushQueryLog();
+        }
         $this->assertSame(
             ['admin', 'markets', 'catalogue', 'inventory', 'wholesale', 'pages', 'translations'],
             array_column(array_filter($events, fn ($event) => ($event['status'] ?? null) === 'complete'), 'stage'),
@@ -109,6 +116,7 @@ class DemoSetupTest extends TestCase
         $price->update(['regular_price' => 91]);
         $market->update(['is_active' => false]);
         $batch->update(['quantity' => 3]);
+        $variant->stocks()->where('warehouse_id', $qatar->warehouse->id)->delete();
         $qatar->update(['delivery_enabled' => false]);
         DB::table('storefront_pages')->where('page', 'home')->update(['revision' => 3]);
         DB::table('storefront_copy')->where('key', $copyKey)->update(['arabic' => 'نص مخصّص']);
@@ -124,6 +132,7 @@ class DemoSetupTest extends TestCase
         $this->assertEquals(91, $price->fresh()->regular_price);
         $this->assertFalse($market->fresh()->is_active);
         $this->assertSame(3, $batch->fresh()->quantity);
+        $this->assertSame(3, $variant->stocks()->where('warehouse_id', $qatar->warehouse->id)->sole()->quantity);
         $this->assertFalse($qatar->fresh()->delivery_enabled);
         $this->assertDatabaseHas('storefront_pages', ['page' => 'home', 'revision' => 3]);
         $this->assertDatabaseHas('storefront_copy', ['key' => $copyKey, 'arabic' => 'نص مخصّص']);

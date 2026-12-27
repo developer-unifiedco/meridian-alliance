@@ -42,6 +42,11 @@ class DemoStoreSeeder extends Seeder
     public function restore(?Closure $progress = null, ?Closure $administrator = null): void
     {
         Model::withoutEvents(fn () => DB::transaction(function () use ($progress, $administrator): void {
+            if (DB::connection()->getDriverName() === 'pgsql') {
+                DB::statement("SET LOCAL lock_timeout = '10s'");
+                DB::statement("SET LOCAL statement_timeout = '30s'");
+            }
+
             $step = static function (string $stage, Closure $work) use ($progress): void {
                 $progress?->__invoke($stage, 'running');
                 $work();

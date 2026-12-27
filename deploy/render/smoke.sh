@@ -41,8 +41,36 @@ if ! curl -fsS --retry 35 --retry-connrefused --retry-all-errors --retry-delay 2
 fi
 
 curl -fsS "$address/" > /dev/null
-curl -fsS "$address/developer/set-up" > /dev/null
-docker exec "$app" php artisan db:seed --class=DemoStoreSeeder --force --no-interaction
+python3 - "$address" "$setup_key" <<'PY'
+import http.cookiejar
+import json
+import re
+import sys
+import urllib.request
+
+address, setup_key = sys.argv[1:]
+browser = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+with browser.open(address + "/developer/set-up", timeout=15) as response:
+    page = response.read().decode()
+
+page_data = re.search(r'<script data-page="[^"]+" type="application/json">(.*?)</script>', page, re.S)
+assert page_data, "The setup page did not render"
+props = json.loads(page_data.group(1))["props"]
+password = "smoke-test-password"
+request = urllib.request.Request(address + props["runUrl"], data=json.dumps({
+    "operation": "full",
+    "setup_key": setup_key,
+    "name": "Demo smoke test",
+    "email": "demo-smoke@example.test",
+    "password": password,
+    "password_confirmation": password,
+}).encode(), headers={"Content-Type": "application/json", "X-CSRF-TOKEN": props["csrfToken"]})
+with browser.open(request, timeout=45) as response:
+    events = [json.loads(line) for line in response if line.strip()]
+
+assert events and events[-1]["type"] == "complete", events
+assert [event["stage"] for event in events if event.get("status") == "complete"] == list(props["stages"])
+PY
 curl -fsS "$address/storefront/content?catalogue=1" | python3 -c '
 import json, sys
 data = json.load(sys.stdin)

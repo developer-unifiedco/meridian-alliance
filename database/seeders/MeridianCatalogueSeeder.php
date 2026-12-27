@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Product;
+use App\Models\ProductAttachment;
 use App\Models\ProductVariant;
 use App\Wholesale\WholesaleCatalogueImport;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -56,7 +57,18 @@ class MeridianCatalogueSeeder extends Seeder
     {
         DB::transaction(function () use ($importWholesale): void {
             $categories = $this->categories();
-            $createdSkus = [];
+            $products = [];
+            $variants = [];
+            $attachments = [];
+            $items = [...self::AZOV, ...self::NEVSKY];
+            $existingSlugs = Product::query()
+                ->whereIn('slug', array_map(fn (array $item) => Str::slug($item[0]), $items))
+                ->pluck('slug')->flip();
+            $existingVariants = ProductVariant::query()
+                ->whereIn('sku', self::skus())->orWhereIn('barcode', array_column($items, 5))
+                ->get(['sku', 'barcode']);
+            $existingSkus = $existingVariants->pluck('sku')->flip();
+            $existingBarcodes = $existingVariants->pluck('barcode')->filter()->flip();
 
             foreach (['Azov' => self::AZOV, 'Nevsky Konditer' => self::NEVSKY] as $brandName => $items) {
                 $brand = Brand::firstOrCreate(['slug' => Str::slug($brandName)], ['name' => $brandName, 'is_active' => true]);
@@ -66,20 +78,20 @@ class MeridianCatalogueSeeder extends Seeder
                     $sku = 'MA-'.$code;
                     $barcode = $item[5] ?? null;
                     $slug = Str::slug($name);
-                    if (Product::query()->where('slug', $slug)->exists()
-                        || ProductVariant::query()->where('sku', $sku)->when($barcode, fn ($query) => $query->orWhere('barcode', $barcode))->exists()) {
+                    if ($existingSlugs->has($slug) || $existingSkus->has($sku)
+                        || ($barcode !== null && $existingBarcodes->has($barcode))) {
                         continue;
                     }
 
-                    $product = Product::create([
+                    $products[$slug] = [
                         'name' => $name,
                         'slug' => $slug,
                         'brand_id' => $brand->id,
                         'category_id' => $categories[$category],
                         'is_active' => false,
                         'image_mode' => Product::IMAGES_SHARED,
-                    ]);
-                    $product->variants()->create([
+                    ];
+                    $variants[$slug] = [
                         'sku' => $sku,
                         'barcode' => $barcode,
                         'name' => $weight >= 1000 ? ($weight / 1000).' kg pack' : "{$weight} g pack",
@@ -89,23 +101,37 @@ class MeridianCatalogueSeeder extends Seeder
                         'price' => 0,
                         'is_default' => true,
                         'sort_order' => 1,
-                    ]);
-                    $createdSkus[] = $sku;
+                    ];
 
                     $path = 'meridian-assets/assets/catalogue/'.($barcode ?? $code).'.webp';
                     if (is_file(public_path($path))) {
-                        $product->attachments()->create(['path' => $path, 'alt_text' => $name, 'is_primary' => true, 'sort_order' => 0]);
+                        $attachments[$slug] = [
+                            'path' => $path, 'alt_text' => $name, 'is_primary' => true, 'sort_order' => 0,
+                        ];
                     }
                 }
             }
+
+            Product::query()->fillAndInsert(array_values($products));
+            $productIds = Product::query()->whereIn('slug', array_keys($products))->pluck('id', 'slug');
+            foreach ($variants as $slug => &$variant) {
+                $variant['product_id'] = $productIds[$slug];
+            }
+            unset($variant);
+            foreach ($attachments as $slug => &$attachment) {
+                $attachment['product_id'] = $productIds[$slug];
+            }
+            unset($attachment);
+            ProductVariant::query()->fillAndInsert(array_values($variants));
+            ProductAttachment::query()->fillAndInsert(array_values($attachments));
 
             $this->call([
                 MeridianCollectionSeeder::class,
                 MeridianFoodInformationSeeder::class,
                 MeridianCatalogueCopySeeder::class,
             ]);
-            if ($importWholesale && $createdSkus !== []) {
-                WholesaleCatalogueImport::fromRetail($createdSkus);
+            if ($importWholesale && $variants !== []) {
+                WholesaleCatalogueImport::fromRetail(array_column($variants, 'sku'));
             }
         });
     }
