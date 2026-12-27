@@ -15,6 +15,8 @@ The Render startup command is `/bin/sh deploy/render/start.sh`. It prepares Neon
 
 Use provider settings for credentials and keep them out of source control and workflow build arguments.
 
+If GHCR rejects the workflow token, grant the repository Write access in the package’s **Manage Actions access** settings. A GitHub Actions secret named `GHCR_WRITE_TOKEN` can also supply a classic token with `write:packages`. Set the `GHCR_USERNAME` repository variable if that token belongs to a different account that can write to the package.
+
 - [Render image deployment and registry credentials](https://render.com/docs/deploying-an-image)
 - [Neon pooled and direct connections](https://neon.com/docs/connect/connection-pooling)
 - [Supabase Storage S3 credentials](https://supabase.com/docs/guides/storage/s3/authentication)
